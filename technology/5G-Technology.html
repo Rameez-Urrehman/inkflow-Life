@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5G Technology Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --telecom: #ff9e00;
+            --iot: #38b000;
+            --industry: #7209b7;
+            --smartcity: #4361ee;
+            --body-bg: #f8f9fa;
+            --section-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4895ef;
+            --primary-light: #4cc9f0;
+            --primary-dark: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #e9ecef;
+            --light: #212529;
+            --body-bg: #16181b;
+            --section-bg: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--body-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--section-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover i {
+            transform: rotate(15deg);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .navbar-toggler:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(30deg);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styling */
+        .section {
+            background-color: var(--section-bg);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            animation: slideUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-btn {
+            animation: slideUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* Market Data Section */
+        .market-data {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .market-data {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .market-data {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .data-item {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .data-item:hover {
+            transform: translateY(-5px);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .data-item.telecom {
+            border-left-color: var(--telecom);
+            background: rgba(255, 158, 0, 0.05);
+        }
+
+        .data-item.telecom:hover {
+            background: rgba(255, 158, 0, 0.1);
+        }
+
+        .data-item.iot {
+            border-left-color: var(--iot);
+            background: rgba(56, 176, 0, 0.05);
+        }
+
+        .data-item.iot:hover {
+            background: rgba(56, 176, 0, 0.1);
+        }
+
+        .data-item.industry {
+            border-left-color: var(--industry);
+            background: rgba(114, 9, 183, 0.05);
+        }
+
+        .data-item.industry:hover {
+            background: rgba(114, 9, 183, 0.1);
+        }
+
+        .data-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .data-item.telecom .data-icon {
+            color: var(--telecom);
+        }
+
+        .data-item.iot .data-icon {
+            color: var(--iot);
+        }
+
+        .data-item.industry .data-icon {
+            color: var(--industry);
+        }
+
+        .data-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .data-item.telecom .data-value {
+            color: var(--telecom);
+        }
+
+        .data-item.iot .data-value {
+            color: var(--iot);
+        }
+
+        .data-item.industry .data-value {
+            color: var(--industry);
+        }
+
+        .data-label {
+            font-size: 0.9rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        /* Provider Logos */
+        .provider-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .provider-logo {
+            font-size: 2.5rem;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            color: var(--dark);
+        }
+
+        .provider-logo:hover {
+            opacity: 1;
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            border: none;
+            background: var(--section-bg);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .filter-btn.telecom {
+            background: var(--telecom);
+            color: white;
+        }
+
+        .filter-btn.iot {
+            background: var(--iot);
+            color: white;
+        }
+
+        .filter-btn.industry {
+            background: var(--industry);
+            color: white;
+        }
+
+        .filter-btn.smartcity {
+            background: var(--smartcity);
+            color: white;
+        }
+
+        /* Trends List */
+        .trends-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .trend-item {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: var(--section-bg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .trend-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-item[data-category="telecom"] {
+            border-left-color: var(--telecom);
+        }
+
+        .trend-item[data-category="iot"] {
+            border-left-color: var(--iot);
+        }
+
+        .trend-item[data-category="industry"] {
+            border-left-color: var(--industry);
+        }
+
+        .trend-item[data-category="smartcity"] {
+            border-left-color: var(--smartcity);
+        }
+
+        .trend-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trend-icon {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            background: var(--primary);
+        }
+
+        .trend-item[data-category="telecom"] .trend-icon {
+            background: var(--telecom);
+        }
+
+        .trend-item[data-category="iot"] .trend-icon {
+            background: var(--iot);
+        }
+
+        .trend-item[data-category="industry"] .trend-icon {
+            background: var(--industry);
+        }
+
+        .trend-item[data-category="smartcity"] .trend-icon {
+            background: var(--smartcity);
+        }
+
+        .trend-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .trend-category {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        .trend-text {
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            padding-left: 65px;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+            padding-left: 65px;
+        }
+
+        .trend-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        .trend-stat i {
+            color: var(--primary);
+        }
+
+        .trend-item[data-category="telecom"] .trend-stat i {
+            color: var(--telecom);
+        }
+
+        .trend-item[data-category="iot"] .trend-stat i {
+            color: var(--iot);
+        }
+
+        .trend-item[data-category="industry"] .trend-stat i {
+            color: var(--industry);
+        }
+
+        .trend-item[data-category="smartcity"] .trend-stat i {
+            color: var(--smartcity);
+        }
+
+        .trend-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0 0;
+            padding-left: 65px;
+        }
+
+        .feature-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .trend-item[data-category="telecom"] .feature-tag {
+            background: rgba(255, 158, 0, 0.1);
+            color: var(--telecom);
+        }
+
+        .trend-item[data-category="iot"] .feature-tag {
+            background: rgba(56, 176, 0, 0.1);
+            color: var(--iot);
+        }
+
+        .trend-item[data-category="industry"] .feature-tag {
+            background: rgba(114, 9, 183, 0.1);
+            color: var(--industry);
+        }
+
+        .trend-item[data-category="smartcity"] .feature-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--smartcity);
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-link {
+            color: var(--light);
+            opacity: 0.7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-light);
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-link {
+            color: var(--light);
+            opacity: 0.7;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-link:hover {
+            color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--light);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: var(--section-bg);
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+
+            .navbar-collapse.show {
+                transform: translateY(0);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                padding: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .trend-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .trend-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .trend-text,
+            .trend-stats,
+            .trend-features {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .highlight-section {
+                padding: 2rem 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .trend-item {
+                padding: 1.5rem;
+            }
+
+            .trend-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../technology.html">
+                <i class="fas fa-fire"></i>inkflowlife
+            </a>
+            <button class="navbar-toggler" type="button" id="navbarToggler" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../category.html"><i class="fas fa-list"></i> Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../support.html"><i class="fas fa-headset"></i> Help</a>
+                    </li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero mb-5">
+            <div class="container">
+                <h1><i class="fas fa-tower-cell"></i> 5G Technology Trends 2024</h1>
+                <p>Discover how ultra-fast, low-latency connectivity is revolutionizing industries and transforming
+                    daily life with the latest 5G advancements</p>
+                <button class="btn btn-light btn-lg px-4 hero-btn"><i class="fas fa-play me-2"></i> Watch
+                    Overview</button>
+            </div>
+        </section>
+
+        <!-- Market Data Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> 5G Market Overview</h2>
+            <p>The global 5G market is experiencing exponential growth, with projections estimating it will reach $1.5
+                trillion by 2030. In 2024 alone, we're seeing massive infrastructure investments from telecom providers
+                worldwide, with over 300 cities now having full 5G coverage. The technology is enabling new business
+                models and revenue streams across multiple industries.</p>
+
+            <div class="market-data">
+                <div class="data-item telecom">
+                    <div class="data-icon"><i class="fas fa-network-wired"></i></div>
+                    <div class="data-value">$1.5T</div>
+                    <div class="data-label">Projected Market Size by 2030</div>
+                </div>
+                <div class="data-item iot">
+                    <div class="data-icon"><i class="fas fa-satellite-dish"></i></div>
+                    <div class="data-value">100x</div>
+                    <div class="data-label">Faster Than 4G LTE</div>
+                </div>
+                <div class="data-item industry">
+                    <div class="data-icon"><i class="fas fa-industry"></i></div>
+                    <div class="data-value">1ms</div>
+                    <div class="data-label">Ultra-Low Latency</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-icon"><i class="fas fa-users"></i></div>
+                    <div class="data-value">3.5B</div>
+                    <div class="data-label">Connected Devices by 2025</div>
+                </div>
+            </div>
+
+            <h3 class="section-title mt-5"><i class="fas fa-project-diagram"></i> Key 5G Technology Providers</h3>
+            <p>The 5G ecosystem is supported by leading technology providers developing the infrastructure, chipsets,
+                and solutions that power next-generation networks. These companies are driving innovation in both
+                hardware and software components.</p>
+
+            <div class="provider-logos">
+                <i class="fab fa-quora provider-logo" title="Qualcomm"></i>
+                <i class="fas fa-h-square provider-logo" title="Huawei"></i>
+                <i class="fab fa-nokia provider-logo" title="Nokia"></i>
+                <i class="fas fa-e provider-logo" title="Ericsson"></i>
+                <i class="fab fa-samsung provider-logo" title="Samsung"></i>
+                <i class="fab fa-apple provider-logo" title="Apple"></i>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Trends</button>
+            <button class="filter-btn telecom" data-filter="telecom"><i class="fas fa-tower-cell"></i> Telecom</button>
+            <button class="filter-btn iot" data-filter="iot"><i class="fas fa-wifi"></i> IoT</button>
+            <button class="filter-btn industry" data-filter="industry"><i class="fas fa-industry"></i> Industry
+                4.0</button>
+            <button class="filter-btn smartcity" data-filter="smartcity"><i class="fas fa-city"></i> Smart
+                Cities</button>
+        </div>
+
+        <!-- Trends Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Top 5G Technology Trends</h2>
+            <p>5G technology is evolving rapidly, enabling transformative applications across various sectors. These
+                trends represent the most significant developments shaping the 5G landscape in 2024 and beyond.</p>
+
+            <div class="trends-list">
+                <!-- Trend 1 -->
+                <div class="trend-item" data-category="telecom">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-tower-cell"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Standalone 5G Network Rollout</h3>
+                            <div class="trend-category">Telecom</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">The transition to standalone (SA) 5G networks is accelerating in 2024, moving
+                        beyond the non-standalone (NSA) architectures that relied on 4G infrastructure. SA 5G delivers
+                        the full promise of 5G technology with end-to-end 5G connectivity, enabling ultra-reliable
+                        low-latency communication (URLLC) and network slicing capabilities. Telecom providers are
+                        investing heavily in this infrastructure to support advanced use cases like industrial
+                        automation and autonomous vehicles that require guaranteed service levels.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>10Gbps Speeds</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-bolt"></i>
+                            <span>1ms Latency</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-server"></i>
+                            <span>Network Slicing</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">mmWave</span>
+                        <span class="feature-tag">SA Architecture</span>
+                        <span class="feature-tag">URLLC</span>
+                        <span class="feature-tag">Dynamic Spectrum Sharing</span>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="trend-item" data-category="iot">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Massive IoT Deployments</h3>
+                            <div class="trend-category">IoT</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">5G is enabling massive machine-type communications (mMTC) with the capability
+                        to connect up to 1 million devices per square kilometer. In 2024, we're seeing exponential
+                        growth in industrial IoT deployments leveraging 5G's reliability and low power requirements.
+                        Smart agriculture, asset tracking, and environmental monitoring systems are benefiting from 5G's
+                        ability to handle vast numbers of connected sensors with years of battery life. New RedCap
+                        (Reduced Capability) devices are making 5G IoT more affordable and energy-efficient for mid-tier
+                        applications.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-microchip"></i>
+                            <span>1M Devices/km²</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-battery-full"></i>
+                            <span>10+ Year Battery</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Cost-Efficient</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">NB-IoT</span>
+                        <span class="feature-tag">mMTC</span>
+                        <span class="feature-tag">RedCap</span>
+                        <span class="feature-tag">Smart Sensors</span>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="trend-item" data-category="industry">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Industry 4.0 Transformation</h3>
+                            <div class="trend-category">Industry 4.0</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">5G is the backbone of the fourth industrial revolution, enabling smart
+                        factories with real-time monitoring, predictive maintenance, and autonomous mobile robots. In
+                        2024, private 5G networks are being widely adopted in manufacturing facilities to provide
+                        secure, reliable connectivity for mission-critical operations. The combination of 5G with edge
+                        computing allows for real-time analytics and control of industrial processes, reducing downtime
+                        and improving efficiency. Digital twin technology is becoming mainstream, creating virtual
+                        replicas of physical assets that can be monitored and optimized in real-time.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-robot"></i>
+                            <span>Autonomous Bots</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-eye"></i>
+                            <span>Real-time Analytics</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-clock"></i>
+                            <span>99.999% Uptime</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Digital Twins</span>
+                        <span class="feature-tag">AR Maintenance</span>
+                        <span class="feature-tag">Predictive Analytics</span>
+                        <span class="feature-tag">Private Networks</span>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="trend-item" data-category="smartcity">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Smart City Infrastructure</h3>
+                            <div class="trend-category">Smart Cities</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Cities worldwide are leveraging 5G to build intelligent infrastructure that
+                        improves quality of life and operational efficiency. In 2024, we're seeing large-scale
+                        deployments of connected traffic systems that use real-time data to optimize flow and reduce
+                        congestion. Smart grids with 5G-enabled sensors are improving energy distribution and
+                        resilience. Public safety is being enhanced through connected surveillance systems and emergency
+                        response networks. These implementations are creating more sustainable urban environments while
+                        providing citizens with enhanced services and reduced costs.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-traffic-light"></i>
+                            <span>Smart Traffic</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Energy Grids</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Public Safety</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Connected Infrastructure</span>
+                        <span class="feature-tag">Intelligent Transport</span>
+                        <span class="feature-tag">Environmental Monitoring</span>
+                        <span class="feature-tag">Citizen Services</span>
+                    </div>
+                </div>
+
+                <!-- Trend 5 -->
+                <div class="trend-item" data-category="telecom">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Private 5G Networks</h3>
+                            <div class="trend-category">Telecom</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Enterprise adoption of private 5G networks is surging in 2024 as organizations
+                        seek dedicated, secure connectivity for their operations. These networks offer superior
+                        performance, reliability, and security compared to Wi-Fi, making them ideal for manufacturing
+                        plants, ports, mines, and campuses. Private 5G enables precise control over network parameters
+                        and quality of service, supporting mission-critical applications with guaranteed performance.
+                        The ability to keep sensitive data on-premises is particularly valuable for industries with
+                        strict compliance requirements like healthcare and finance.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-lock"></i>
+                            <span>Enhanced Security</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-building"></i>
+                            <span>Campus Networks</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Custom SLAs</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">On-premise</span>
+                        <span class="feature-tag">Network Control</span>
+                        <span class="feature-tag">Ultra-Reliable</span>
+                        <span class="feature-tag">Enterprise-grade</span>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="trend-item" data-category="iot">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Telemedicine Revolution</h3>
+                            <div class="trend-category">IoT</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">5G is transforming healthcare delivery through advanced telemedicine
+                        applications that require high bandwidth and low latency. In 2024, remote surgeries using
+                        5G-connected robotic systems are becoming more common, allowing specialists to operate on
+                        patients thousands of miles away. Real-time patient monitoring through wearable devices enables
+                        continuous care outside hospital settings. Augmented reality is being used for medical training
+                        and surgical assistance. These innovations are improving access to quality healthcare while
+                        reducing costs and hospital visits.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Remote Surgery</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-tablet-alt"></i>
+                            <span>Wearables</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-user-md"></i>
+                            <span>AR Assistance</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Remote Diagnostics</span>
+                        <span class="feature-tag">Real-time Monitoring</span>
+                        <span class="feature-tag">Emergency Response</span>
+                        <span class="feature-tag">Medical Training</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlight Section -->
+        <section class="highlight-section">
+            <div class="highlight-content">
+                <h2 class="highlight-title">The Future of 5G Technology</h2>
+                <p class="highlight-subtitle">As we progress through 2024, 5G continues to evolve beyond faster
+                    smartphones to become the foundational technology enabling transformative changes across every
+                    sector of the economy. The convergence of 5G with edge computing, AI, and IoT is creating
+                    unprecedented opportunities for innovation, from autonomous systems to immersive experiences that
+                    blend physical and digital worlds.</p>
+                <button class="btn btn-outline-light me-2"><i class="fas fa-book me-2"></i> Read Full Report</button>
+                <button class="btn btn-light"><i class="fas fa-video me-2"></i> Watch Technology Demo</button>
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> 5G Challenges & Considerations</h2>
+            <p>While 5G offers tremendous potential, its deployment and adoption come with significant challenges that
+                need to be addressed to fully realize its benefits. These issues span technical, regulatory, and
+                societal dimensions.</p>
+
+            <div class="trends-list">
+                <!-- Challenge 1 -->
+                <div class="trend-item">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Network Security Concerns</h3>
+                            <div class="trend-category">Security</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">The expanded attack surface of 5G networks presents new security challenges
+                        that require advanced solutions. The virtualization of network functions and increased number of
+                        connected devices create more potential entry points for cyber threats. In 2024, we're seeing
+                        the adoption of zero-trust architectures, quantum-resistant encryption, and AI-powered threat
+                        detection systems to protect 5G infrastructure. Supply chain security remains a critical
+                        concern, particularly for network equipment sourcing. Governments and enterprises are
+                        implementing stringent security frameworks to mitigate these risks.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-lock"></i>
+                            <span>Quantum Encryption</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Zero Trust</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Protection</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Encryption</span>
+                        <span class="feature-tag">Authentication</span>
+                        <span class="feature-tag">Threat Detection</span>
+                        <span class="feature-tag">Supply Chain</span>
+                    </div>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="trend-item">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Edge Computing Integration</h3>
+                            <div class="trend-category">Technology</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">The successful implementation of 5G depends on effective edge computing
+                        architectures to deliver ultra-low latency applications. Multi-access edge computing (MEC)
+                        brings computation and data storage closer to the end users, but requires significant
+                        infrastructure investment and coordination. In 2024, we're seeing challenges in standardizing
+                        edge platforms and managing distributed computing resources across telecom networks. The
+                        industry is working on solutions for seamless workload orchestration between cloud, edge, and
+                        endpoint devices to fully leverage 5G's potential.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-server"></i>
+                            <span>Local Processing</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-stopwatch"></i>
+                            <span>&lt;1ms Response</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-network-wired"></i>
+                            <span>Distributed</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">MEC</span>
+                        <span class="feature-tag">Fog Computing</span>
+                        <span class="feature-tag">Orchestration</span>
+                        <span class="feature-tag">Latency</span>
+                    </div>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="trend-item">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Spectrum & Infrastructure Challenges</h3>
+                            <div class="trend-category">Regulatory</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">The deployment of 5G faces significant spectrum allocation and physical
+                        infrastructure hurdles. Millimeter wave (mmWave) frequencies offer high bandwidth but have
+                        limited range and penetration, requiring dense networks of small cells. Mid-band spectrum
+                        provides a balance of coverage and capacity but is in high demand. In 2024, governments are
+                        working to allocate additional spectrum while addressing concerns about interference with
+                        existing services. The industry is also grappling with the logistical challenges of deploying
+                        the necessary infrastructure, particularly in urban areas where space is limited and permitting
+                        processes can be complex.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-broadcast-tower"></i>
+                            <span>mmWave</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>Range Limits</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Regulation</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Frequency Bands</span>
+                        <span class="feature-tag">Interference</span>
+                        <span class="feature-tag">Small Cells</span>
+                        <span class="feature-tag">Deployment</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html" class="footer-link"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html" class="footer-link"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html" class="footer-link"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <div class="social-links">
+                <a href="../social.html" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+    <script>
+        // Navbar Toggler
+        const navbarToggler = document.getElementById('navbarToggler');
+        const navbarCollapse = document.getElementById('navbarCollapse');
+
+        navbarToggler.addEventListener('click', () => {
+            navbarCollapse.classList.toggle('show');
+            navbarToggler.innerHTML = navbarCollapse.classList.contains('show')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close navbar when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarCollapse.classList.remove('show');
+                navbarToggler.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference or use preferred color scheme
+        if (localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.setAttribute('data-theme', 'dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+
+            themeIcon.classList.toggle('fa-moon');
+            themeIcon.classList.toggle('fa-sun');
+        });
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const trendItems = document.querySelectorAll('.trend-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                trendItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        item.classList.add('animate__animated', 'animate__fadeIn');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add animation to items on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.trend-item, .data-item').forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

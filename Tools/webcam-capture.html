@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html class='dark' lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+
+
+<head>
+  <!-- Primary Meta Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- SEO Meta Tags -->
+  <title>Free Online Webcam Photo Capture Tool | Rameez Tech Tools</title>
+  <meta name="description"
+    content="Capture high-quality photos directly from your webcam with our free online tool. No installation required - works in your browser instantly.">
+  <meta name="keywords"
+    content="webcam photo, online camera, capture photo, webcam snapshot, selfie tool, browser camera">
+  <meta name="author" content="Rameez Tech">
+  <link rel="canonical" href="https://yourdomain.com/webcam-capture" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/webcam-capture">
+  <meta property="og:title" content="Free Online Webcam Photo Capture Tool | Rameez Tech Tools">
+  <meta property="og:description"
+    content="Capture high-quality photos directly from your webcam with our free online tool.">
+  <meta property="og:image" content="https://yourdomain.com/images/webcam-capture-preview.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yourdomain.com/webcam-capture">
+  <meta name="twitter:title" content="Free Online Webcam Photo Capture Tool | Rameez Tech Tools">
+  <meta name="twitter:description"
+    content="Capture high-quality photos directly from your webcam with our free online tool.">
+  <meta name="twitter:image" content="https://yourdomain.com/images/webcam-capture-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Webcam Photo Capture",
+    "url": "https://yourdomain.com/webcam-capture",
+    "description": "Free online tool for capturing photos directly from your webcam in the browser.",
+    "applicationCategory": "PhotographyApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Rameez Tech Tools"
+    }
+  }
+  </script>
+
+
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          },
+          keyframes: {
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            'fade-out': {
+              '0%': { opacity: '1' },
+              '100%': { opacity: '0' }
+            }
+          },
+          animation: {
+            'fade-in': 'fade-in 0.3s ease-out',
+            'fade-out': 'fade-out 0.3s ease-out'
+          }
+        }
+      }
+    };
+  </script>
+
+
+  <style>
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.active {
+      display: block;
+      animation: fade-in 0.3s ease-out;
+    }
+
+    .mobile-menu.closing {
+      animation: fade-out 0.3s ease-out;
+    }
+  </style>
+
+
+</head>
+
+
+
+<body class='bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col'>
+
+
+
+
+  <!-- Enhanced Navigation -->
+  <nav class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center">
+          <a href="index.html"
+            class="text-white text-xl font-bold hover:text-blue-200 transition-colors duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Rameez Tech Tools
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block ml-10">
+            <div class="flex space-x-1">
+              <a href="index.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Dashboard</a>
+
+              <div class="relative group">
+                <button
+                  class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center"
+                  aria-expanded="false" aria-haspopup="true">
+                  <span>Photo Tools</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <div
+                  class="absolute right-0 mt-0 w-48 rounded-md shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none z-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-1"
+                  role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                  <div class="py-1" role="none">
+                    <a href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                      role="menuitem" tabindex="-1">Webcam Capture</a>
+                    <a href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                      role="menuitem" tabindex="-1">Image Editor</a>
+                    <a href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+                      role="menuitem" tabindex="-1">Photo Filters</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#"
+                class="text-white bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+                aria-current="page">Webcam Capture</a>
+              <a href="#"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Resources</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()"
+            class="text-sm bg-white dark:bg-gray-800 dark:text-white text-gray-800 border rounded px-3 py-1 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+            aria-label="Toggle dark mode">
+            <span class="dark:hidden">🌙 Dark</span>
+            <span class="hidden dark:inline">☀️ Light</span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button id="mobile-menu-button" type="button"
+              class="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-blue-200 hover:bg-blue-700 focus:outline-none transition-colors duration-200"
+              aria-controls="mobile-menu" aria-expanded="false">
+              <span class="sr-only">Open main menu</span>
+              <!-- Hamburger icon -->
+              <svg id="mobile-menu-open-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <!-- Close icon -->
+              <svg id="mobile-menu-close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-blue-700">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200">Dashboard</a>
+
+        <div class="relative">
+          <button id="mobile-dropdown-button"
+            class="text-white w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200 flex justify-between items-center"
+            aria-expanded="false">
+            <span>Photo Tools</span>
+            <svg id="mobile-dropdown-icon" xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 transform transition-transform duration-200" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div id="mobile-dropdown-menu" class="hidden pl-4 space-y-1">
+            <a href="#"
+              class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200">Webcam
+              Capture</a>
+            <a href="#"
+              class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200">Image
+              Editor</a>
+            <a href="#"
+              class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200">Photo
+              Filters</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="bg-blue-800 text-white block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Webcam
+          Capture</a>
+        <a href="#"
+          class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Main Content -->
+  <main class="flex-grow p-6 max-w-4xl mx-auto w-full">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
+      <h1 class="text-2xl font-bold mb-2" itemprop="name">📸 Webcam Photo Capture</h1>
+      <p class="mb-6 text-gray-600 dark:text-gray-300">
+        Take photos directly from your webcam. Perfect for profile pictures, ID photos, or quick snapshots.
+      </p>
+
+      <div class="flex flex-col items-center gap-6">
+        <!-- Camera View -->
+        <div class="relative">
+          <video id="webcam" autoplay playsinline
+            class="border-4 border-gray-300 dark:border-gray-600 rounded-lg shadow-lg w-full max-w-md"></video>
+          <div id="flash"
+            class="absolute inset-0 bg-white opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+        </div>
+
+        <!-- Canvas (hidden) -->
+        <canvas id="canvas" class="hidden"></canvas>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="capturePhoto()" id="captureBtn"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Capture Photo
+          </button>
+
+          <button onclick="resetCamera()"
+            class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset
+          </button>
+
+          <button onclick="downloadPhoto()" id="downloadBtn"
+            class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download
+          </button>
+        </div>
+
+        <!-- Camera Selector -->
+        <div id="cameraSelectContainer" class="w-full max-w-md">
+          <label for="cameraSelect" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select
+            Camera:</label>
+          <select id="cameraSelect" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600">
+            <option value="">Loading cameras...</option>
+          </select>
+        </div>
+
+        <!-- Output -->
+        <div id="output" class="w-full max-w-md flex flex-col items-center"></div>
+      </div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 prose dark:prose-invert max-w-none">
+      <h2 class="text-xl font-bold mb-4">About Our Webcam Capture Tool</h2>
+      <p>Our webcam photo capture tool provides a simple way to take pictures directly in your browser without any
+        software installation.</p>
+
+      <h3 class="font-semibold mt-4">Key Features</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Works on all modern browsers (Chrome, Firefox, Edge, Safari)</li>
+        <li>No images are uploaded to servers - everything stays on your device</li>
+        <li>Supports multiple camera devices (front and rear cameras)</li>
+        <li>High-resolution image capture</li>
+        <li>Instant download in PNG format</li>
+      </ul>
+
+      <h3 class="font-semibold mt-4">Common Uses</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Profile pictures for social media</li>
+        <li>Quick ID photos</li>
+        <li>Online meeting avatars</li>
+        <li>Documenting items for sale</li>
+        <li>Video conference preparation</li>
+      </ul>
+
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+        <h3 class="font-semibold text-blue-800 dark:text-blue-200">Privacy Notice</h3>
+        <p class="text-blue-700 dark:text-blue-300">This tool runs entirely in your browser. We never access your camera
+          feed or store any photos you take.</p>
+      </div>
+    </article>
+  </main>
+
+
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Rameez Tech Tools</h3>
+          <p class="text-gray-400">Free online tools for photography, design, and productivity.</p>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4">Photo Tools</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Webcam Capture</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Image Editor</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Photo Filters</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Tutorials</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4">Support</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>© 2025 Rameez Tech Tools. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+  <script>
+    // DOM Elements
+    const video = document.getElementById('webcam');
+    const canvas = document.getElementById('canvas');
+    const output = document.getElementById('output');
+    const flash = document.getElementById('flash');
+    const cameraSelect = document.getElementById('cameraSelect');
+    const captureBtn = document.getElementById('captureBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuOpenIcon = document.getElementById('mobile-menu-open-icon');
+    const mobileMenuCloseIcon = document.getElementById('mobile-menu-close-icon');
+    const mobileDropdownButton = document.getElementById('mobile-dropdown-button');
+    const mobileDropdownMenu = document.getElementById('mobile-dropdown-menu');
+    const mobileDropdownIcon = document.getElementById('mobile-dropdown-icon');
+
+    let stream = null;
+    let currentPhotoUrl = null;
+    let isMobileMenuOpen = false;
+
+    // Toggle mobile menu
+    mobileMenuButton.addEventListener('click', function () {
+      isMobileMenuOpen = !isMobileMenuOpen;
+
+      // Toggle aria-expanded
+      this.setAttribute('aria-expanded', isMobileMenuOpen);
+
+      // Toggle icons
+      mobileMenuOpenIcon.classList.toggle('hidden');
+      mobileMenuCloseIcon.classList.toggle('hidden');
+
+      // Handle menu animation
+      if (isMobileMenuOpen) {
+        mobileMenu.classList.remove('closing');
+        mobileMenu.classList.add('active');
+      } else {
+        mobileMenu.classList.add('closing');
+        setTimeout(() => {
+          mobileMenu.classList.remove('active');
+        }, 300); // Match this with your animation duration
+      }
+    });
+
+    // Toggle mobile dropdown menu
+    mobileDropdownButton.addEventListener('click', function () {
+      const isExpanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !isExpanded);
+      mobileDropdownMenu.classList.toggle('hidden');
+      mobileDropdownIcon.classList.toggle('rotate-90');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (event) {
+      if (isMobileMenuOpen &&
+        !mobileMenu.contains(event.target) &&
+        !mobileMenuButton.contains(event.target)) {
+        mobileMenuButton.click();
+      }
+    });
+
+    // Initialize camera
+    async function initCamera() {
+      try {
+        // Get available cameras
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const videoDevices = devices.filter(device => device.kind === 'videoinput');
+
+        if (videoDevices.length === 0) {
+          throw new Error('No cameras found');
+        }
+
+        // Populate camera select
+        cameraSelect.innerHTML = '';
+        videoDevices.forEach((device, index) => {
+          const option = document.createElement('option');
+          option.value = device.deviceId;
+          option.text = device.label || `Camera ${index + 1}`;
+          cameraSelect.appendChild(option);
+        });
+
+        // Start with first camera
+        await startCamera(videoDevices[0].deviceId);
+
+        // Handle camera selection change
+        cameraSelect.addEventListener('change', async () => {
+          if (cameraSelect.value) {
+            await startCamera(cameraSelect.value);
+          }
+        });
+
+      } catch (error) {
+        console.error('Camera error:', error);
+        output.innerHTML = `
+          <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100">
+            <p>Error accessing camera: ${error.message}</p>
+            <p class="mt-2">Make sure you've granted camera permissions and that your camera is connected.</p>
+          </div>
+        `;
+        captureBtn.disabled = true;
+      }
+    }
+
+    // Start specific camera
+    async function startCamera(deviceId) {
+      // Stop any existing stream
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+
+      // Get new stream
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          deviceId: { exact: deviceId },
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        }
+      });
+
+      video.srcObject = stream;
+
+      // Set canvas size to match video
+      const settings = stream.getVideoTracks()[0].getSettings();
+      canvas.width = settings.width || 640;
+      canvas.height = settings.height || 480;
+    }
+
+    // Capture photo
+    function capturePhoto() {
+      // Flash effect
+      flash.classList.add('opacity-80');
+      setTimeout(() => flash.classList.remove('opacity-80'), 200);
+
+      // Capture to canvas
+      const context = canvas.getContext('2d');
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // Create image URL
+      if (currentPhotoUrl) {
+        URL.revokeObjectURL(currentPhotoUrl);
+      }
+      currentPhotoUrl = canvas.toDataURL('image/png');
+
+      // Show preview and download button
+      output.innerHTML = `
+        <div class="bg-gray-100 dark:bg-gray-700 p-2 rounded-lg shadow-lg mb-4">
+          <img src="${currentPhotoUrl}" class="max-w-full rounded" alt="Captured photo"/>
+        </div>
+      `;
+
+      downloadBtn.classList.remove('hidden');
+    }
+
+    // Download photo
+    function downloadPhoto() {
+      if (!currentPhotoUrl) return;
+
+      const a = document.createElement('a');
+      a.href = currentPhotoUrl;
+      a.download = `photo_${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      // Show download confirmation
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg animate-fade-in';
+      toast.textContent = 'Photo downloaded!';
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+    }
+
+    // Reset camera
+    function resetCamera() {
+      output.innerHTML = '';
+      downloadBtn.classList.add('hidden');
+    }
+
+    // Toggle dark mode
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // Initialize
+    window.onload = () => {
+      // Set theme
+      if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Initialize camera
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        initCamera();
+      } else {
+        output.innerHTML = `
+          <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100">
+            <p>Your browser doesn't support webcam access or you're not using HTTPS.</p>
+          </div>
+        `;
+        captureBtn.disabled = true;
+      }
+    };
+  </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Routines for All Levels</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #0077b6;
+            --secondary: #023e8a;
+            --accent: #00b4d8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #FFC107;
+            --danger: #dc3545;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: black;
+        }
+
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%23f5f7fa" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%23f5f7fa" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23f5f7fa"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Workout Types Section */
+        .workout-types {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.2s forwards;
+        }
+
+        .workout-types h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .workout-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .workout-tab {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .workout-tab:hover {
+            background-color: #e6f7ff;
+        }
+
+        .workout-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .workout-content {
+            display: none;
+            padding: 1.5rem;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+        }
+
+        .workout-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .workout-content h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .workout-content ul {
+            list-style-position: inside;
+            margin-bottom: 1rem;
+        }
+
+        .workout-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Workout Planner */
+        .workout-planner {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.5s forwards;
+        }
+
+        .workout-planner h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .planner-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .planner-select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        select,
+        button {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-family: var(--font-main);
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: var(--secondary);
+        }
+
+        .workout-plan {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .workout-plan.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .exercise {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .exercise:last-child {
+            border-bottom: none;
+        }
+
+        .exercise h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .exercise h4 i {
+            margin-right: 10px;
+        }
+
+        /* Exercise Timer */
+        .exercise-timer {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.8s forwards;
+        }
+
+        .exercise-timer h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .timer-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timer-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            min-width: 100px;
+        }
+
+        .timer-btn.start {
+            background-color: var(--success);
+        }
+
+        .timer-btn.pause {
+            background-color: var(--warning);
+        }
+
+        .timer-btn.reset {
+            background-color: var(--danger);
+        }
+
+        .exercise-demo {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .exercise-demo img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 2.1s forwards;
+        }
+
+        .progress-tracker h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .progress-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-form input {
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-family: var(--font-main);
+            font-size: 1rem;
+        }
+
+        .progress-chart {
+            height: 200px;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+            margin-top: 1.5rem;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            height: 30px;
+            background-color: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+
+            .workout-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .planner-controls {
+                flex-direction: column;
+            }
+
+            .progress-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-dumbbell"></i>FitLife
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Fitness Routines for All Levels</h1>
+            <p class="subtitle">Build strength, endurance, and confidence with these customizable workout plans</p>
+        </div>
+        <div class="header-wave"></div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>Why Regular Exercise Matters</h2>
+            <p>Regular physical activity is one of the most important things you can do for your health. It can help
+                control your weight, reduce your risk of chronic diseases, improve your mental health, and increase your
+                chances of living longer.</p>
+            <p>Whether you're a beginner or an experienced athlete, this guide will help you find the right fitness
+                routine to match your goals and lifestyle.</p>
+        </section>
+
+        <section class="tips-container" id="tipsContainer">
+            <!-- Tips will be added via JavaScript -->
+        </section>
+
+        <section class="workout-types">
+            <h2>Types of Workouts</h2>
+            <p>Different workout types target different fitness goals. Explore the options below:</p>
+
+            <div class="workout-tabs">
+                <div class="workout-tab active" data-tab="strength">Strength Training</div>
+                <div class="workout-tab" data-tab="cardio">Cardio</div>
+                <div class="workout-tab" data-tab="hiit">HIIT</div>
+                <div class="workout-tab" data-tab="flexibility">Flexibility</div>
+            </div>
+
+            <div class="workout-content active" id="strength-content">
+                <h3><i class="fas fa-weight-hanging"></i> Strength Training</h3>
+                <p>Builds muscle, increases metabolism, and strengthens bones. Ideal for:</p>
+                <ul>
+                    <li>Increasing muscle mass</li>
+                    <li>Boosting metabolism</li>
+                    <li>Improving bone density</li>
+                    <li>Enhancing functional strength</li>
+                </ul>
+                <p><strong>Equipment needed:</strong> Dumbbells, resistance bands, or bodyweight exercises</p>
+                <p><strong>Frequency:</strong> 2-3 times per week (allow rest days between sessions)</p>
+            </div>
+
+            <div class="workout-content" id="cardio-content">
+                <h3><i class="fas fa-running"></i> Cardiovascular Exercise</h3>
+                <p>Improves heart health, burns calories, and boosts endurance. Ideal for:</p>
+                <ul>
+                    <li>Improving cardiovascular health</li>
+                    <li>Burning calories</li>
+                    <li>Increasing stamina</li>
+                    <li>Reducing stress</li>
+                </ul>
+                <p><strong>Examples:</strong> Running, cycling, swimming, dancing</p>
+                <p><strong>Frequency:</strong> 3-5 times per week for 30+ minutes</p>
+            </div>
+
+            <div class="workout-content" id="hiit-content">
+                <h3><i class="fas fa-bolt"></i> HIIT (High Intensity Interval Training)</h3>
+                <p>Short bursts of intense exercise followed by recovery periods. Ideal for:</p>
+                <ul>
+                    <li>Efficient calorie burning</li>
+                    <li>Improving cardiovascular fitness</li>
+                    <li>Boosting metabolism</li>
+                    <li>Time-efficient workouts</li>
+                </ul>
+                <p><strong>Structure:</strong> 20-30 seconds intense effort, 10-30 seconds rest, repeat</p>
+                <p><strong>Frequency:</strong> 2-3 times per week (not on consecutive days)</p>
+            </div>
+
+            <div class="workout-content" id="flexibility-content">
+                <h3><i class="fas fa-spa"></i> Flexibility & Mobility</h3>
+                <p>Improves range of motion, reduces injury risk, and promotes relaxation. Ideal for:</p>
+                <ul>
+                    <li>Increasing range of motion</li>
+                    <li>Reducing muscle stiffness</li>
+                    <li>Improving posture</li>
+                    <li>Enhancing recovery</li>
+                </ul>
+                <p><strong>Examples:</strong> Yoga, Pilates, dynamic stretching</p>
+                <p><strong>Frequency:</strong> Daily or at least 3-4 times per week</p>
+            </div>
+        </section>
+
+        <section class="workout-planner">
+            <h2>Personalized Workout Planner</h2>
+            <p>Create a custom workout plan based on your fitness level and goals:</p>
+
+            <div class="planner-controls">
+                <div class="planner-select">
+                    <label for="fitness-level">Fitness Level</label>
+                    <select id="fitness-level">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="planner-select">
+                    <label for="workout-goal">Primary Goal</label>
+                    <select id="workout-goal">
+                        <option value="strength">Build Strength</option>
+                        <option value="endurance">Improve Endurance</option>
+                        <option value="weight-loss">Lose Weight</option>
+                        <option value="toning">Tone Muscles</option>
+                    </select>
+                </div>
+
+                <div class="planner-select">
+                    <label for="workout-time">Available Time</label>
+                    <select id="workout-time">
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generate-plan">Generate Workout Plan</button>
+
+            <div class="workout-plan" id="workout-plan">
+                <!-- Workout plan will be inserted here -->
+            </div>
+        </section>
+
+        <section class="exercise-timer">
+            <h2>Exercise Timer</h2>
+            <p>Use this timer for interval training or to time your exercise sets:</p>
+
+            <div class="timer-container">
+                <div class="timer-display" id="timer-display">00:00</div>
+
+                <div class="timer-controls">
+                    <button class="timer-btn start" id="start-timer"><i class="fas fa-play"></i> Start</button>
+                    <button class="timer-btn pause" id="pause-timer"><i class="fas fa-pause"></i> Pause</button>
+                    <button class="timer-btn reset" id="reset-timer"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+            </div>
+
+            <div class="exercise-demo">
+                <h3>Exercise Demonstration</h3>
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                    alt="Woman doing squats">
+                <p>Squats - A fundamental lower body exercise</p>
+            </div>
+        </section>
+
+        <section class="progress-tracker">
+            <h2>Fitness Progress Tracker</h2>
+            <p>Track your weekly workouts and see your progress:</p>
+
+            <div class="progress-form">
+                <input type="text" id="exercise-name" placeholder="Exercise name">
+                <input type="number" id="exercise-sets" placeholder="Number of sets">
+                <input type="number" id="exercise-reps" placeholder="Reps per set">
+                <input type="number" id="exercise-weight" placeholder="Weight (lbs/kg)">
+            </div>
+
+            <button id="add-exercise">Add Exercise</button>
+
+            <div class="progress-chart">
+                <h4>Weekly Workout Completion</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>0%</span>
+                    <span>50%</span>
+                    <span>100%</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+    <script>
+        // Fitness Tips Data
+        const fitnessTips = [
+            {
+                title: "Start Slowly",
+                icon: "🐢",
+                content: "If you're new to exercise, begin with shorter, easier workouts and gradually increase intensity."
+            },
+            {
+                title: "Mix It Up",
+                icon: "🔄",
+                content: "Combine different workout types (strength, cardio, flexibility) for balanced fitness."
+            },
+            {
+                title: "Proper Form",
+                icon: "🧘",
+                content: "Focus on technique rather than weight or speed to prevent injuries."
+            },
+            {
+                title: "Stay Consistent",
+                icon: "📅",
+                content: "Aim for regular workouts rather than occasional intense sessions."
+            },
+            {
+                title: "Warm Up",
+                icon: "🔥",
+                content: "Always start with 5-10 minutes of light cardio and dynamic stretching."
+            },
+            {
+                title: "Recovery Matters",
+                icon: "💤",
+                content: "Rest days are when your body repairs and gets stronger."
+            },
+            {
+                title: "Hydrate Well",
+                icon: "💧",
+                content: "Drink water before, during, and after workouts."
+            },
+            {
+                title: "Listen to Your Body",
+                icon: "👂",
+                content: "Some muscle soreness is normal, but sharp pain means you should stop."
+            }
+        ];
+
+        // Render Tips
+        const tipsContainer = document.getElementById('tipsContainer');
+
+        fitnessTips.forEach((tip, index) => {
+            const tipCard = document.createElement('div');
+            tipCard.className = 'tip-card';
+            tipCard.innerHTML = `
+                <h3><span class="tip-icon">${tip.icon}</span>${tip.title}</h3>
+                <p>${tip.content}</p>
+            `;
+            tipsContainer.appendChild(tipCard);
+
+            // Animate each card with a delay
+            setTimeout(() => {
+                tipCard.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                tipCard.style.opacity = '1';
+                tipCard.style.transform = 'translateY(0)';
+            }, 700 + (index * 100));
+        });
+
+        // Workout Types Tabs
+        const workoutTabs = document.querySelectorAll('.workout-tab');
+        const workoutContents = document.querySelectorAll('.workout-content');
+
+        workoutTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabName = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                workoutTabs.forEach(t => t.classList.remove('active'));
+                workoutContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(`${tabName}-content`).classList.add('active');
+            });
+        });
+
+        // Workout Planner
+        const generatePlanBtn = document.getElementById('generate-plan');
+        const workoutPlan = document.getElementById('workout-plan');
+
+        generatePlanBtn.addEventListener('click', function () {
+            const fitnessLevel = document.getElementById('fitness-level').value;
+            const workoutGoal = document.getElementById('workout-goal').value;
+            const workoutTime = document.getElementById('workout-time').value;
+
+            let planHTML = '<h3>Your Custom Workout Plan</h3><div class="exercises">';
+
+            // Generate plan based on selections
+            if (workoutGoal === 'strength') {
+                planHTML += `
+                    <div class="exercise">
+                        <h4><i class="fas fa-dumbbell"></i> Warm-up (5-10 minutes)</h4>
+                        <p>Light cardio (jumping jacks, jogging in place) and dynamic stretches</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-dumbbell"></i> Strength Exercises (${workoutTime - 10} minutes)</h4>
+                        <p>${fitnessLevel === 'beginner' ? 'Bodyweight squats (3 sets of 10-12)' :
+                        fitnessLevel === 'intermediate' ? 'Barbell squats (4 sets of 8-10)' :
+                            'Barbell squats (5 sets of 5)'}</p>
+                        <p>${fitnessLevel === 'beginner' ? 'Push-ups (3 sets of 8-10)' :
+                        fitnessLevel === 'intermediate' ? 'Bench press (4 sets of 8-10)' :
+                            'Bench press (5 sets of 5)'}</p>
+                        <p>${fitnessLevel === 'beginner' ? 'Bent-over rows (3 sets of 10-12)' :
+                        fitnessLevel === 'intermediate' ? 'Deadlifts (4 sets of 6-8)' :
+                            'Deadlifts (5 sets of 3)'}</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-dumbbell"></i> Cool-down (5 minutes)</h4>
+                        <p>Static stretching focusing on worked muscles</p>
+                    </div>
+                `;
+            } else if (workoutGoal === 'endurance') {
+                planHTML += `
+                    <div class="exercise">
+                        <h4><i class="fas fa-running"></i> Warm-up (5 minutes)</h4>
+                        <p>Light jogging and dynamic stretches</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-running"></i> Main Workout (${workoutTime - 10} minutes)</h4>
+                        <p>${fitnessLevel === 'beginner' ? 'Alternate 1 minute jogging with 1 minute walking' :
+                        fitnessLevel === 'intermediate' ? 'Steady pace run (70% effort)' :
+                            'Interval training: 400m fast / 200m slow repeats'}</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-running"></i> Cool-down (5 minutes)</h4>
+                        <p>Walking and stretching</p>
+                    </div>
+                `;
+            } else if (workoutGoal === 'weight-loss') {
+                planHTML += `
+                    <div class="exercise">
+                        <h4><i class="fas fa-fire"></i> Warm-up (5 minutes)</h4>
+                        <p>Jump rope or jumping jacks</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-fire"></i> Circuit Training (${workoutTime - 10} minutes)</h4>
+                        <p>Complete 3-5 rounds of:</p>
+                        <p>• ${fitnessLevel === 'beginner' ? 'Bodyweight squats (15 reps)' :
+                        'Goblet squats (12 reps)'}</p>
+                        <p>• ${fitnessLevel === 'beginner' ? 'Push-ups (10 reps)' :
+                        'Burpees (10 reps)'}</p>
+                        <p>• ${fitnessLevel === 'beginner' ? 'Walking lunges (10 each leg)' :
+                        'Jump lunges (8 each leg)'}</p>
+                        <p>• Plank (${fitnessLevel === 'beginner' ? '30 seconds' :
+                        fitnessLevel === 'intermediate' ? '45 seconds' :
+                            '60 seconds'})</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-fire"></i> Cool-down (5 minutes)</h4>
+                        <p>Stretching and deep breathing</p>
+                    </div>
+                `;
+            } else if (workoutGoal === 'toning') {
+                planHTML += `
+                    <div class="exercise">
+                        <h4><i class="fas fa-spa"></i> Warm-up (5 minutes)</h4>
+                        <p>Light cardio and dynamic stretches</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-spa"></i> Toning Exercises (${workoutTime - 10} minutes)</h4>
+                        <p>${fitnessLevel === 'beginner' ? 'Bodyweight exercises with high reps (15-20)' :
+                        'Light weights with moderate reps (12-15)'}</p>
+                        <p>• Squats with shoulder press</p>
+                        <p>• Lunges with bicep curls</p>
+                        <p>• Glute bridges with chest press</p>
+                        <p>• Plank rows</p>
+                    </div>
+                    <div class="exercise">
+                        <h4><i class="fas fa-spa"></i> Cool-down (5 minutes)</h4>
+                        <p>Yoga-inspired stretches</p>
+                    </div>
+                `;
+            }
+
+            planHTML += '</div><p>Remember to adjust weights and intensity based on your ability.</p>';
+            workoutPlan.innerHTML = planHTML;
+            workoutPlan.classList.add('show');
+        });
+
+        // Exercise Timer
+        const timerDisplay = document.getElementById('timer-display');
+        const startBtn = document.getElementById('start-timer');
+        const pauseBtn = document.getElementById('pause-timer');
+        const resetBtn = document.getElementById('reset-timer');
+
+        let seconds = 0;
+        let timer;
+        let isRunning = false;
+
+        function formatTime(secs) {
+            const mins = Math.floor(secs / 60);
+            const remainingSecs = secs % 60;
+            return `${mins.toString().padStart(2, '0')}:${remainingSecs.toString().padStart(2, '0')}`;
+        }
+
+        startBtn.addEventListener('click', function () {
+            if (!isRunning) {
+                timer = setInterval(() => {
+                    seconds++;
+                    timerDisplay.textContent = formatTime(seconds);
+                }, 1000);
+                isRunning = true;
+            }
+        });
+
+        pauseBtn.addEventListener('click', function () {
+            clearInterval(timer);
+            isRunning = false;
+        });
+
+        resetBtn.addEventListener('click', function () {
+            clearInterval(timer);
+            seconds = 0;
+            timerDisplay.textContent = formatTime(seconds);
+            isRunning = false;
+        });
+
+        // Progress Tracker
+        const addExerciseBtn = document.getElementById('add-exercise');
+        const progressFill = document.getElementById('progress-fill');
+        let progress = 0;
+
+        addExerciseBtn.addEventListener('click', function () {
+            // In a real app, you would save the exercise data
+            // For this demo, we'll just increase the progress
+            progress += 12.5; // 1/8 of 100%
+            if (progress > 100) progress = 100;
+            progressFill.style.width = `${progress}%`;
+
+            // Reset form
+            document.getElementById('exercise-name').value = '';
+            document.getElementById('exercise-sets').value = '';
+            document.getElementById('exercise-reps').value = '';
+            document.getElementById('exercise-weight').value = '';
+        });
+    </script>
+
+
+</body>
+
+</html>

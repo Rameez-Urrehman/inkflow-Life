@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTrends 2024 | Software Development Trends</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --card-bg: #ffffff;
+            --body-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-dark: #6366f1;
+            --secondary: #34d399;
+            --accent: #fbbf24;
+            --dark: #e2e8f0;
+            --darker: #f8fafc;
+            --light: #1e293b;
+            --gray: #64748b;
+            --card-bg: #1e293b;
+            --body-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--body-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgb(184, 182, 182);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            color: var(--dark);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Main Content */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 0;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            margin-top: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .card[data-category="frontend"] .card-icon {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .card[data-category="backend"] .card-icon {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+        }
+
+        .card[data-category="devops"] .card-icon {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .card[data-category="ai"] .card-icon {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--darker);
+        }
+
+        .card-text {
+            color: var(--gray);
+            margin-bottom: 1.25rem;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .card-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .card-stat i {
+            color: var(--primary);
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .stat-card.ai .stat-icon,
+        .stat-card.ai .stat-value {
+            color: var(--secondary);
+        }
+
+        .stat-card.devops .stat-icon,
+        .stat-card.devops .stat-value {
+            color: var(--accent);
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            border: none;
+            background-color: var(--card-bg);
+            color: var(--dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .filter-btn.frontend.active {
+            background-color: #3b82f6;
+        }
+
+        .filter-btn.backend.active {
+            background-color: #7c3aed;
+        }
+
+        .filter-btn.devops.active {
+            background-color: #f59e0b;
+        }
+
+        .filter-btn.ai.active {
+            background-color: #10b981;
+        }
+
+        /* Section */
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--darker);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            color: var(--light);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-link {
+            color: var(--gray);
+            font-size: 1.25rem;
+            transition: color 0.2s ease;
+        }
+
+        .social-link:hover {
+            color: var(--primary-light);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: var(--card-bg);
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+
+            .navbar-collapse.show {
+                transform: translateY(0);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                padding: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../technology.html">
+                <i class="fas fa-code"></i>
+                <span>DevTrends</span>
+            </a>
+            <button class="navbar-toggler" type="button" id="navbarToggler">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../category.html"><i class="fas fa-list"></i> Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../contect.html"><i class="fas fa-envelope"></i> Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+
+                    <a href="../signin.html">
+                        <button class="btn btn-sm btn-outline-primary me-2"><i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+                    </a>
+
+                    <a href="../signup.html">
+                        <button class="btn btn-sm btn-primary"><i class="fas fa-user-plus"></i> Sign Up</button>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero mb-5">
+            <div class="container">
+                <h1>Software Development Trends 2024</h1>
+                <p>Discover the technologies shaping the future of software engineering and how they can transform your
+                    development workflow.</p>
+                <button class="btn btn-light btn-lg px-4"><i class="fas fa-play me-2"></i> Watch Overview</button>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Industry Insights</h2>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="stat-value" id="devCount">0</div>
+                        <p>Developers Worldwide</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card ai">
+                        <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                        <div class="stat-value" id="aiGrowth">0</div>
+                        <p>AI Adoption Growth</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card devops">
+                        <div class="stat-icon"><i class="fas fa-cloud"></i></div>
+                        <div class="stat-value" id="cloudAdoption">0</div>
+                        <p>Cloud-Native Usage</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="stat-value" id="mobileDevs">0</div>
+                        <p>Mobile Developers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-layer-group"></i> All Trends
+            </button>
+            <button class="filter-btn frontend" data-filter="frontend">
+                <i class="fas fa-paint-brush"></i> Frontend
+            </button>
+            <button class="filter-btn backend" data-filter="backend">
+                <i class="fas fa-server"></i> Backend
+            </button>
+            <button class="filter-btn devops" data-filter="devops">
+                <i class="fas fa-cloud"></i> DevOps
+            </button>
+            <button class="filter-btn ai" data-filter="ai">
+                <i class="fas fa-brain"></i> AI/ML
+            </button>
+        </div>
+
+        <!-- Trends Grid -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="fas fa-star"></i> Top Trends</h2>
+            <div class="row g-4">
+                <!-- Trend 1 -->
+                <div class="col-lg-4 col-md-6" data-category="ai">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-robot"></i>
+                            <span class="card-badge">AI</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">AI-Assisted Development</h3>
+                            <p class="card-text">Tools like GitHub Copilot are transforming how developers write code
+                                with AI pair programming.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>55% adoption</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Since 2022</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">GitHub Copilot</span>
+                                <span class="card-tag">Codex</span>
+                                <span class="card-tag">Tabnine</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="col-lg-4 col-md-6" data-category="frontend">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span class="card-badge">Frontend</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Web Components</h3>
+                            <p class="card-text">Framework-agnostic component model gaining traction with improved
+                                browser support.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>All major browsers</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>Reusable</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Custom Elements</span>
+                                <span class="card-tag">Shadow DOM</span>
+                                <span class="card-tag">Lit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="col-lg-4 col-md-6" data-category="backend">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                            <span class="card-badge">Backend</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Serverless Architecture</h3>
+                            <p class="card-text">Focus on business logic while cloud providers manage infrastructure and
+                                scaling.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>30% growth</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>AWS/Lambda</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Lambda</span>
+                                <span class="card-tag">Cloud Functions</span>
+                                <span class="card-tag">Edge Computing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="col-lg-4 col-md-6" data-category="devops">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-code-merge"></i>
+                            <span class="card-badge">DevOps</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">GitOps</h3>
+                            <p class="card-text">Declarative infrastructure management using Git as the single source of
+                                truth.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-code-merge"></i>
+                                    <span>Git as source</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Continuous sync</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">ArgoCD</span>
+                                <span class="card-tag">Flux</span>
+                                <span class="card-tag">Kubernetes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend 5 -->
+                <div class="col-lg-4 col-md-6" data-category="frontend">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fab fa-react"></i>
+                            <span class="card-badge">Frontend</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">React Server Components</h3>
+                            <p class="card-text">Zero-bundle-size components that run on the server for improved
+                                performance.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Faster load</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-database"></i>
+                                    <span>Direct DB access</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Next.js</span>
+                                <span class="card-tag">Reduced JS</span>
+                                <span class="card-tag">Streaming</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="col-lg-4 col-md-6" data-category="ai">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fas fa-vial"></i>
+                            <span class="card-badge">AI</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">AI-Powered Testing</h3>
+                            <p class="card-text">Automated test generation and maintenance using machine learning.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-bug"></i>
+                                    <span>90% coverage</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-clock"></i>
+                                    <span>70% faster</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Testim</span>
+                                <span class="card-tag">Applitools</span>
+                                <span class="card-tag">Self-healing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlight Section -->
+        <section class="hero mb-5">
+            <div class="container text-center">
+                <h2>The Future of Development</h2>
+                <p class="mb-4">How AI and cloud-native technologies are transforming software engineering workflows</p>
+                <button class="btn btn-outline-light me-2"><i class="fas fa-book me-2"></i> Read Report</button>
+                <button class="btn btn-light"><i class="fas fa-download me-2"></i> Download PDF</button>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section class="mb-5">
+            <h2 class="section-title"><i class="fas fa-code"></i> Emerging Languages</h2>
+            <div class="row g-4">
+                <!-- Language 1 -->
+                <div class="col-lg-4 col-md-6" data-category="backend">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fab fa-rust"></i>
+                            <span class="card-badge">Backend</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Rust Adoption</h3>
+                            <p class="card-text">Memory-safe language growing in systems programming and WebAssembly.
+                            </p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Most loved</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>High performance</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Memory safety</span>
+                                <span class="card-tag">WASM</span>
+                                <span class="card-tag">Linux kernel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language 2 -->
+                <div class="col-lg-4 col-md-6" data-category="backend">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fab fa-golang"></i>
+                            <span class="card-badge">Backend</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Go for Cloud</h3>
+                            <p class="card-text">Simple, efficient language powering cloud-native applications and
+                                microservices.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Cloud native</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Fast compile</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">Concurrency</span>
+                                <span class="card-tag">Kubernetes</span>
+                                <span class="card-tag">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language 3 -->
+                <div class="col-lg-4 col-md-6" data-category="ai">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i class="fab fa-python"></i>
+                            <span class="card-badge">AI</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Python for AI</h3>
+                            <p class="card-text">Dominant language for machine learning and data science continues to
+                                evolve.</p>
+                            <div class="card-stats">
+                                <div class="card-stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>#1 for AI</span>
+                                </div>
+                                <div class="card-stat">
+                                    <i class="fas fa-book"></i>
+                                    <span>Rich ecosystem</span>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="card-tag">PyTorch</span>
+                                <span class="card-tag">TensorFlow</span>
+                                <span class="card-tag">Pandas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="text-center mb-4">
+                <h3 class="text-white">Stay Updated with DevTrends</h3>
+                <p class="text-muted" style="color: white !important;">Subscribe to our newsletter for the latest in
+                    software development</p>
+                <div class="d-flex justify-content-center">
+                    <input type="email" class="form-control w-auto me-2" placeholder="Your email">
+                    <button class="btn btn-primary">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="../contect.html" class="footer-link"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../privacy.html" class="footer-link"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="../terms-service.html" class="footer-link"><i class="fas fa-file-alt"></i> Terms and
+                    Services</a>
+            </div>
+            <div class="social-links">
+                <a href="../social.html" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2024 DevTrends. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        // Navbar Toggler
+        const navbarToggler = document.getElementById('navbarToggler');
+        const navbarCollapse = document.getElementById('navbarCollapse');
+
+        navbarToggler.addEventListener('click', () => {
+            navbarCollapse.classList.toggle('show');
+            navbarToggler.innerHTML = navbarCollapse.classList.contains('show')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Counter animation
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const trendCards = document.querySelectorAll('[data-category]');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                trendCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize counters when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            animateValue('devCount', 0, 28000000, 2000);
+            animateValue('aiGrowth', 0, 87, 2000);
+            animateValue('cloudAdoption', 0, 76, 2000);
+            animateValue('mobileDevs', 0, 12000000, 2000);
+        });
+    </script>
+
+
+
+</body>
+
+</html>

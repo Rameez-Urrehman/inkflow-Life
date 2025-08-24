@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Math Quiz Shooter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #111;
+            color: white;
+            overflow: hidden;
+            overflow-y: auto;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2f00ff;
+            text-shadow: 1px 1px 2px #fff;
+            margin-top: 20px;
+        }
+
+        /* Navbar styles */
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffa500;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+
+        footer a {
+            color: #ffa500;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            margin: 20px auto;
+        }
+
+        #gameCanvas {
+            background: #000;
+            border: 2px solid #444;
+        }
+
+        #uiPanel {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 5px;
+        }
+
+        #mathPanel {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 100, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #problem {
+            font-size: 28px;
+            margin: 5px;
+            color: #ff0;
+        }
+
+        #answer {
+            font-size: 20px;
+            padding: 8px;
+            width: 100px;
+            text-align: center;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        #feedback {
+            height: 20px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: #0f0;
+        }
+
+        .incorrect {
+            color: #f00;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background-color: #222;
+            margin: 4% auto;
+            padding: 20px;
+            border: 1px solid #444;
+            width: 60%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #2f00ff;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Options panel */
+        #optionsPanel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        #optionsPanel h3 {
+            margin-top: 0;
+            color: #ffa500;
+        }
+
+        .question-type {
+            margin: 5px 0;
+        }
+
+        /* Start screen */
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        #startScreen h2 {
+            color: #2f00ff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        #startButton {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background: #2f00ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #startButton:hover {
+            background: #4a2aff;
+        }
+
+        #settingsButton {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1em;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #settingsButton:hover {
+            background: #555;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <nav>
+        <ul>
+            <li><a href="../allGames.html"><i class="fas fa-gamepad"></i> Games</a></li>            
+            <li><a href="../category.html"><i class="fas fa-list"></i> Categories</a></li>
+            <li><a id="howToPlayBtn"><i class="fas fa-question-circle"></i>How to Play</a></li>
+            <li><a id="settingsBtn"><i class="fas fa-pause"></i>Settings</a></li>
+        </ul>
+    </nav>
+
+
+
+
+
+    <h1>Math Quiz Shooter</h1>
+
+
+
+    <div id="gameContainer">
+        <!-- Start Screen -->
+        <div id="startScreen">
+            <h2>Math Quiz Shooter</h2>
+            <button id="startButton">Start Game</button>
+            <button id="settingsButton">Game Settings</button>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="uiPanel">
+            <div>Level: <span id="level">1</span></div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Lives: <span id="lives">3</span></div>
+            <div>Combo: <span id="combo">0</span>x</div>
+        </div>
+        <div id="optionsPanel">
+            <h3>Question Types</h3>
+            <div class="question-type">
+                <input type="checkbox" id="addCheck" checked>
+                <label for="addCheck">Addition (+)</label>
+            </div>
+            <div class="question-type">
+                <input type="checkbox" id="subCheck" checked>
+                <label for="subCheck">Subtraction (-)</label>
+            </div>
+            <div class="question-type">
+                <input type="checkbox" id="multCheck">
+                <label for="multCheck">Multiplication (×)</label>
+            </div>
+            <div class="question-type">
+                <input type="checkbox" id="divCheck">
+                <label for="divCheck">Division (÷)</label>
+            </div>
+        </div>
+        <div id="mathPanel">
+            <div id="problem">3 + 5 = ?</div>
+            <input type="text" id="answer" placeholder="Answer">
+            <div id="feedback"></div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div id="howToPlayModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>How to Play Math Quiz Shooter</h2>
+            <p>Welcome to Math Quiz Shooter! Here's how to play:</p>
+            <ol>
+                <li><strong>Solve math problems</strong> that appear at the bottom of the screen</li>
+                <li>Type your answer and press <strong>Enter</strong> to submit</li>
+                <li>Correct answers will <strong>fire your weapon</strong> at the enemies</li>
+                <li>Incorrect answers will <strong>reduce your combo</strong> multiplier</li>
+                <li>Use <strong>arrow keys</strong> or <strong>A/D</strong> to move your ship left and right</li>
+                <li>Destroy enemies before they reach the bottom of the screen</li>
+                <li>Collect <strong>power-ups</strong> for special abilities</li>
+                <li>Select which types of math problems you want in the <strong>Settings</strong></li>
+            </ol>
+            <h3>Power-ups</h3>
+            <ul>
+                <li><strong style="color: #2ecc71">2x</strong> - Double shot for 10 seconds</li>
+                <li><strong style="color: #9b59b6">L</strong> - Laser weapon for 8 seconds</li>
+                <li><strong style="color: #e74c3c">+</strong> - Extra life</li>
+                <li><strong style="color: #3498db">↑</strong> - Level up bonus</li>
+            </ul>
+            <p>Good luck and have fun improving your math skills!</p>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Game Settings</h2>
+            <div style="margin-bottom: 20px;">
+                <h3>Question Types</h3>
+                <div class="question-type">
+                    <input type="checkbox" id="modalAddCheck" checked>
+                    <label for="modalAddCheck">Addition (+)</label>
+                </div>
+                <div class="question-type">
+                    <input type="checkbox" id="modalSubCheck" checked>
+                    <label for="modalSubCheck">Subtraction (-)</label>
+                </div>
+                <div class="question-type">
+                    <input type="checkbox" id="modalMultCheck">
+                    <label for="modalMultCheck">Multiplication (×)</label>
+                </div>
+                <div class="question-type">
+                    <input type="checkbox" id="modalDivCheck">
+                    <label for="modalDivCheck">Division (÷)</label>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <h3>Difficulty</h3>
+                <select id="difficultySelect">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            <button id="saveSettings"
+                style="padding: 10px 20px; background: #2f00ff; color: white; border: none; border-radius: 5px; cursor: pointer;">Save
+                Settings</button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <p>Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a></p>
+        <p>Test your math skills by solving problems to defeat the enemy ships!</p>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game constants
+        const GAME_WIDTH = 800;
+        const GAME_HEIGHT = 600;
+        const PLAYER_SPEED = 8;
+        const ENEMY_SPAWN_RATE = 0.02;
+        const POWERUP_SPAWN_RATE = 0.005;
+        const LEVEL_UP_SCORE = 1000;
+
+        // Game state
+        const game = {
+            canvas: null,
+            ctx: null,
+            player: null,
+            enemies: [],
+            projectiles: [],
+            powerups: [],
+            particles: [],
+            currentProblem: null,
+            score: 0,
+            level: 1,
+            lives: 3,
+            combo: 0,
+            gameOver: false,
+            keys: {},
+            lastTime: 0,
+            enemySpawnTimer: 0,
+            powerupSpawnTimer: 0,
+            activeOperations: ['+', '-'], // Default operations
+            difficulty: 'medium',
+            gameRunning: false
+        };
+
+        // DOM elements
+        const elements = {
+            startScreen: document.getElementById('startScreen'),
+            startButton: document.getElementById('startButton'),
+            settingsButton: document.getElementById('settingsButton'),
+            howToPlayBtn: document.getElementById('howToPlayBtn'),
+            settingsBtn: document.getElementById('settingsBtn'),
+            howToPlayModal: document.getElementById('howToPlayModal'),
+            settingsModal: document.getElementById('settingsModal'),
+            closeButtons: document.querySelectorAll('.close'),
+            saveSettings: document.getElementById('saveSettings'),
+            checkboxes: {
+                add: document.getElementById('addCheck'),
+                sub: document.getElementById('subCheck'),
+                mult: document.getElementById('multCheck'),
+                div: document.getElementById('divCheck')
+            },
+            modalCheckboxes: {
+                add: document.getElementById('modalAddCheck'),
+                sub: document.getElementById('modalSubCheck'),
+                mult: document.getElementById('modalMultCheck'),
+                div: document.getElementById('modalDivCheck')
+            },
+            difficultySelect: document.getElementById('difficultySelect')
+        };
+
+        // Initialize game
+        function init() {
+            game.canvas = document.getElementById('gameCanvas');
+            game.ctx = game.canvas.getContext('2d');
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Hide options panel initially
+            document.getElementById('optionsPanel').style.display = 'none';
+        }
+
+        // Start a new game
+        function startGame() {
+            // Reset game state
+            game.player = {
+                x: GAME_WIDTH / 2 - 25,
+                y: GAME_HEIGHT - 60,
+                width: 50,
+                height: 40,
+                speed: PLAYER_SPEED,
+                color: '#3498db',
+                weaponType: 'normal',
+                weaponCooldown: 0
+            };
+
+            game.enemies = [];
+            game.projectiles = [];
+            game.powerups = [];
+            game.particles = [];
+            game.score = 0;
+            game.level = 1;
+            game.lives = 3;
+            game.combo = 0;
+            game.gameOver = false;
+            game.gameRunning = true;
+
+            // Update UI
+            document.getElementById('level').textContent = game.level;
+            document.getElementById('score').textContent = game.score;
+            document.getElementById('lives').textContent = game.lives;
+            document.getElementById('combo').textContent = game.combo + 'x';
+
+            // Generate first problem
+            game.currentProblem = generateProblem();
+            updateProblemDisplay();
+
+            // Hide start screen
+            elements.startScreen.style.display = 'none';
+
+            // Show options panel
+            document.getElementById('optionsPanel').style.display = 'block';
+
+            // Start game loop
+            game.lastTime = 0;
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Game controls
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keyup', handleKeyUp);
+            document.getElementById('answer').addEventListener('keypress', handleAnswerSubmit);
+
+            // Start button
+            elements.startButton.addEventListener('click', startGame);
+
+            // Settings button
+            elements.settingsButton.addEventListener('click', () => {
+                elements.settingsModal.style.display = 'block';
+            });
+
+            // How to Play button
+            elements.howToPlayBtn.addEventListener('click', () => {
+                elements.howToPlayModal.style.display = 'block';
+            });
+
+            // Settings button in nav
+            elements.settingsBtn.addEventListener('click', () => {
+                if (game.gameRunning) {
+                    // Sync checkboxes with current settings
+                    elements.modalCheckboxes.add.checked = game.activeOperations.includes('+');
+                    elements.modalCheckboxes.sub.checked = game.activeOperations.includes('-');
+                    elements.modalCheckboxes.mult.checked = game.activeOperations.includes('*');
+                    elements.modalCheckboxes.div.checked = game.activeOperations.includes('/');
+                    elements.difficultySelect.value = game.difficulty;
+                }
+                elements.settingsModal.style.display = 'block';
+            });
+
+            // Close modals
+            elements.closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    elements.howToPlayModal.style.display = 'none';
+                    elements.settingsModal.style.display = 'none';
+                });
+            });
+
+            // Save settings
+            elements.saveSettings.addEventListener('click', saveSettings);
+
+            // Checkbox changes
+            for (const [type, checkbox] of Object.entries(elements.checkboxes)) {
+                checkbox.addEventListener('change', updateQuestionTypes);
+            }
+        }
+
+        // Update question types based on checkboxes
+        function updateQuestionTypes() {
+            const activeOps = [];
+            if (elements.checkboxes.add.checked) activeOps.push('+');
+            if (elements.checkboxes.sub.checked) activeOps.push('-');
+            if (elements.checkboxes.mult.checked) activeOps.push('*');
+            if (elements.checkboxes.div.checked) activeOps.push('/');
+
+            // Ensure at least one operation is selected
+            if (activeOps.length === 0) {
+                elements.checkboxes.add.checked = true;
+                activeOps.push('+');
+            }
+
+            game.activeOperations = activeOps;
+        }
+
+        // Save settings from modal
+        function saveSettings() {
+            const activeOps = [];
+            if (elements.modalCheckboxes.add.checked) activeOps.push('+');
+            if (elements.modalCheckboxes.sub.checked) activeOps.push('-');
+            if (elements.modalCheckboxes.mult.checked) activeOps.push('*');
+            if (elements.modalCheckboxes.div.checked) activeOps.push('/');
+
+            // Ensure at least one operation is selected
+            if (activeOps.length === 0) {
+                elements.modalCheckboxes.add.checked = true;
+                activeOps.push('+');
+            }
+
+            game.activeOperations = activeOps;
+            game.difficulty = elements.difficultySelect.value;
+
+            // Update visible checkboxes
+            elements.checkboxes.add.checked = activeOps.includes('+');
+            elements.checkboxes.sub.checked = activeOps.includes('-');
+            elements.checkboxes.mult.checked = activeOps.includes('*');
+            elements.checkboxes.div.checked = activeOps.includes('/');
+
+            elements.settingsModal.style.display = 'none';
+        }
+
+        // Generate math problems based on selected types
+        function generateProblem() {
+            let a, b, op, answer, text;
+            const level = game.level;
+
+            // Select random operation from active ones
+            op = game.activeOperations[Math.floor(Math.random() * game.activeOperations.length)];
+
+            // Adjust number ranges based on difficulty and operation
+            let maxA, maxB;
+            switch (game.difficulty) {
+                case 'easy':
+                    maxA = op === '*' || op === '/' ? 10 : 15;
+                    maxB = op === '*' || op === '/' ? 5 : 10;
+                    break;
+                case 'medium':
+                    maxA = op === '*' || op === '/' ? 12 : 20;
+                    maxB = op === '*' || op === '/' ? 10 : 15;
+                    break;
+                case 'hard':
+                    maxA = op === '*' || op === '/' ? 15 : 25;
+                    maxB = op === '*' || op === '/' ? 12 : 20;
+                    break;
+            }
+
+            a = Math.floor(Math.random() * maxA) + 1;
+            b = Math.floor(Math.random() * maxB) + 1;
+
+            // For division, ensure integer result
+            if (op === '/') {
+                a = a * b;
+            }
+
+            // Calculate answer
+            switch (op) {
+                case '+': answer = a + b; break;
+                case '-': answer = a - b; break;
+                case '*': answer = a * b; break;
+                case '/': answer = a / b; break;
+            }
+
+            // Format display based on operation
+            const displayOp = op === '*' ? '×' : op === '/' ? '÷' : op;
+            text = `${a} ${displayOp} ${b} = ?`;
+
+            return { text, answer, a, b, op };
+        }
+
+        // Update problem display
+        function updateProblemDisplay() {
+            document.getElementById('problem').textContent = game.currentProblem.text;
+            document.getElementById('answer').value = '';
+            document.getElementById('answer').focus();
+        }
+
+        // Handle answer submission
+        function handleAnswerSubmit(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('answer');
+                const feedback = document.getElementById('feedback');
+                const userAnswer = parseFloat(input.value);
+
+                if (userAnswer === game.currentProblem.answer) {
+                    // Correct answer
+                    feedback.textContent = 'Correct!';
+                    feedback.className = 'correct';
+
+                    // Increase combo
+                    game.combo++;
+                    document.getElementById('combo').textContent = game.combo + 'x';
+
+                    // Fire projectile based on weapon type
+                    fireProjectile();
+
+                    // Add score with combo multiplier
+                    game.score += 10 * game.combo;
+                    document.getElementById('score').textContent = game.score;
+
+                    // Check for level up
+                    if (game.score >= game.level * LEVEL_UP_SCORE) {
+                        game.level++;
+                        document.getElementById('level').textContent = game.level;
+                        spawnPowerup('levelup');
+                    }
+                } else {
+                    // Incorrect answer
+                    feedback.textContent = 'Incorrect! Try again.';
+                    feedback.className = 'incorrect';
+                    game.combo = 0;
+                    document.getElementById('combo').textContent = '0x';
+                }
+
+                // Generate new problem after a short delay
+                setTimeout(() => {
+                    if (userAnswer === game.currentProblem.answer) {
+                        game.currentProblem = generateProblem();
+                    }
+                    updateProblemDisplay();
+                    feedback.textContent = '';
+                }, 1000);
+            }
+        }
+
+        // Fire projectile
+        function fireProjectile() {
+            const player = game.player;
+
+            // Normal weapon
+            if (player.weaponType === 'normal') {
+                game.projectiles.push({
+                    x: player.x + player.width / 2 - 2,
+                    y: player.y,
+                    width: 4,
+                    height: 15,
+                    speed: 10,
+                    color: '#ffff00',
+                    damage: 1
+                });
+            }
+            // Double weapon
+            else if (player.weaponType === 'double') {
+                game.projectiles.push({
+                    x: player.x + player.width / 2 - 10,
+                    y: player.y,
+                    width: 4,
+                    height: 15,
+                    speed: 10,
+                    color: '#00ff00',
+                    damage: 1
+                });
+                game.projectiles.push({
+                    x: player.x + player.width / 2 + 6,
+                    y: player.y,
+                    width: 4,
+                    height: 15,
+                    speed: 10,
+                    color: '#00ff00',
+                    damage: 1
+                });
+            }
+            // Laser weapon
+            else if (player.weaponType === 'laser') {
+                game.projectiles.push({
+                    x: player.x + player.width / 2 - 1,
+                    y: player.y,
+                    width: 2,
+                    height: 25,
+                    speed: 15,
+                    color: '#ff00ff',
+                    damage: 2
+                });
+            }
+
+            // Play sound
+            playSound('shoot');
+        }
+
+        // Spawn enemies
+        function spawnEnemy() {
+            const types = ['basic', 'fast', 'tank', 'smart'];
+            const weights = [0.5, 0.3, 0.15, 0.05]; // Weighted probabilities
+
+            let type;
+            const rand = Math.random();
+            if (rand < weights[0]) type = types[0];
+            else if (rand < weights[0] + weights[1]) type = types[1];
+            else if (rand < weights[0] + weights[1] + weights[2]) type = types[2];
+            else type = types[3];
+
+            const size = type === 'tank' ? 60 : type === 'smart' ? 35 : 40;
+            const speed = type === 'fast' ? 3 : type === 'tank' ? 0.7 : 1.5;
+            const health = type === 'tank' ? 3 : type === 'smart' ? 1 : 2;
+            const color = type === 'basic' ? '#e74c3c' :
+                type === 'fast' ? '#f39c12' :
+                    type === 'tank' ? '#8e44ad' : '#2ecc71';
+
+            const problem = generateProblem();
+
+            game.enemies.push({
+                x: Math.random() * (GAME_WIDTH - size),
+                y: -size,
+                width: size,
+                height: size,
+                speed: speed,
+                health: health,
+                maxHealth: health,
+                type: type,
+                color: color,
+                problem: problem,
+                value: health * 50,
+                movePattern: type === 'smart' ? 'sinusoidal' : 'straight',
+                time: 0
+            });
+        }
+
+        // Spawn powerups
+        function spawnPowerup(type) {
+            const colors = {
+                'double': '#2ecc71',
+                'laser': '#9b59b6',
+                'life': '#e74c3c',
+                'levelup': '#3498db'
+            };
+
+            game.powerups.push({
+                x: Math.random() * (GAME_WIDTH - 30),
+                y: -30,
+                width: 30,
+                height: 30,
+                speed: 2,
+                type: type,
+                color: colors[type]
+            });
+        }
+
+        // Handle collisions
+        function checkCollisions() {
+            // Projectiles vs Enemies
+            for (let i = game.projectiles.length - 1; i >= 0; i--) {
+                const proj = game.projectiles[i];
+
+                for (let j = game.enemies.length - 1; j >= 0; j--) {
+                    const enemy = game.enemies[j];
+
+                    if (collision(proj, enemy)) {
+                        // Reduce enemy health
+                        enemy.health -= proj.damage;
+
+                        // Create explosion particles
+                        createParticles(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, enemy.color);
+
+                        // Remove projectile
+                        game.projectiles.splice(i, 1);
+
+                        // Check if enemy is defeated
+                        if (enemy.health <= 0) {
+                            // Add score
+                            game.score += enemy.value;
+                            document.getElementById('score').textContent = game.score;
+
+                            // Chance to drop powerup
+                            if (Math.random() < 0.1) {
+                                const types = ['double', 'laser', 'life'];
+                                const type = types[Math.floor(Math.random() * types.length)];
+                                spawnPowerup(type);
+                            }
+
+                            // Remove enemy
+                            game.enemies.splice(j, 1);
+                            playSound('explode');
+                        }
+
+                        break;
+                    }
+                }
+            }
+
+            // Player vs Enemies
+            for (let i = game.enemies.length - 1; i >= 0; i--) {
+                const enemy = game.enemies[i];
+
+                if (collision(game.player, enemy)) {
+                    // Player hit
+                    game.lives--;
+                    document.getElementById('lives').textContent = game.lives;
+
+                    // Create explosion
+                    createParticles(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, enemy.color);
+
+                    // Remove enemy
+                    game.enemies.splice(i, 1);
+                    playSound('hit');
+
+                    // Check game over
+                    if (game.lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+
+            // Player vs Powerups
+            for (let i = game.powerups.length - 1; i >= 0; i--) {
+                const powerup = game.powerups[i];
+
+                if (collision(game.player, powerup)) {
+                    // Apply powerup effect
+                    switch (powerup.type) {
+                        case 'double':
+                            game.player.weaponType = 'double';
+                            setTimeout(() => {
+                                if (game.player.weaponType === 'double') {
+                                    game.player.weaponType = 'normal';
+                                }
+                            }, 10000);
+                            break;
+                        case 'laser':
+                            game.player.weaponType = 'laser';
+                            setTimeout(() => {
+                                if (game.player.weaponType === 'laser') {
+                                    game.player.weaponType = 'normal';
+                                }
+                            }, 8000);
+                            break;
+                        case 'life':
+                            game.lives = Math.min(5, game.lives + 1);
+                            document.getElementById('lives').textContent = game.lives;
+                            break;
+                        case 'levelup':
+                            game.score += 500;
+                            document.getElementById('score').textContent = game.score;
+                            break;
+                    }
+
+                    // Remove powerup
+                    game.powerups.splice(i, 1);
+                    playSound('powerup');
+                }
+            }
+        }
+
+        // Collision detection
+        function collision(obj1, obj2) {
+            return obj1.x < obj2.x + obj2.width &&
+                obj1.x + obj1.width > obj2.x &&
+                obj1.y < obj2.y + obj2.height &&
+                obj1.y + obj1.height > obj2.y;
+        }
+
+        // Create particles for explosions
+        function createParticles(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                game.particles.push({
+                    x: x,
+                    y: y,
+                    size: Math.random() * 5 + 2,
+                    color: color,
+                    speedX: Math.random() * 6 - 3,
+                    speedY: Math.random() * 6 - 3,
+                    life: 30
+                });
+            }
+        }
+
+        // Game over
+        function gameOver() {
+            game.gameOver = true;
+            game.gameRunning = false;
+
+            // Show game over message
+            game.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            game.ctx.fillRect(GAME_WIDTH / 2 - 150, GAME_HEIGHT / 2 - 60, 300, 120);
+
+            game.ctx.fillStyle = '#fff';
+            game.ctx.font = '36px Arial';
+            game.ctx.textAlign = 'center';
+            game.ctx.fillText('Game Over', GAME_WIDTH / 2, GAME_HEIGHT / 2 - 20);
+
+            game.ctx.font = '24px Arial';
+            game.ctx.fillText(`Final Score: ${game.score}`, GAME_WIDTH / 2, GAME_HEIGHT / 2 + 20);
+
+            game.ctx.textAlign = 'left';
+
+            // Show restart button after delay
+            setTimeout(() => {
+                elements.startScreen.style.display = 'flex';
+                elements.startButton.textContent = 'Play Again';
+            }, 2000);
+        }
+
+        // Play sound (placeholder - would use Web Audio API in real implementation)
+        function playSound(type) {
+            // In a real game, you would play actual sound effects here
+            console.log('Play sound:', type);
+        }
+
+        // Handle keyboard input
+        function handleKeyDown(e) {
+            game.keys[e.key] = true;
+
+            // Pause game on Escape key
+            if (e.key === 'Escape' && game.gameRunning) {
+                game.gameRunning = false;
+                elements.startScreen.style.display = 'flex';
+                elements.startButton.textContent = 'Resume';
+            }
+        }
+
+        function handleKeyUp(e) {
+            game.keys[e.key] = false;
+        }
+
+        // Update game state
+        function update(deltaTime) {
+            if (game.gameOver || !game.gameRunning) return;
+
+            // Update player position
+            if (game.keys['ArrowLeft'] || game.keys['a']) {
+                game.player.x = Math.max(0, game.player.x - game.player.speed);
+            }
+            if (game.keys['ArrowRight'] || game.keys['d']) {
+                game.player.x = Math.min(GAME_WIDTH - game.player.width, game.player.x + game.player.speed);
+            }
+
+            // Update projectiles
+            for (let i = game.projectiles.length - 1; i >= 0; i--) {
+                const proj = game.projectiles[i];
+                proj.y -= proj.speed;
+
+                // Remove if off screen
+                if (proj.y < -proj.height) {
+                    game.projectiles.splice(i, 1);
+                }
+            }
+
+            // Update enemies
+            for (let i = game.enemies.length - 1; i >= 0; i--) {
+                const enemy = game.enemies[i];
+
+                // Different movement patterns
+                if (enemy.movePattern === 'sinusoidal') {
+                    enemy.time += 0.05;
+                    enemy.x += Math.sin(enemy.time) * 2;
+                    enemy.y += enemy.speed;
+                } else {
+                    enemy.y += enemy.speed;
+                }
+
+                // Remove if off screen
+                if (enemy.y > GAME_HEIGHT) {
+                    game.enemies.splice(i, 1);
+
+                    // Lose life if enemy escapes
+                    game.lives--;
+                    document.getElementById('lives').textContent = game.lives;
+
+                    if (game.lives <= 0) {
+                        gameOver();
+                    }
+                }
+            }
+
+            // Update powerups
+            for (let i = game.powerups.length - 1; i >= 0; i--) {
+                const powerup = game.powerups[i];
+                powerup.y += powerup.speed;
+
+                // Remove if off screen
+                if (powerup.y > GAME_HEIGHT) {
+                    game.powerups.splice(i, 1);
+                }
+            }
+
+            // Update particles
+            for (let i = game.particles.length - 1; i >= 0; i--) {
+                const p = game.particles[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.life--;
+
+                if (p.life <= 0) {
+                    game.particles.splice(i, 1);
+                }
+            }
+
+            // Spawn enemies
+            game.enemySpawnTimer += deltaTime;
+            if (game.enemySpawnTimer > 1000 / (1 + game.level * 0.5)) {
+                if (Math.random() < ENEMY_SPAWN_RATE * (1 + game.level * 0.3)) {
+                    spawnEnemy();
+                }
+                game.enemySpawnTimer = 0;
+            }
+
+            // Spawn powerups
+            game.powerupSpawnTimer += deltaTime;
+            if (game.powerupSpawnTimer > 1000 && game.powerups.length < 2) {
+                if (Math.random() < POWERUP_SPAWN_RATE) {
+                    const types = ['double', 'laser', 'life'];
+                    const type = types[Math.floor(Math.random() * types.length)];
+                    spawnPowerup(type);
+                }
+                game.powerupSpawnTimer = 0;
+            }
+
+            // Check collisions
+            checkCollisions();
+        }
+
+        // Render game
+        function render() {
+            // Clear canvas
+            game.ctx.fillStyle = '#000';
+            game.ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+            // Draw starfield background
+            drawStarfield();
+
+            // Draw player
+            game.ctx.fillStyle = game.player.color;
+            game.ctx.fillRect(game.player.x, game.player.y, game.player.width, game.player.height);
+
+            // Draw player's ship details
+            game.ctx.fillStyle = '#2980b9';
+            game.ctx.beginPath();
+            game.ctx.moveTo(game.player.x + game.player.width / 2, game.player.y - 10);
+            game.ctx.lineTo(game.player.x + game.player.width / 2 - 10, game.player.y + 10);
+            game.ctx.lineTo(game.player.x + game.player.width / 2 + 10, game.player.y + 10);
+            game.ctx.closePath();
+            game.ctx.fill();
+
+            // Draw projectiles
+            game.projectiles.forEach(proj => {
+                game.ctx.fillStyle = proj.color;
+                game.ctx.fillRect(proj.x, proj.y, proj.width, proj.height);
+            });
+
+            // Draw enemies
+            game.enemies.forEach(enemy => {
+                // Enemy body
+                game.ctx.fillStyle = enemy.color;
+                game.ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+
+                // Draw health bar
+                if (enemy.health < enemy.maxHealth) {
+                    const healthWidth = enemy.width * (enemy.health / enemy.maxHealth);
+                    game.ctx.fillStyle = '#00ff00';
+                    game.ctx.fillRect(enemy.x, enemy.y - 10, healthWidth, 3);
+                }
+
+                // Draw problem above enemy
+                game.ctx.fillStyle = '#ffffff';
+                game.ctx.font = '14px Arial';
+                game.ctx.textAlign = 'center';
+                game.ctx.fillText(enemy.problem.text, enemy.x + enemy.width / 2, enemy.y - 15);
+                game.ctx.textAlign = 'left';
+            });
+
+            // Draw powerups
+            game.powerups.forEach(powerup => {
+                game.ctx.fillStyle = powerup.color;
+                game.ctx.fillRect(powerup.x, powerup.y, powerup.width, powerup.height);
+
+                // Draw powerup symbol
+                game.ctx.fillStyle = '#ffffff';
+                game.ctx.font = '20px Arial';
+                game.ctx.textAlign = 'center';
+
+                let symbol = '';
+                switch (powerup.type) {
+                    case 'double': symbol = '2x'; break;
+                    case 'laser': symbol = 'L'; break;
+                    case 'life': symbol = '+'; break;
+                    case 'levelup': symbol = '↑'; break;
+                }
+
+                game.ctx.fillText(symbol, powerup.x + powerup.width / 2, powerup.y + powerup.height / 2 + 7);
+                game.ctx.textAlign = 'left';
+            });
+
+            // Draw particles
+            game.particles.forEach(p => {
+                game.ctx.fillStyle = p.color;
+                game.ctx.globalAlpha = p.life / 30;
+                game.ctx.fillRect(p.x, p.y, p.size, p.size);
+                game.ctx.globalAlpha = 1;
+            });
+
+            // Draw weapon indicator
+            if (game.player.weaponType !== 'normal') {
+                game.ctx.fillStyle = '#ffffff';
+                game.ctx.font = '14px Arial';
+                game.ctx.textAlign = 'right';
+                game.ctx.fillText(`Weapon: ${game.player.weaponType}`, GAME_WIDTH - 10, 30);
+                game.ctx.textAlign = 'left';
+            }
+        }
+
+        // Draw starfield background
+        function drawStarfield() {
+            game.ctx.fillStyle = '#ffffff';
+            for (let i = 0; i < 100; i++) {
+                const x = Math.random() * GAME_WIDTH;
+                const y = (Math.random() * GAME_HEIGHT + (Date.now() * 0.05)) % GAME_HEIGHT;
+                const size = Math.random() * 1.5;
+                game.ctx.globalAlpha = Math.random() * 0.8 + 0.2;
+                game.ctx.fillRect(x, y, size, size);
+            }
+            game.ctx.globalAlpha = 1;
+        }
+
+        // Main game loop
+        function gameLoop(timestamp) {
+            if (!game.lastTime) game.lastTime = timestamp;
+            const deltaTime = timestamp - game.lastTime;
+            game.lastTime = timestamp;
+
+            update(deltaTime);
+            render();
+
+            if (!game.gameOver && game.gameRunning) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === elements.howToPlayModal) {
+                elements.howToPlayModal.style.display = 'none';
+            }
+            if (event.target === elements.settingsModal) {
+                elements.settingsModal.style.display = 'none';
+            }
+        });
+
+        // Start the game when page loads
+        window.onload = init;
+    </script>
+
+
+
+
+</body>
+
+</html>

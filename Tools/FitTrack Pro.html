@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FitTrack Pro - Premium fitness tracking dashboard to monitor your workouts, progress, and health metrics. Track cardio, strength training, yoga, and more.">
+    <meta name="keywords" content="fitness tracker, workout log, health dashboard, exercise tracking, FitTrack Pro">
+    <meta name="author" content="FitTrack Pro">
+    <meta property="og:title" content="FitTrack Pro | Premium Fitness Tracking">
+    <meta property="og:description"
+        content="Track your fitness journey with our premium dashboard. Monitor workouts, progress, and health metrics.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fittrackpro.example.com">
+    <meta name="theme-color" content="#007669">
+    <link rel="canonical" href="https://fittrackpro.example.com">
+
+    <title>FitTrack Pro | Premium Fitness Tracking Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        :root {
+            /* Primary Colors - Updated to a fresh teal color scheme */
+            --primary-50: #E6F7F5;
+            --primary-100: #B3E8E2;
+            --primary-200: #80D9CF;
+            --primary-300: #4DCABC;
+            --primary-400: #1ABBA9;
+            --primary-500: #00A897;
+            --primary-600: #008F80;
+            --primary-700: #007669;
+            --primary-800: #005C52;
+            --primary-900: #00433B;
+
+            /* Workout Type Colors */
+            --cardio: #FF4757;
+            --cardio-light: #FFE8EA;
+            --strength: #2ED573;
+            --strength-light: #E8F9F0;
+            --yoga: #A55EEA;
+            --yoga-light: #F4E8FF;
+            --other: #FFA502;
+            --other-light: #FFF4E0;
+
+            /* Neutral Colors */
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --black: #000000;
+
+            /* Semantic Colors */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+
+            /* Elevation */
+            --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.1), 0 1px 2px -1px rgba(15, 23, 42, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+
+            /* Animation */
+            --transition-default: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+
+            /* Typography */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+        }
+
+        /* Dark mode variables */
+        [data-theme="dark"] {
+            --white: #0F172A;
+            --gray-50: #1E293B;
+            --gray-100: #334155;
+            --gray-200: #475569;
+            --gray-300: #64748B;
+            --gray-400: #94A3B8;
+            --gray-500: #CBD5E1;
+            --gray-600: #E2E8F0;
+            --gray-700: #F1F5F9;
+            --gray-800: #F8FAFC;
+            --gray-900: #FFFFFF;
+            --black: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: var(--transition-default);
+        }
+
+        /* Header with dark theme */
+        header {
+            background: var(--primary-700);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-md) var(--space-xl);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: 'Manrope', sans-serif;
+            font-size: var(--text-xl);
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            z-index: 101;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: var(--white);
+            color: var(--primary-600);
+            border-radius: 8px;
+            font-size: var(--text-lg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-xl);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition-default);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) 0;
+        }
+
+        .nav-link i {
+            font-size: var(--text-base);
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+        }
+
+        .nav-link.active {
+            color: var(--white);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--white);
+            border-radius: 2px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .notification-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition-default);
+            position: relative;
+        }
+
+        .notification-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            border: 2px solid var(--primary-700);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition-default);
+            cursor: pointer;
+        }
+
+        .user-avatar:hover {
+            border-color: var(--white);
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: var(--text-xl);
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition-default);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+            padding: calc(var(--space-2xl) + var(--space-xl)) var(--space-xl) var(--space-2xl);
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .page-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            color: var(--primary-800);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: var(--text-base);
+            margin-top: var(--space-sm);
+        }
+
+        .date-selector {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: var(--space-xs) var(--space-sm);
+            box-shadow: var(--shadow-xs);
+            border: 1px solid var(--gray-200);
+        }
+
+        .date-selector-btn {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition-default);
+        }
+
+        .date-selector-btn:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .date-display {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--gray-700);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* Dashboard layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+        }
+
+        @media (min-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Cards - Updated design */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-default);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .card-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--primary-800);
+            letter-spacing: -0.25px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        /* Buttons - Updated design */
+        .btn {
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: var(--transition-default);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            letter-spacing: 0.25px;
+        }
+
+        .btn-sm {
+            padding: var(--space-xs) var(--space-sm);
+            font-size: var(--text-xs);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-600);
+            color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 168, 151, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-700);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 168, 151, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        .btn-icon {
+            padding: var(--space-sm);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stats cards - Updated design */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-default);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .stat-card.cardio::before {
+            background-color: var(--cardio);
+        }
+
+        .stat-card.strength::before {
+            background-color: var(--strength);
+        }
+
+        .stat-card.yoga::before {
+            background-color: var(--yoga);
+        }
+
+        .stat-card.other::before {
+            background-color: var(--other);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-md);
+        }
+
+        .stat-title {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon.cardio {
+            background-color: var(--cardio);
+        }
+
+        .stat-icon.strength {
+            background-color: var(--strength);
+        }
+
+        .stat-icon.yoga {
+            background-color: var(--yoga);
+        }
+
+        .stat-icon.other {
+            background-color: var(--other);
+        }
+
+        .stat-value {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: var(--space-xs);
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .stat-change {
+            font-weight: 600;
+            font-size: var(--text-xs);
+            padding: 2px var(--space-xs);
+            border-radius: 4px;
+        }
+
+        .stat-change.positive {
+            background-color: var(--strength-light);
+            color: var(--strength);
+        }
+
+        .stat-change.negative {
+            background-color: var(--cardio-light);
+            color: var(--cardio);
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 320px;
+            width: 100%;
+            margin-top: var(--space-lg);
+        }
+
+        /* Workout form */
+        .workout-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: var(--text-sm);
+        }
+
+        .form-input {
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: var(--text-base);
+            transition: var(--transition-default);
+            background-color: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-400);
+            box-shadow: 0 0 0 3px rgba(0, 168, 151, 0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right var(--space-md) center;
+            background-size: 1em;
+        }
+
+        .type-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+            margin-top: var(--space-xs);
+        }
+
+        .type-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            border-radius: 8px;
+            background-color: var(--gray-50);
+            cursor: pointer;
+            transition: var(--transition-default);
+            border: 1px solid var(--gray-200);
+        }
+
+        .type-option:hover {
+            background-color: var(--gray-100);
+        }
+
+        .type-option.selected {
+            background-color: var(--primary-50);
+            border-color: var(--primary-300);
+        }
+
+        .type-option.cardio.selected {
+            background-color: var(--cardio-light);
+            border-color: var(--cardio);
+        }
+
+        .type-option.strength.selected {
+            background-color: var(--strength-light);
+            border-color: var(--strength);
+        }
+
+        .type-option.yoga.selected {
+            background-color: var(--yoga-light);
+            border-color: var(--yoga);
+        }
+
+        .type-option.other.selected {
+            background-color: var(--other-light);
+            border-color: var(--other);
+        }
+
+        .type-icon {
+            font-size: var(--text-2xl);
+        }
+
+        .type-icon.cardio {
+            color: var(--cardio);
+        }
+
+        .type-icon.strength {
+            color: var(--strength);
+        }
+
+        .type-icon.yoga {
+            color: var(--yoga);
+        }
+
+        .type-icon.other {
+            color: var(--other);
+        }
+
+        .type-name {
+            font-weight: 600;
+            font-size: var(--text-sm);
+        }
+
+        /* Workout history */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        .history-item {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-xs);
+            transition: var(--transition-default);
+            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .history-item.exit {
+            animation: fadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        }
+
+        .history-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .history-item.cardio::before {
+            background-color: var(--cardio);
+        }
+
+        .history-item.strength::before {
+            background-color: var(--strength);
+        }
+
+        .history-item.yoga::before {
+            background-color: var(--yoga);
+        }
+
+        .history-item.other::before {
+            background-color: var(--other);
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding-left: var(--space-sm);
+        }
+
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--text-lg);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .history-icon.cardio {
+            background-color: var(--cardio);
+        }
+
+        .history-icon.strength {
+            background-color: var(--strength);
+        }
+
+        .history-icon.yoga {
+            background-color: var(--yoga);
+        }
+
+        .history-icon.other {
+            background-color: var(--other);
+        }
+
+        .history-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .history-name {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .history-meta {
+            display: flex;
+            gap: var(--space-md);
+            font-size: var(--text-xs);
+            color: var(--gray-500);
+        }
+
+        .history-calories {
+            font-weight: 700;
+            color: var(--gray-900);
+            font-size: var(--text-sm);
+            background-color: var(--gray-100);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .history-calories i {
+            color: var(--danger);
+            font-size: var(--text-xs);
+        }
+
+        .history-actions {
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .history-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-default);
+            color: var(--gray-500);
+        }
+
+        .history-btn:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .history-btn.delete:hover {
+            color: var(--danger);
+            background-color: var(--cardio-light);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-xl);
+            color: var(--gray-500);
+            border: 1px dashed var(--gray-300);
+            border-radius: 12px;
+            margin-top: var(--space-lg);
+            background-color: var(--gray-50);
+        }
+
+        .empty-icon {
+            font-size: var(--text-4xl);
+            color: var(--gray-300);
+            margin-bottom: var(--space-md);
+        }
+
+        .empty-text {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-sm);
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .empty-subtext {
+            font-size: var(--text-sm);
+            color: var(--gray-500);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-800);
+            color: var(--white);
+            padding: var(--space-2xl) var(--space-xl);
+        }
+
+        .footer-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: var(--space-2xl);
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .footer-title {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            color: var(--white);
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition-default);
+            font-size: var(--text-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .footer-link i {
+            width: 16px;
+            text-align: center;
+        }
+
+        .footer-link:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-default);
+            color: var(--white);
+        }
+
+        .social-link:hover {
+            background-color: var(--white);
+            color: var(--primary-600);
+            transform: translateY(-2px);
+        }
+
+        .fitness-tip {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: var(--transition-default);
+        }
+
+        .fitness-tip:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .tip-icon {
+            font-size: var(--text-lg);
+            color: var(--white);
+            margin-top: 2px;
+        }
+
+        .tip-content {
+            flex: 1;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            font-size: var(--text-sm);
+        }
+
+        .tip-text {
+            font-size: var(--text-xs);
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .newsletter-input {
+            padding: var(--space-sm);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: var(--text-sm);
+            transition: var(--transition-default);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: var(--space-2xl);
+            margin-top: var(--space-2xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: var(--text-xs);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: var(--space-md);
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+                order: 1;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-700);
+                padding: var(--space-md);
+                box-shadow: var(--shadow-lg);
+                z-index: 100;
+                gap: var(--space-sm);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: var(--space-sm) var(--space-md);
+            }
+
+            .nav-link.active::after {
+                display: none;
+            }
+
+            .user-menu {
+                margin-left: auto;
+                order: 2;
+            }
+
+            .logo {
+                order: 3;
+                flex: 1;
+                justify-content: center;
+            }
+
+            main {
+                padding: calc(var(--space-2xl) + var(--space-lg)) var(--space-md) var(--space-xl);
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .type-options {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .history-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-sm);
+            }
+
+            .history-meta {
+                flex-direction: column;
+                gap: var(--space-xs);
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    
+    <header>
+        <nav class="navbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="user-menu">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="user-avatar">
+            </div>
+
+            <a href="../Tools.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <span>FitTrack Pro</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="../category.html" class="nav-link active">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="../services.html" class="nav-link">
+                    <i class="fas fa-concierge-bell"></i> Services
+                </a>
+                <a href="../support.html" class="nav-link">
+                    <i class="fas fa-headset"></i> Help
+                </a>
+                <a href="../aboutus.html" class="nav-link">
+                    <i class="fas fa-info-circle"></i> About Us
+                </a>
+                <a href="../signin.html" class="nav-link">
+                    <i class="fas fa-user"></i> Sign In
+                </a>
+                <a href="../signup.html" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+            </div>
+        </nav>
+    </header>
+
+
+
+    
+    <main>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Fitness Dashboard</h1>
+                <p class="page-subtitle">Track your workouts and progress</p>
+            </div>
+            <div class="date-selector">
+                <button class="date-selector-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="date-display">May 15 - 21, 2023</div>
+                <button class="date-selector-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card cardio">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-title">Cardio</div>
+                        <div class="stat-value" id="cardioMinutes">126</div>
+                        <div class="stat-label">
+                            <span>Minutes this week</span>
+                            <span class="stat-change positive">+12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon cardio">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card strength">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-title">Strength</div>
+                        <div class="stat-value" id="strengthWorkouts">4</div>
+                        <div class="stat-label">
+                            <span>Workouts this week</span>
+                            <span class="stat-change positive">+25%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon strength">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card yoga">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-title">Yoga</div>
+                        <div class="stat-value" id="yogaSessions">3</div>
+                        <div class="stat-label">
+                            <span>Sessions this week</span>
+                            <span class="stat-change negative">-10%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon yoga">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card other">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-title">Calories</div>
+                        <div class="stat-value" id="totalCalories">2,840</div>
+                        <div class="stat-label">
+                            <span>Burned this week</span>
+                            <span class="stat-change positive">+8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon other">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Weekly Activity</h2>
+                    <div class="card-actions">
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-calendar"></i> Week
+                        </button>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-calendar"></i> Month
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Log Workout</h2>
+                </div>
+
+                <form class="workout-form" id="workoutForm">
+                    <div class="form-group">
+                        <label for="workoutName" class="form-label">Workout Name</label>
+                        <input type="text" id="workoutName" class="form-input" placeholder="e.g. Morning Run, Yoga Flow"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workoutType" class="form-label">Workout Type</label>
+                        <div class="type-options">
+                            <div class="type-option cardio selected" data-type="cardio">
+                                <i class="fas fa-heartbeat type-icon cardio"></i>
+                                <span class="type-name">Cardio</span>
+                            </div>
+                            <div class="type-option strength" data-type="strength">
+                                <i class="fas fa-dumbbell type-icon strength"></i>
+                                <span class="type-name">Strength</span>
+                            </div>
+                            <div class="type-option yoga" data-type="yoga">
+                                <i class="fas fa-spa type-icon yoga"></i>
+                                <span class="type-name">Yoga</span>
+                            </div>
+                            <div class="type-option other" data-type="other">
+                                <i class="fas fa-running type-icon other"></i>
+                                <span class="type-name">Other</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="workoutType" value="cardio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workoutDuration" class="form-label">Duration (minutes)</label>
+                        <input type="number" id="workoutDuration" class="form-input" min="1" max="300" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="caloriesBurned" class="form-label">Calories Burned</label>
+                        <input type="number" id="caloriesBurned" class="form-input" min="1" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Workout
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: var(--space-xl);">
+            <div class="card-header">
+                <h2 class="card-title">Recent Workouts</h2>
+                <div class="card-actions">
+                    <button class="btn btn-outline btn-sm" id="clearHistory">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+            </div>
+
+            <div id="historyList">
+                <!-- Workout items will be added here -->
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="empty-text">No workouts logged yet</div>
+                    <div class="empty-subtext">Add your first workout to start tracking your fitness journey</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-title">FitTrack Pro</h3>
+                <p style="color: var(--gray-400);">Your premium fitness companion tracking every step, rep, and breath
+                    towards a healthier you.</p>
+                <div class="social-links">
+                    <a href="../social.html" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="../social.html" class="social-link">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="../social.html" class="social-link">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="../social.html" class="social-link">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Categories</h3>
+                <div class="footer-links">
+                    <a href="../technology.html" class="footer-link">
+                        <i class="fas fa-laptop-code"></i> Technology
+                    </a>
+                    <a href="../Health & Wellness.html" class="footer-link">
+                        <i class="fas fa-heartbeat"></i> Health & Wellness
+                    </a>
+                    <a href="../Finance & Investing.html" class="footer-link">
+                        <i class="fas fa-chart-line"></i> Finance & Investing
+                    </a>
+                    <a href="../Digital Marketing .html" class="footer-link">
+                        <i class="fas fa-bullhorn"></i> Digital Marketing
+                    </a>
+                    <a href="../Lifestyle & Travel.html" class="footer-link">
+                        <i class="fas fa-globe"></i>Lifestyle & Travel
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Legal</h3>
+                <div class="footer-links">
+                    <a href="../privacy.html" class="footer-link">
+                        <i class="fas fa-user-shield"></i> Privacy Policy
+                    </a>
+                    <a href="../terms-service.html" class="footer-link">
+                        <i class="fas fa-file-contract"></i> Terms of Service
+                    </a>
+                    <a href="../disclaimer.html" class="footer-link">
+                        <i class="fas fa-exclamation-triangle"></i> Disclaimer
+                    </a>
+                    <a href="../cookies.html" class="footer-link">
+                        <i class="fas fa-cookie-bite"></i> Cookie Policy
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--gray-400); font-size: var(--text-sm); margin-bottom: var(--space-md);">
+                    Subscribe to get weekly fitness tips and updates
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Subscribe
+                    </button>
+                </form>
+
+                <div class="fitness-tip">
+                    <i class="fas fa-lightbulb tip-icon"></i>
+                    <div class="tip-content">
+                        <div class="tip-title">Stay Hydrated</div>
+                        <div class="tip-text">Drink at least 2L of water daily for optimal performance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2023 FitTrack Pro. All rights reserved. |
+            <a href="../privacy.html" style="color: var(--gray-400); text-decoration: none;">Privacy Policy</a>
+            |<a href="../terms-service.html" style="color: var(--gray-400); text-decoration: none;">Terms of Service</a>
+        </div>
+    </footer>
+
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const workoutForm = document.getElementById('workoutForm');
+            const workoutName = document.getElementById('workoutName');
+            const workoutType = document.getElementById('workoutType');
+            const workoutDuration = document.getElementById('workoutDuration');
+            const caloriesBurned = document.getElementById('caloriesBurned');
+            const historyList = document.getElementById('historyList');
+            const clearHistoryBtn = document.getElementById('clearHistory');
+            const typeOptions = document.querySelectorAll('.type-option');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const themeToggle = document.getElementById('themeToggle');
+
+            // Stats elements
+            const cardioMinutes = document.getElementById('cardioMinutes');
+            const strengthWorkouts = document.getElementById('strengthWorkouts');
+            const yogaSessions = document.getElementById('yogaSessions');
+            const totalCalories = document.getElementById('totalCalories');
+
+            // Charts
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+
+            // Sample workout data
+            const sampleWorkouts = [
+                {
+                    id: 1,
+                    name: "Morning Run",
+                    type: "cardio",
+                    duration: 45,
+                    calories: 320,
+                    date: new Date(2023, 4, 21, 7, 30).toISOString()
+                },
+                {
+                    id: 2,
+                    name: "Upper Body Workout",
+                    type: "strength",
+                    duration: 60,
+                    calories: 280,
+                    date: new Date(2023, 4, 20, 18, 0).toISOString()
+                },
+                {
+                    id: 3,
+                    name: "Yoga Flow",
+                    type: "yoga",
+                    duration: 30,
+                    calories: 150,
+                    date: new Date(2023, 4, 19, 8, 0).toISOString()
+                },
+                {
+                    id: 4,
+                    name: "HIIT Session",
+                    type: "other",
+                    duration: 25,
+                    calories: 220,
+                    date: new Date(2023, 4, 18, 17, 30).toISOString()
+                }
+            ];
+
+            // State
+            let workouts = [...sampleWorkouts];
+            let stats = {
+                cardioMinutes: 126,
+                strengthWorkouts: 4,
+                yogaSessions: 3,
+                totalCalories: 2840
+            };
+
+            // Initialize
+            renderWorkouts();
+            initCharts();
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function () {
+                navLinks.classList.toggle('active');
+                this.querySelector('i').classList.toggle('fa-bars');
+                this.querySelector('i').classList.toggle('fa-times');
+            });
+
+            // Dark mode toggle
+            themeToggle.addEventListener('click', function () {
+                const isDark = document.body.getAttribute('data-theme') === 'dark';
+                document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'light' : 'dark');
+
+                // Update icon
+                this.querySelector('i').classList.toggle('fa-moon');
+                this.querySelector('i').classList.toggle('fa-sun');
+            });
+
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            if (savedTheme === 'dark') {
+                themeToggle.querySelector('i').classList.remove('fa-moon');
+                themeToggle.querySelector('i').classList.add('fa-sun');
+            }
+
+            // Event Listeners
+            workoutForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const workout = {
+                    id: Date.now(),
+                    name: workoutName.value,
+                    type: workoutType.value,
+                    duration: parseInt(workoutDuration.value),
+                    calories: parseInt(caloriesBurned.value),
+                    date: new Date().toISOString()
+                };
+
+                addWorkout(workout);
+
+                // Reset form
+                workoutForm.reset();
+                workoutType.value = 'cardio';
+
+                // Reset type selection
+                typeOptions.forEach(option => option.classList.remove('selected'));
+                typeOptions[0].classList.add('selected');
+            });
+
+            typeOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    workoutType.value = this.dataset.type;
+
+                    // Update UI
+                    typeOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            clearHistoryBtn.addEventListener('click', function () {
+                if (workouts.length > 0 && confirm('Are you sure you want to clear all workout history?')) {
+                    clearWorkouts();
+                }
+            });
+
+            // Functions
+            function addWorkout(workout) {
+                workouts.unshift(workout); // Add to beginning of array
+                updateStats();
+                renderWorkouts();
+            }
+
+            function deleteWorkout(id) {
+                const workoutIndex = workouts.findIndex(w => w.id === id);
+                if (workoutIndex !== -1) {
+                    // Add exit animation
+                    const workoutElement = document.querySelector(`[data-id="${id}"]`);
+                    if (workoutElement) {
+                        workoutElement.classList.add('exit');
+
+                        // Remove after animation completes
+                        setTimeout(() => {
+                            workouts.splice(workoutIndex, 1);
+                            updateStats();
+                            renderWorkouts();
+                        }, 400);
+                    }
+                }
+            }
+
+            function clearWorkouts() {
+                workouts = [];
+                updateStats();
+                renderWorkouts();
+            }
+
+            function renderWorkouts() {
+                if (workouts.length === 0) {
+                    historyList.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="empty-text">No workouts logged yet</div>
+                            <div class="empty-subtext">Add your first workout to start tracking your fitness journey</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                historyList.innerHTML = '';
+
+                // Show only last 10 workouts
+                const recentWorkouts = workouts.slice(0, 10);
+
+                recentWorkouts.forEach(workout => {
+                    const item = document.createElement('div');
+                    item.className = `history-item ${workout.type}`;
+                    item.dataset.id = workout.id;
+
+                    const typeIcon = getTypeIcon(workout.type);
+                    const formattedDate = new Date(workout.date).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    item.innerHTML = `
+                        <div class="history-info">
+                            <div class="history-icon ${workout.type}">
+                                ${typeIcon}
+                            </div>
+                            <div class="history-details">
+                                <div class="history-name">${workout.name}</div>
+                                <div class="history-meta">
+                                    <span>${workout.duration} min</span>
+                                    <span>${formattedDate}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="history-calories">
+                            <i class="fas fa-fire"></i> ${workout.calories} kcal
+                        </div>
+                        <div class="history-actions">
+                            <button class="history-btn" onclick="editWorkout(${workout.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="history-btn delete" onclick="deleteWorkout(${workout.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+
+                    historyList.appendChild(item);
+                });
+            }
+
+            function getTypeIcon(type) {
+                switch (type) {
+                    case 'cardio': return '<i class="fas fa-heartbeat"></i>';
+                    case 'strength': return '<i class="fas fa-dumbbell"></i>';
+                    case 'yoga': return '<i class="fas fa-spa"></i>';
+                    default: return '<i class="fas fa-running"></i>';
+                }
+            }
+
+            function updateStats() {
+                // In a real app, this would calculate actual stats
+                // For demo, we'll just update with sample data
+                stats = {
+                    cardioMinutes: workouts.filter(w => w.type === 'cardio').reduce((sum, w) => sum + w.duration, 0),
+                    strengthWorkouts: workouts.filter(w => w.type === 'strength').length,
+                    yogaSessions: workouts.filter(w => w.type === 'yoga').length,
+                    totalCalories: workouts.reduce((sum, w) => sum + w.calories, 0)
+                };
+
+                // Update UI
+                cardioMinutes.textContent = stats.cardioMinutes;
+                strengthWorkouts.textContent = stats.strengthWorkouts;
+                yogaSessions.textContent = stats.yogaSessions;
+                totalCalories.textContent = stats.totalCalories.toLocaleString();
+
+                // Update chart
+                updateChart();
+            }
+
+            function initCharts() {
+                window.activityChart = new Chart(activityCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [
+                            {
+                                label: 'Cardio (min)',
+                                data: [20, 15, 25, 10, 30, 15, 11],
+                                backgroundColor: '#FF4757',
+                                borderRadius: 4,
+                                borderWidth: 0
+                            },
+                            {
+                                label: 'Strength',
+                                data: [1, 0, 1, 1, 0, 1, 0],
+                                backgroundColor: '#2ED573',
+                                borderRadius: 4,
+                                borderWidth: 0
+                            },
+                            {
+                                label: 'Yoga',
+                                data: [0, 1, 0, 1, 0, 1, 0],
+                                backgroundColor: '#A55EEA',
+                                borderRadius: 4,
+                                borderWidth: 0
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    boxWidth: 12,
+                                    padding: 20,
+                                    font: {
+                                        family: 'Inter'
+                                    },
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: '#1E293B',
+                                titleFont: {
+                                    family: 'Manrope',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                bodyFont: {
+                                    family: 'Inter',
+                                    size: 12
+                                },
+                                padding: 12,
+                                cornerRadius: 8,
+                                displayColors: true,
+                                usePointStyle: true,
+                                callbacks: {
+                                    label: function (context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y;
+                                            if (context.dataset.label.includes('Cardio')) {
+                                                label += ' min';
+                                            } else if (context.dataset.label.includes('Strength') || context.dataset.label.includes('Yoga')) {
+                                                label += ' session' + (context.parsed.y !== 1 ? 's' : '');
+                                            }
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    font: {
+                                        family: 'Inter'
+                                    }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: '#E2E8F0',
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    font: {
+                                        family: 'Inter'
+                                    },
+                                    stepSize: 10
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 1000
+                        }
+                    }
+                });
+            }
+
+            function updateChart() {
+                // In a real app, this would calculate actual weekly data
+                // For demo purposes, we'll generate some random data
+                const newData = {
+                    cardio: Array(7).fill(0).map(() => Math.floor(Math.random() * 60)),
+                    strength: Array(7).fill(0).map(() => Math.floor(Math.random() * 3)),
+                    yoga: Array(7).fill(0).map(() => Math.floor(Math.random() * 2))
+                };
+
+                // Update chart data
+                window.activityChart.data.datasets[0].data = newData.cardio;
+                window.activityChart.data.datasets[1].data = newData.strength;
+                window.activityChart.data.datasets[2].data = newData.yoga;
+                window.activityChart.update();
+            }
+
+            // Make functions available globally for onclick handlers
+            window.deleteWorkout = deleteWorkout;
+            window.editWorkout = function (id) {
+                alert('Edit functionality would be implemented here for workout ID: ' + id);
+            };
+        });
+    </script>
+
+
+
+</body>
+
+</html>

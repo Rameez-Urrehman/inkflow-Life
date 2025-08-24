@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Reality Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #6c63ff;
+            --primary-dark: #5a52e0;
+            --primary-light: #c4b5fd;
+            --accent: #f72585;
+            --dark: #1e1e2c;
+            --dark-light: #334155;
+            --light: #f8f9fa;
+            --gray: #e2e8f0;
+            --gaming: #f59e0b;
+            --enterprise: #3b82f6;
+            --education: #8b5cf6;
+            --healthcare: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-logo i {
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--dark);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--dark-light);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .gaming .stat-icon {
+            color: var(--gaming);
+        }
+
+        .enterprise .stat-icon {
+            color: var(--enterprise);
+        }
+
+        .education .stat-icon {
+            color: var(--education);
+        }
+
+        .healthcare .stat-icon {
+            color: var(--healthcare);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .gaming .stat-value {
+            color: var(--gaming);
+        }
+
+        .enterprise .stat-value {
+            color: var(--enterprise);
+        }
+
+        .education .stat-value {
+            color: var(--education);
+        }
+
+        .healthcare .stat-value {
+            color: var(--healthcare);
+        }
+
+        /* Platform Logos */
+        .platform-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .platform-logo {
+            height: 40px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .platform-logo:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Trends List */
+        .trends-list {
+            margin: 3rem 0;
+        }
+
+        .trend-item {
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .trend-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-item.gaming {
+            border-left-color: var(--gaming);
+        }
+
+        .trend-item.enterprise {
+            border-left-color: var(--enterprise);
+        }
+
+        .trend-item.education {
+            border-left-color: var(--education);
+        }
+
+        .trend-item.healthcare {
+            border-left-color: var(--healthcare);
+        }
+
+        .trend-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trend-icon {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .gaming .trend-icon {
+            color: var(--gaming);
+        }
+
+        .enterprise .trend-icon {
+            color: var(--enterprise);
+        }
+
+        .education .trend-icon {
+            color: var(--education);
+        }
+
+        .healthcare .trend-icon {
+            color: var(--healthcare);
+        }
+
+        .trend-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+            background: var(--gray);
+            color: var(--dark);
+        }
+
+        .gaming .trend-badge {
+            background: var(--gaming);
+            color: white;
+        }
+
+        .enterprise .trend-badge {
+            background: var(--enterprise);
+            color: white;
+        }
+
+        .education .trend-badge {
+            background: var(--education);
+            color: white;
+        }
+
+        .healthcare .trend-badge {
+            background: var(--healthcare);
+            color: white;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .trend-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .trend-stat i {
+            color: var(--primary);
+        }
+
+        .trend-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-tag {
+            background: var(--gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section h2 {
+            margin-top: 0;
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                z-index: 999;
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .trend-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .highlight-title {
+                font-size: 1.5rem;
+            }
+
+            .platform-logos {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <button class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <main>
+        <div class="container">
+            <header>
+                <h1><i class="fas fa-vr-cardboard"></i> Virtual Reality Trends 2024</h1>
+                <p>Immersive technologies transforming how we work, learn, and play</p>
+            </header>
+
+            <section>
+                <h2><i class="fas fa-chart-line"></i> VR Market Overview</h2>
+                <div class="stats-container">
+                    <div class="stat-item gaming">
+                        <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                        <div class="stat-value" id="marketSize">0</div>
+                        <p>Market Size (Billions)</p>
+                    </div>
+
+                    <div class="stat-item enterprise">
+                        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="stat-value" id="enterpriseAdoption">0</div>
+                        <p>Enterprise Adoption Rate</p>
+                    </div>
+
+                    <div class="stat-item education">
+                        <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="stat-value" id="educationUse">0</div>
+                        <p>Education Sector Use</p>
+                    </div>
+
+                    <div class="stat-item healthcare">
+                        <div class="stat-icon"><i class="fas fa-heartbeat"></i></div>
+                        <div class="stat-value" id="healthcareGrowth">0</div>
+                        <p>Healthcare Growth Rate</p>
+                    </div>
+                </div>
+
+                <div class="platform-logos">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Meta_Quest_Logo.svg/1200px-Meta_Quest_Logo.svg.png"
+                        alt="Meta Quest" class="platform-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/HTC_logo_%282018%29.svg/1200px-HTC_logo_%282018%29.svg.png"
+                        alt="HTC Vive" class="platform-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sony_logo_%282013%29.svg/1200px-Sony_logo_%282013%29.svg.png"
+                        alt="Sony PlayStation VR" class="platform-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Valve_logo.svg/1200px-Valve_logo.svg.png"
+                        alt="Valve Index" class="platform-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Pico_Interactive_logo.svg/1200px-Pico_Interactive_logo.svg.png"
+                        alt="Pico" class="platform-logo">
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-lightbulb"></i> What is Virtual Reality?</h2>
+                <p>Virtual Reality (VR) is a simulated experience that can be similar to or completely different from the real world. Unlike Augmented Reality (AR) which overlays digital content on the real world, VR creates a completely immersive digital environment that replaces the user's real-world surroundings.</p>
+
+                <h3 style="margin-top: 1.5rem;">Key Characteristics of VR:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Creates a fully immersive digital environment</li>
+                    <li>Blocks out the physical world completely</li>
+                    <li>Provides 360-degree views and spatial audio</li>
+                    <li>Enables interaction with virtual objects and environments</li>
+                    <li>Can simulate realistic or fantastical worlds</li>
+                </ul>
+
+                <p>The VR market has been growing rapidly, driven by advancements in display technology, motion tracking, and haptic feedback. By 2024, VR is expected to become more mainstream across gaming, enterprise, education, and healthcare applications.</p>
+            </section>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-trend-up"></i> Key VR Trends for 2024</h2>
+
+                <!-- Trend 1 -->
+                <div class="trend-item gaming" data-category="gaming">
+                    <div class="trend-header">
+                        <i class="fas fa-gamepad trend-icon"></i>
+                        <h3>Next-Gen VR Gaming</h3>
+                        <span class="trend-badge">Gaming</span>
+                    </div>
+                    <p>Hyper-realistic graphics, advanced haptic feedback, and full-body tracking are revolutionizing immersive gameplay. New VR headsets offer higher resolution, wider field of view, and more comfortable designs for extended play sessions.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-eye"></i>
+                            <span>8K Resolution</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-hand-paper"></i>
+                            <span>Haptic Gloves</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Wireless</span>
+                        <span class="feature-tag">Eye-tracking</span>
+                        <span class="feature-tag">Full-body</span>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="trend-item enterprise" data-category="enterprise">
+                    <div class="trend-header">
+                        <i class="fas fa-industry trend-icon"></i>
+                        <h3>Corporate VR Training</h3>
+                        <span class="trend-badge">Enterprise</span>
+                    </div>
+                    <p>VR is transforming employee training with immersive simulations for high-risk scenarios, complex procedures, and soft skills development. Companies are seeing improved knowledge retention and reduced training costs.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span>75% Retention</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Cost Savings</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Safety</span>
+                        <span class="feature-tag">Remote Teams</span>
+                        <span class="feature-tag">Simulations</span>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="trend-item education" data-category="education">
+                    <div class="trend-header">
+                        <i class="fas fa-graduation-cap trend-icon"></i>
+                        <h3>Immersive Learning</h3>
+                        <span class="trend-badge">Education</span>
+                    </div>
+                    <p>Virtual field trips and interactive STEM education are transforming classrooms. Students can explore historical events, scientific concepts, and complex systems in fully immersive 3D environments.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>90% Engagement</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-atom"></i>
+                            <span>Complex Concepts</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">STEM</span>
+                        <span class="feature-tag">History</span>
+                        <span class="feature-tag">Language</span>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="trend-item healthcare" data-category="healthcare">
+                    <div class="trend-header">
+                        <i class="fas fa-heartbeat trend-icon"></i>
+                        <h3>Medical VR Applications</h3>
+                        <span class="trend-badge">Healthcare</span>
+                    </div>
+                    <p>VR is being used for surgical training, pain management, and therapy through virtual environments. Medical professionals can practice complex procedures in risk-free simulations before performing them on real patients.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-procedures"></i>
+                            <span>Surgical Prep</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-brain"></i>
+                            <span>PTSD Therapy</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Rehabilitation</span>
+                        <span class="feature-tag">Pain Relief</span>
+                        <span class="feature-tag">Anatomy</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-cogs"></i> VR Technology Stack</h2>
+                <p>The modern VR technology stack consists of several key components that work together to create immersive virtual experiences:</p>
+
+                <h3 style="margin-top: 1.5rem;">Core VR Technologies:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li><strong>Head-Mounted Displays (HMDs):</strong> High-resolution screens with lenses for immersive viewing</li>
+                    <li><strong>Tracking Systems:</strong> For precise movement and position tracking (inside-out and outside-in)</li>
+                    <li><strong>Motion Controllers:</strong> Enable interaction with the virtual environment</li>
+                    <li><strong>Haptic Feedback:</strong> Provides tactile sensations to enhance immersion</li>
+                    <li><strong>Spatial Audio:</strong> 3D sound that changes based on head movement and position</li>
+                    <li><strong>VR Engines:</strong> Software platforms for creating VR experiences (Unity, Unreal Engine)</li>
+                </ul>
+
+                <p>These technologies are becoming more advanced and affordable, making VR accessible to more users across various industries.</p>
+            </section>
+
+            <div class="highlight-section">
+                <div class="highlight-content">
+                    <h2 class="highlight-title">The Future of Virtual Reality</h2>
+                    <p class="highlight-subtitle">How VR is transforming industries and creating new possibilities through immersive technology</p>
+                </div>
+            </div>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-eye"></i> Emerging VR Technologies</h2>
+
+                <!-- Trend 5 -->
+                <div class="trend-item gaming" data-category="gaming">
+                    <div class="trend-header">
+                        <i class="fas fa-users trend-icon"></i>
+                        <h3>Social VR Platforms</h3>
+                        <span class="trend-badge">Gaming</span>
+                    </div>
+                    <p>Virtual hangouts, concerts, and meetings in persistent digital worlds are becoming more popular. These platforms allow users to interact with realistic avatars and share experiences in virtual spaces.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-users"></i>
+                            <span>10M+ Users</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-music"></i>
+                            <span>Virtual Events</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Avatars</span>
+                        <span class="feature-tag">Concerts</span>
+                        <span class="feature-tag">Workspaces</span>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="trend-item enterprise" data-category="enterprise">
+                    <div class="trend-header">
+                        <i class="fas fa-store trend-icon"></i>
+                        <h3>VR in Retail</h3>
+                        <span class="trend-badge">Enterprise</span>
+                    </div>
+                    <p>Virtual showrooms and try-before-you-buy experiences are enhancing customer engagement. Retailers are using VR to showcase products in immersive environments and allow virtual product testing.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-store"></i>
+                            <span>Virtual Stores</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-tshirt"></i>
+                            <span>Virtual Fitting</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">E-commerce</span>
+                        <span class="feature-tag">Product Demos</span>
+                        <span class="feature-tag">Customization</span>
+                    </div>
+                </div>
+
+                <!-- Trend 7 -->
+                <div class="trend-item healthcare" data-category="healthcare">
+                    <div class="trend-header">
+                        <i class="fas fa-brain trend-icon"></i>
+                        <h3>Therapeutic VR Applications</h3>
+                        <span class="trend-badge">Healthcare</span>
+                    </div>
+                    <p>VR is being used for mental health treatment, including exposure therapy for phobias and PTSD, as well as relaxation and meditation experiences. These applications provide controlled environments for therapeutic interventions.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-heart"></i>
+                            <span>Anxiety Reduction</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-spa"></i>
+                            <span>Meditation</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Mental Health</span>
+                        <span class="feature-tag">Rehabilitation</span>
+                        <span class="feature-tag">Wellness</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-chart-pie"></i> VR Market Segmentation</h2>
+                <p>The VR market can be segmented into several key verticals, each with unique applications and growth potential:</p>
+
+                <h3 style="margin-top: 1.5rem;">Key Market Segments:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li><strong>Gaming & Entertainment:</strong> Immersive games, virtual theme parks, and interactive experiences</li>
+                    <li><strong>Enterprise:</strong> Training, design visualization, and virtual collaboration</li>
+                    <li><strong>Healthcare:</strong> Surgical training, therapy, and medical education</li>
+                    <li><strong>Education:</strong> Virtual classrooms, field trips, and skill training</li>
+                    <li><strong>Retail & Real Estate:</strong> Virtual showrooms and property tours</li>
+                    <li><strong>Military & Aerospace:</strong> Flight simulation and combat training</li>
+                </ul>
+
+                <p>Each segment is experiencing rapid growth as organizations recognize VR's potential to enhance training, improve customer experiences, and create new business opportunities.</p>
+            </section>
+        </div>
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+            </div>
+            <div class="social-links" style="margin-top: 1.5rem;">
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-facebook-f"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2025 VR Trends Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Back to top button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+
+        // Counter animation
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (id === 'marketSize' ? 'B' : '%');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Start counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue('marketSize', 0, 35, 2000);
+                    animateValue('enterpriseAdoption', 0, 42, 2000);
+                    animateValue('educationUse', 0, 38, 2000);
+                    animateValue('healthcareGrowth', 0, 55, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-container'));
+    </script>
+
+
+
+</body>
+
+</html>

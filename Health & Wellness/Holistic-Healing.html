@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holistic Healing: Mind, Body & Spirit</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #6d597a;
+            --secondary: #355070;
+            --accent: #b56576;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #FFC107;
+            --danger: #dc3545;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #faf5f7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%23faf5f7" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%23faf5f7" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23faf5f7"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Healing Modalities Section */
+        .modalities {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.2s forwards;
+        }
+
+        .modalities h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modality-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .modality-tab {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .modality-tab:hover {
+            background-color: #f5e9f0;
+        }
+
+        .modality-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .modality-content {
+            display: none;
+            padding: 1.5rem;
+            background-color: #f9f0f5;
+            border-radius: 8px;
+        }
+
+        .modality-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .modality-content h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .modality-content h3 i {
+            margin-right: 10px;
+        }
+
+        /* Chakra Balancer */
+        .chakra-balancer {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.5s forwards;
+        }
+
+        .chakra-balancer h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .chakra-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1.5rem 0;
+            width: 100%;
+        }
+
+        .chakra-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .chakra {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .chakra:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .chakra i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .chakra-tooltip {
+            position: absolute;
+            bottom: -40px;
+            background-color: var(--dark);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .chakra:hover .chakra-tooltip {
+            opacity: 1;
+        }
+
+        .chakra-info {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: #f9f0f5;
+            border-radius: 8px;
+            display: none;
+            width: 100%;
+        }
+
+        .chakra-info.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Meditation Timer */
+        .meditation-timer {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.8s forwards;
+        }
+
+        .meditation-timer h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .timer-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .timer-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            min-width: 100px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .timer-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        .sound-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .sound-option {
+            padding: 0.8rem;
+            border-radius: 4px;
+            background-color: #f9f0f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sound-option:hover {
+            background-color: #f0dde8;
+        }
+
+        .sound-option.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Affirmation Generator */
+        .affirmation-generator {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 2.1s forwards;
+        }
+
+        .affirmation-generator h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .affirmation-container {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 2rem;
+            background-color: #f9f0f5;
+            border-radius: 8px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .affirmation-text {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .affirmation-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modality-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .modality-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .chakra {
+                width: 50px;
+                height: 50px;
+            }
+
+            .timer-controls,
+            .affirmation-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timer-btn {
+                width: 100%;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-links a {
+                margin: 0.25rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 15px;
+            }
+
+            .intro,
+            .modalities,
+            .chakra-balancer,
+            .meditation-timer,
+            .affirmation-generator {
+                padding: 1.5rem;
+            }
+
+            .timer-display {
+                font-size: 2.5rem;
+            }
+
+            .sound-options {
+                gap: 0.5rem;
+            }
+
+            .sound-option {
+                padding: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .affirmation-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-spa"></i>Holistic Harmony
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Holistic Healing: Mind, Body & Spirit</h1>
+            <p class="subtitle">Discover natural approaches to wellness that nurture your whole being</p>
+        </div>
+        <div class="header-wave"></div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>The Holistic Approach to Wellness</h2>
+            <p>Holistic healing considers the whole person — body, mind, spirit, and emotions — in the quest for optimal
+                health and wellness. Rather than focusing solely on symptoms, holistic practices aim to address the root
+                causes of imbalance.</p>
+            <p>In this guide, we'll explore various holistic healing modalities, tools for energy balancing, and
+                practices to enhance your overall wellbeing.</p>
+        </section>
+
+        <section class="tips-container" id="tipsContainer">
+            <!-- Tips will be added via JavaScript -->
+        </section>
+
+        <section class="modalities">
+            <h2>Holistic Healing Modalities</h2>
+            <p>Explore different approaches to holistic wellness:</p>
+
+            <div class="modality-tabs">
+                <div class="modality-tab active" data-tab="ayurveda">Ayurveda</div>
+                <div class="modality-tab" data-tab="acupuncture">Acupuncture</div>
+                <div class="modality-tab" data-tab="reiki">Reiki</div>
+                <div class="modality-tab" data-tab="aromatherapy">Aromatherapy</div>
+            </div>
+
+            <div class="modality-content active" id="ayurveda-content">
+                <h3><i class="fas fa-leaf"></i> Ayurveda</h3>
+                <p>Ayurveda is a 5,000-year-old system of natural healing from India that focuses on balancing the body
+                    through diet, lifestyle, herbs, and cleansing practices.</p>
+                <p><strong>Key Principles:</strong></p>
+                <ul>
+                    <li>Based on three doshas (Vata, Pitta, Kapha) that govern physiological activity</li>
+                    <li>Emphasizes prevention through daily and seasonal routines</li>
+                    <li>Uses food as medicine and recommends eating according to your dosha</li>
+                    <li>Incorporates yoga, meditation, and pranayama (breathwork)</li>
+                </ul>
+                <p><strong>Benefits:</strong> Improved digestion, better sleep, reduced stress, balanced energy levels
+                </p>
+            </div>
+
+            <div class="modality-content" id="acupuncture-content">
+                <h3><i class="fas fa-bullseye"></i> Acupuncture</h3>
+                <p>Acupuncture is a traditional Chinese medicine technique that involves inserting thin needles into
+                    specific points on the body to balance energy flow (Qi).</p>
+                <p><strong>Key Principles:</strong></p>
+                <ul>
+                    <li>Based on the concept of meridians (energy pathways) in the body</li>
+                    <li>Aims to restore balance between Yin and Yang energies</li>
+                    <li>Can be combined with moxibustion (heat therapy) and cupping</li>
+                </ul>
+                <p><strong>Benefits:</strong> Pain relief, reduced inflammation, improved circulation, stress reduction
+                </p>
+            </div>
+
+            <div class="modality-content" id="reiki-content">
+                <h3><i class="fas fa-hands"></i> Reiki</h3>
+                <p>Reiki is a Japanese energy healing technique that promotes relaxation, reduces stress, and
+                    facilitates healing through gentle touch or non-contact methods.</p>
+                <p><strong>Key Principles:</strong></p>
+                <ul>
+                    <li>Practitioner channels universal life force energy to the recipient</li>
+                    <li>Works with the body's energy field (aura) and chakras</li>
+                    <li>Can be performed in-person or as distance healing</li>
+                </ul>
+                <p><strong>Benefits:</strong> Deep relaxation, emotional release, accelerated healing, spiritual growth
+                </p>
+            </div>
+
+            <div class="modality-content" id="aromatherapy-content">
+                <h3><i class="fas fa-spray-can"></i> Aromatherapy</h3>
+                <p>Aromatherapy uses essential oils extracted from plants to enhance physical and psychological
+                    wellbeing through inhalation or topical application.</p>
+                <p><strong>Key Principles:</strong></p>
+                <ul>
+                    <li>Essential oils interact with the body through smell and absorption</li>
+                    <li>Different oils have different therapeutic properties</li>
+                    <li>Can be used in diffusers, baths, massage oils, or compresses</li>
+                </ul>
+                <p><strong>Benefits:</strong> Mood enhancement, stress relief, immune support, pain management</p>
+            </div>
+        </section>
+
+        <section class="chakra-balancer">
+            <h2>Chakra Balancing</h2>
+            <p>Chakras are energy centers in the body that influence our physical, emotional, and spiritual wellbeing.
+                Click on each chakra to learn how to balance it:
+            </p>
+
+            <div class="chakra-container">
+                <div class="chakra-row">
+                    <!-- Crown Chakra -->
+                    <div class="chakra" style="background-color: #9b59b6;" data-chakra="crown">
+                        <i class="fas fa-crown"></i>
+                        <div class="chakra-tooltip">Crown Chakra</div>
+                    </div>
+                    <!-- Third Eye Chakra -->
+                    <div class="chakra" style="background-color: #3498db;" data-chakra="third-eye">
+                        <i class="fas fa-eye"></i>
+                        <div class="chakra-tooltip">Third Eye Chakra</div>
+                    </div>
+                    <!-- Throat Chakra -->
+                    <div class="chakra" style="background-color: #2ecc71;" data-chakra="throat">
+                        <i class="fas fa-comment"></i>
+                        <div class="chakra-tooltip">Throat Chakra</div>
+                    </div>
+                    <!-- Heart Chakra -->
+                    <div class="chakra" style="background-color: #e74c3c;" data-chakra="heart">
+                        <i class="fas fa-heart"></i>
+                        <div class="chakra-tooltip">Heart Chakra</div>
+                    </div>
+                    <!-- Solar Plexus Chakra -->
+                    <div class="chakra" style="background-color: #f1c40f;" data-chakra="solar-plexus">
+                        <i class="fas fa-sun"></i>
+                        <div class="chakra-tooltip">Solar Plexus Chakra</div>
+                    </div>
+                    <!-- Sacral Chakra -->
+                    <div class="chakra" style="background-color: #e67e22;" data-chakra="sacral">
+                        <i class="fas fa-water"></i>
+                        <div class="chakra-tooltip">Sacral Chakra</div>
+                    </div>
+                    <!-- Root Chakra -->
+                    <div class="chakra" style="background-color: #e74c3c;" data-chakra="root">
+                        <i class="fas fa-mountain"></i>
+                        <div class="chakra-tooltip">Root Chakra</div>
+                    </div>
+                </div>
+
+                <div class="chakra-info" id="crown-info">
+                    <h4>Crown Chakra (Sahasrara)</h4>
+                    <p><strong>Location:</strong> Top of the head</p>
+                    <p><strong>Color:</strong> Violet/White</p>
+                    <p><strong>Balanced:</strong> Spiritual connection, wisdom, enlightenment</p>
+                    <p><strong>Imbalanced:</strong> Apathy, spiritual disconnection, close-mindedness</p>
+                    <p><strong>Healing Practices:</strong> Meditation, prayer, spending time in nature, wearing violet
+                        colors, using amethyst crystals</p>
+                </div>
+
+                <div class="chakra-info" id="third-eye-info">
+                    <h4>Third Eye Chakra (Ajna)</h4>
+                    <p><strong>Location:</strong> Forehead between the eyes</p>
+                    <p><strong>Color:</strong> Indigo</p>
+                    <p><strong>Balanced:</strong> Intuition, imagination, clarity</p>
+                    <p><strong>Imbalanced:</strong> Lack of focus, poor intuition, headaches</p>
+                    <p><strong>Healing Practices:</strong> Visualization exercises, dream journaling, using lapis lazuli
+                        crystals, practicing mindfulness</p>
+                </div>
+
+                <div class="chakra-info" id="throat-info">
+                    <h4>Throat Chakra (Vishuddha)</h4>
+                    <p><strong>Location:</strong> Throat</p>
+                    <p><strong>Color:</strong> Blue</p>
+                    <p><strong>Balanced:</strong> Clear communication, self-expression, truthfulness</p>
+                    <p><strong>Imbalanced:</strong> Difficulty expressing thoughts, fear of speaking, sore throat</p>
+                    <p><strong>Healing Practices:</strong> Singing, chanting, journaling, wearing blue, using aquamarine
+                        crystals</p>
+                </div>
+
+                <div class="chakra-info" id="heart-info">
+                    <h4>Heart Chakra (Anahata)</h4>
+                    <p><strong>Location:</strong> Center of chest</p>
+                    <p><strong>Color:</strong> Green</p>
+                    <p><strong>Balanced:</strong> Love, compassion, forgiveness</p>
+                    <p><strong>Imbalanced:</strong> Loneliness, jealousy, respiratory issues</p>
+                    <p><strong>Healing Practices:</strong> Heart-opening yoga poses, practicing gratitude, wearing
+                        green, using rose quartz crystals</p>
+                </div>
+
+                <div class="chakra-info" id="solar-plexus-info">
+                    <h4>Solar Plexus Chakra (Manipura)</h4>
+                    <p><strong>Location:</strong> Upper abdomen</p>
+                    <p><strong>Color:</strong> Yellow</p>
+                    <p><strong>Balanced:</strong> Confidence, self-esteem, personal power</p>
+                    <p><strong>Imbalanced:</strong> Low self-worth, digestive issues, control issues</p>
+                    <p><strong>Healing Practices:</strong> Core strengthening exercises, positive affirmations, wearing
+                        yellow, using citrine crystals</p>
+                </div>
+
+                <div class="chakra-info" id="sacral-info">
+                    <h4>Sacral Chakra (Svadhisthana)</h4>
+                    <p><strong>Location:</strong> Lower abdomen</p>
+                    <p><strong>Color:</strong> Orange</p>
+                    <p><strong>Balanced:</strong> Creativity, sexuality, emotional balance</p>
+                    <p><strong>Imbalanced:</strong> Emotional instability, creative blocks, reproductive issues</p>
+                    <p><strong>Healing Practices:</strong> Dancing, creative expression, wearing orange, using carnelian
+                        crystals</p>
+                </div>
+
+                <div class="chakra-info" id="root-info">
+                    <h4>Root Chakra (Muladhara)</h4>
+                    <p><strong>Location:</strong> Base of spine</p>
+                    <p><strong>Color:</strong> Red</p>
+                    <p><strong>Balanced:</strong> Security, stability, groundedness</p>
+                    <p><strong>Imbalanced:</strong> Anxiety, financial stress, lower back pain</p>
+                    <p><strong>Healing Practices:</strong> Walking barefoot, gardening, wearing red, using hematite
+                        crystals</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="meditation-timer">
+            <h2>Meditation Timer</h2>
+            <p>Use this timer for your meditation practice. Select a background sound to enhance your experience:</p>
+
+            <div class="timer-container">
+                <div class="timer-display" id="timer-display">00:00</div>
+
+                <div class="timer-controls">
+                    <button class="timer-btn" id="start-timer"><i class="fas fa-play"></i> Start</button>
+                    <button class="timer-btn" id="pause-timer"><i class="fas fa-pause"></i> Pause</button>
+                    <button class="timer-btn" id="reset-timer"><i class="fas fa-redo"></i> Reset</button>
+                </div>
+
+                <div class="sound-options">
+                    <div class="sound-option" data-sound="rain">
+                        <i class="fas fa-cloud-rain"></i> Rain
+                    </div>
+                    <div class="sound-option" data-sound="ocean">
+                        <i class="fas fa-water"></i> Ocean
+                    </div>
+                    <div class="sound-option" data-sound="forest">
+                        <i class="fas fa-tree"></i> Forest
+                    </div>
+                    <div class="sound-option" data-sound="singing-bowl">
+                        <i class="fas fa-music"></i> Singing Bowl
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="affirmation-generator">
+            <h2>Daily Affirmation Generator</h2>
+            <p>Positive affirmations can help reprogram your subconscious mind. Generate a personalized affirmation:</p>
+
+            <div class="affirmation-container">
+                <p class="affirmation-text" id="affirmation-text">Click the button below to receive your affirmation</p>
+            </div>
+
+            <div class="affirmation-controls">
+                <button class="timer-btn" id="generate-affirmation">
+                    <i class="fas fa-magic"></i> Generate Affirmation
+                </button>
+                <button class="timer-btn" id="save-affirmation">
+                    <i class="fas fa-bookmark"></i> Save to Journal
+                </button>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+    <script>
+        // Holistic Healing Tips Data
+        const holisticTips = [
+            {
+                title: "Morning Rituals",
+                icon: "🌅",
+                content: "Start your day with intention through meditation, journaling, or gentle movement."
+            },
+            {
+                title: "Earthing",
+                icon: "🌱",
+                content: "Walk barefoot on grass or sand to connect with Earth's natural energy."
+            },
+            {
+                title: "Digital Detox",
+                icon: "📵",
+                content: "Take regular breaks from screens to reduce stress and improve sleep."
+            },
+            {
+                title: "Mindful Eating",
+                icon: "🍎",
+                content: "Eat slowly, savor each bite, and express gratitude for your food."
+            },
+            {
+                title: "Breathwork",
+                icon: "🌀",
+                content: "Practice deep breathing exercises to calm the nervous system."
+            },
+            {
+                title: "Nature Therapy",
+                icon: "🌳",
+                content: "Spend time in nature to reduce stress and boost mood."
+            },
+            {
+                title: "Gratitude Practice",
+                icon: "🙏",
+                content: "Keep a gratitude journal to shift focus to positive aspects of life."
+            },
+            {
+                title: "Energy Clearing",
+                icon: "✨",
+                content: "Use sage, palo santo, or sound to clear stagnant energy in your space."
+            }
+        ];
+
+        // Render Tips
+        const tipsContainer = document.getElementById('tipsContainer');
+
+        holisticTips.forEach((tip, index) => {
+            const tipCard = document.createElement('div');
+            tipCard.className = 'tip-card';
+            tipCard.innerHTML = `
+                <h3><span class="tip-icon">${tip.icon}</span>${tip.title}</h3>
+                <p>${tip.content}</p>
+            `;
+            tipsContainer.appendChild(tipCard);
+
+            // Animate each card with a delay
+            setTimeout(() => {
+                tipCard.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                tipCard.style.opacity = '1';
+                tipCard.style.transform = 'translateY(0)';
+            }, 700 + (index * 100));
+        });
+
+        // Healing Modalities Tabs
+        const modalityTabs = document.querySelectorAll('.modality-tab');
+        const modalityContents = document.querySelectorAll('.modality-content');
+
+        modalityTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabName = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and contents
+                modalityTabs.forEach(t => t.classList.remove('active'));
+                modalityContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(`${tabName}-content`).classList.add('active');
+            });
+        });
+
+        // Chakra Balancer
+        const chakras = document.querySelectorAll('.chakra');
+        const chakraInfos = document.querySelectorAll('.chakra-info');
+
+        chakras.forEach(chakra => {
+            chakra.addEventListener('click', function () {
+                const chakraName = this.getAttribute('data-chakra');
+
+                // Hide all chakra info
+                chakraInfos.forEach(info => info.classList.remove('show'));
+
+                // Show selected chakra info
+                document.getElementById(`${chakraName}-info`).classList.add('show');
+            });
+        });
+
+        // Activate first chakra by default
+        document.querySelector('.chakra').click();
+
+        // Meditation Timer
+        const timerDisplay = document.getElementById('timer-display');
+        const startBtn = document.getElementById('start-timer');
+        const pauseBtn = document.getElementById('pause-timer');
+        const resetBtn = document.getElementById('reset-timer');
+        const soundOptions = document.querySelectorAll('.sound-option');
+
+        let seconds = 0;
+        let timer;
+        let isRunning = false;
+        let selectedSound = null;
+
+        function formatTime(secs) {
+            const mins = Math.floor(secs / 60);
+            const remainingSecs = secs % 60;
+            return `${mins.toString().padStart(2, '0')}:${remainingSecs.toString().padStart(2, '0')}`;
+        }
+
+        startBtn.addEventListener('click', function () {
+            if (!isRunning) {
+                timer = setInterval(() => {
+                    seconds++;
+                    timerDisplay.textContent = formatTime(seconds);
+                }, 1000);
+                isRunning = true;
+
+                // In a real app, you would play the selected sound
+                if (selectedSound) {
+                    console.log(`Playing ${selectedSound} sound`);
+                }
+            }
+        });
+
+        pauseBtn.addEventListener('click', function () {
+            clearInterval(timer);
+            isRunning = false;
+
+            // In a real app, you would pause the sound
+            if (selectedSound) {
+                console.log(`Pausing ${selectedSound} sound`);
+            }
+        });
+
+        resetBtn.addEventListener('click', function () {
+            clearInterval(timer);
+            seconds = 0;
+            timerDisplay.textContent = formatTime(seconds);
+            isRunning = false;
+
+            // In a real app, you would stop the sound
+            if (selectedSound) {
+                console.log(`Stopping ${selectedSound} sound`);
+            }
+        });
+
+        soundOptions.forEach(option => {
+            option.addEventListener('click', function () {
+                soundOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                selectedSound = this.getAttribute('data-sound');
+
+                // In a real app, you would play the selected sound
+                console.log(`Sound changed to ${selectedSound}`);
+            });
+        });
+
+        // Activate first sound option by default
+        soundOptions[0].click();
+
+        // Affirmation Generator
+        const affirmationText = document.getElementById('affirmation-text');
+        const generateBtn = document.getElementById('generate-affirmation');
+        const saveBtn = document.getElementById('save-affirmation');
+
+        const affirmations = [
+            "I am worthy of love, happiness, and abundance.",
+            "My body is healthy, and my mind is brilliant.",
+            "I release all negative energy and embrace positivity.",
+            "I trust the journey of my life and know that all is well.",
+            "I am open to receiving all the good that life has to offer.",
+            "Every cell in my body vibrates with energy and health.",
+            "I am connected to the wisdom of the universe.",
+            "I radiate love, respect, and compassion for all beings.",
+            "My challenges help me grow and become stronger.",
+            "I am at peace with my past and excited for my future."
+        ];
+
+        generateBtn.addEventListener('click', function () {
+            const randomIndex = Math.floor(Math.random() * affirmations.length);
+            affirmationText.textContent = affirmations[randomIndex];
+        });
+
+        saveBtn.addEventListener('click', function () {
+            // In a real app, you would save to local storage or a database
+            alert(`Affirmation saved to your journal: "${affirmationText.textContent}"`);
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

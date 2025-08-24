@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness & Relaxation | Cultivate Inner Peace</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #5a7f8c;
+            /* Soft teal */
+            --secondary: #7fa8b5;
+            /* Light teal */
+            --accent: #c8d5d9;
+            /* Misty blue */
+            --light: #f8f9fa;
+            --dark: #2d3a3e;
+            /* Deep slate */
+            --highlight: #e8c07d;
+            /* Warm sand */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7f8;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar - Glass Effect */
+        .navbar {
+            background: #212529;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-logo i {
+            color: var(--primary);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 3rem;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            font-weight: 300;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Mindfulness Techniques */
+        .techniques-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .technique-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .technique-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .technique-card i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        /* Guided Meditation */
+        .meditation-section {
+            background: linear-gradient(135deg, #e8f0f2, #f0f7f9);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .meditation-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .player-cover {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .player-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .player-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .player-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .player-btn i {
+            font-size: 1.2rem;
+        }
+
+        .player-btn.play {
+            width: 60px;
+            height: 60px;
+        }
+
+        .player-progress {
+            width: 100%;
+            max-width: 400px;
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .player-progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .player-time {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 400px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Breathing Exercise */
+        .breathing-section {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .breathing-container {
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: bold;
+            transition: all 0.5s ease-in-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .breathing-instructions {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .breathing-btn {
+            padding: 0.8rem 2rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            margin-top: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breathing-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Journal Prompts */
+        .journal-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .prompts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .prompt-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+            padding-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro,
+            .meditation-section,
+            .breathing-section {
+                padding: 1.5rem;
+            }
+
+            .player-cover {
+                width: 150px;
+                height: 150px;
+            }
+
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-brain"></i>MindWell
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Mindfulness & Relaxation Practices</h1>
+            <p class="subtitle">Discover techniques to cultivate peace, presence, and emotional balance</p>
+        </div>
+    </header>
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>The Art of Being Present</h2>
+            <p>Mindfulness is the practice of purposefully focusing your attention on the present moment without
+                judgment. These evidence-based techniques can help reduce stress, improve focus, and enhance emotional
+                wellbeing. Begin your journey to greater calm and clarity today.</p>
+        </section>
+
+        <section class="techniques-container">
+            <div class="technique-card">
+                <h3><i class="fas fa-brain"></i> Body Scan</h3>
+                <p>A systematic practice of bringing attention to different parts of the body, noticing sensations
+                    without judgment.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Reduces physical tension</li>
+                    <li>• Increases body awareness</li>
+                    <li>• 10-20 minute practice</li>
+                </ul>
+            </div>
+
+            <div class="technique-card">
+                <h3><i class="fas fa-heart"></i> Loving-Kindness</h3>
+                <p>Cultivates compassion by directing warm, loving thoughts toward yourself and others.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Boosts positive emotions</li>
+                    <li>• Reduces anger/social anxiety</li>
+                    <li>• 5-15 minute practice</li>
+                </ul>
+            </div>
+
+            <div class="technique-card">
+                <h3><i class="fas fa-walking"></i> Walking Meditation</h3>
+                <p>Mindful walking that focuses on the sensations of movement and connection with the earth.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Combines movement & mindfulness</li>
+                    <li>• Good for restless individuals</li>
+                    <li>• 5-30 minute practice</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="meditation-section">
+            <h2>Guided Meditation</h2>
+            <p>Listen to this 10-minute mindfulness meditation for stress relief:</p>
+
+            <div class="meditation-player">
+                <div class="player-cover">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Meditation">
+                </div>
+
+                <h3>"Ocean Breath" Mindfulness</h3>
+
+                <div class="player-controls">
+                    <button class="player-btn" id="prev-btn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="player-btn play" id="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="player-btn" id="next-btn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+
+                <div class="player-progress">
+                    <div class="player-progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="player-time">
+                    <span id="current-time">00:00</span>
+                    <span id="duration">10:00</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="breathing-section">
+            <h2>Calming Breathing Exercise</h2>
+            <p>Practice this simple 4-7-8 technique to activate your parasympathetic nervous system:</p>
+
+            <div class="breathing-container">
+                <div class="breathing-circle" id="breathing-circle">Begin</div>
+                <div class="breathing-instructions" id="breathing-instructions">Click Start to begin the exercise</div>
+                <button class="breathing-btn" id="breathing-btn">
+                    <i class="fas fa-play"></i> Start
+                </button>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <h4>How to practice 4-7-8 breathing:</h4>
+                <ol style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                    <li>Exhale completely through your mouth</li>
+                    <li>Inhale quietly through your nose for 4 seconds</li>
+                    <li>Hold your breath for 7 seconds</li>
+                    <li>Exhale completely through your mouth for 8 seconds</li>
+                    <li>Repeat for 4-5 cycles</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="journal-section">
+            <h2>Mindfulness Journal Prompts</h2>
+            <p>Use these prompts to deepen your self-awareness and reflection practice:</p>
+
+            <div class="prompts-container">
+                <div class="prompt-card">
+                    <h4>Present Moment</h4>
+                    <p>What sensations am I experiencing right now (sounds, smells, physical feelings)?</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Emotional Check-In</h4>
+                    <p>What emotions am I feeling today? Where do I feel them in my body?</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Gratitude</h4>
+                    <p>What three things am I grateful for today, and why?</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>Letting Go</h4>
+                    <p>What thought or emotion would I like to release today?</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+    <script>
+        // Breathing Exercise Logic
+        const breathingCircle = document.getElementById('breathing-circle');
+        const breathingInstructions = document.getElementById('breathing-instructions');
+        const breathingBtn = document.getElementById('breathing-btn');
+
+        let isBreathingActive = false;
+        let breathInterval;
+        let breathCycle = 0;
+
+        const breathingPhases = [
+            { text: "Breathe In", duration: 4000, instruction: "Inhale deeply through your nose for 4 seconds" },
+            { text: "Hold", duration: 7000, instruction: "Hold your breath for 7 seconds" },
+            { text: "Breathe Out", duration: 8000, instruction: "Exhale completely through your mouth for 8 seconds" }
+        ];
+
+        breathingBtn.addEventListener('click', function () {
+            if (isBreathingActive) {
+                stopBreathingExercise();
+            } else {
+                startBreathingExercise();
+            }
+        });
+
+        function startBreathingExercise() {
+            isBreathingActive = true;
+            breathingBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+            breathCycle = 0;
+            updateBreathing();
+
+            breathInterval = setInterval(updateBreathing, breathingPhases[0].duration);
+        }
+
+        function stopBreathingExercise() {
+            isBreathingActive = false;
+            clearInterval(breathInterval);
+            breathingBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+            breathingCircle.textContent = "Begin";
+            breathingCircle.style.backgroundColor = "var(--accent)";
+            breathingCircle.style.transform = "scale(1)";
+            breathingInstructions.textContent = "Click Start to begin the exercise";
+        }
+
+        function updateBreathing() {
+            const phase = breathingPhases[breathCycle % breathingPhases.length];
+
+            breathingCircle.textContent = phase.text;
+            breathingInstructions.textContent = phase.instruction;
+
+            // Animate the circle
+            if (phase.text === "Breathe In") {
+                breathingCircle.style.transform = "scale(1.2)";
+                breathingCircle.style.backgroundColor = "#7fa8b5";
+            } else if (phase.text === "Breathe Out") {
+                breathingCircle.style.transform = "scale(1)";
+                breathingCircle.style.backgroundColor = "#c8d5d9";
+            }
+
+            // Update interval for next phase
+            clearInterval(breathInterval);
+            breathInterval = setInterval(updateBreathing, phase.duration);
+
+            breathCycle++;
+        }
+
+        // Meditation Player Logic
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const currentTimeDisplay = document.getElementById('current-time');
+
+        let isPlaying = false;
+        let progress = 0;
+        let progressInterval;
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateProgress() {
+            progress += 1;
+            const percentage = (progress / 600) * 100; // 10 minutes = 600 seconds
+            progressFill.style.width = `${percentage}%`;
+            currentTimeDisplay.textContent = formatTime(progress);
+
+            if (progress >= 600) {
+                clearInterval(progressInterval);
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                progress = 0;
+            }
+        }
+
+        playBtn.addEventListener('click', function () {
+            if (isPlaying) {
+                // Pause
+                clearInterval(progressInterval);
+                isPlaying = false;
+                this.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                // Play
+                progressInterval = setInterval(updateProgress, 1000);
+                isPlaying = true;
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+        });
+
+        // Animate cards on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.technique-card, .prompt-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

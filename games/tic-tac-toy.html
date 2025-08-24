@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Tic Tac Toe online with stylish animations and player name support." />
+  <meta name="keywords" content="tic tac toe, game, multiplayer, online game" />
+  <meta name="author" content="Rameez Tech" />
+  <title>Tic Tac Toe - Rameez Tech</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* Navbar styles */
+    nav {
+      background-color: #333;
+      padding: 10px;
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+      text-align: center;
+    }
+
+    nav ul li {
+      display: inline;
+      margin-right: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2em;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffa500;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      width: 400px;
+      text-align: left;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: red;
+    }
+
+    /* Main Game Styles */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      margin: 0;
+      background: linear-gradient(-45deg, #ffecd2, #fcb69f, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    h1 {
+      color: #333;
+      text-shadow: 1px 1px 2px #fff;
+      margin-top: 20px;
+    }
+
+    #players input,
+    #startBtn,
+    .btn {
+      padding: 10px;
+      font-size: 1em;
+      margin: 5px;
+    }
+
+    #startBtn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    #game {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-gap: 10px;
+      justify-content: center;
+      margin: 20px auto;
+      pointer-events: none;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background-color: white;
+      border: 2px solid #333;
+      font-size: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .cell:hover {
+      background-color: #e6e6e6;
+    }
+
+    .cell.played {
+      animation: pop 0.2s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    #status {
+      font-size: 1.2em;
+      margin: 20px;
+    }
+
+    .winner {
+      color: #28a745;
+      font-weight: bold;
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #28a745;
+      }
+
+      to {
+        text-shadow: 0 0 20px #28a745;
+      }
+    }
+
+    #controls .btn {
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #restart {
+      background-color: #28a745;
+    }
+
+    #clear {
+      background-color: #dc3545;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+    }
+
+    footer a {
+      color: #ffa500;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      #game {
+        grid-template-columns: repeat(3, 80px);
+      }
+
+      .cell {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+
+
+  <nav>
+    <ul>
+      <li><a href="../allGames.html"> <i class="fas fa-gamepad"></i>Games</a></li>
+      <li><a href="javascript:void(0);" id="howToPlayBtn"><i class="fas fa-question-circle"></i>How to Play</a></li>
+      <li><a href="../category.html">  <i class="fas fa-list"></i> Categories</a></li>
+    </ul>
+  </nav>
+
+
+
+
+
+  <h1>Tic Tac Toe</h1>
+
+
+
+
+  <div id="players">
+    <input type="text" id="playerX" placeholder="Player X Name" />
+    <input type="text" id="playerO" placeholder="Player O Name" />
+    <button id="startBtn">Start Game</button>
+  </div>
+
+
+
+
+
+  <div id="status">Enter player names to begin.</div>
+  <div id="game"></div>
+
+
+
+
+
+  <div id="controls">
+    <button id="restart" class="btn">Play Again</button>
+    <button id="clear" class="btn">Clear Board</button>
+  </div>
+
+
+
+
+
+  <div class="modal" id="howToModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>How to Play</h3>
+      <p>1. Enter names for Player X and Player O.<br>
+        2. Click "Start Game".<br>
+        3. Take turns clicking the grid cells.<br>
+        4. First to match three in a row wins!<br>
+        5. Click "Play Again" to restart or "Clear Board" to reset names.
+      </p>
+    </div>
+  </div>
+
+
+
+
+
+  <footer>
+    <p>Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a></p>
+    <p>Test your color recognition skills by matching the color name with the correct color box!</p>
+  </footer>
+
+
+
+
+
+  <script>
+    const gameContainer = document.getElementById('game');
+    const statusText = document.getElementById('status');
+    const restartBtn = document.getElementById('restart');
+    const clearBtn = document.getElementById('clear');
+    const startBtn = document.getElementById('startBtn');
+    const playerXInput = document.getElementById('playerX');
+    const playerOInput = document.getElementById('playerO');
+
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let currentPlayer = 'X';
+    let gameActive = false;
+    let players = { X: 'Player X', O: 'Player O' };
+
+    function createBoard() {
+      gameContainer.innerHTML = '';
+      board.forEach((cell, index) => {
+        const div = document.createElement('div');
+        div.classList.add('cell');
+        div.setAttribute('data-index', index);
+        div.textContent = cell;
+        if (cell !== '') div.classList.add('played');
+        gameContainer.appendChild(div);
+      });
+    }
+
+    function startGame() {
+      const nameX = playerXInput.value.trim();
+      const nameO = playerOInput.value.trim();
+      if (!nameX || !nameO) {
+        alert('Please enter names for both players.');
+        return;
+      }
+      players.X = nameX;
+      players.O = nameO;
+      board = ['', '', '', '', '', '', '', '', ''];
+      currentPlayer = 'X';
+      gameActive = true;
+      updateStatus();
+      createBoard();
+      gameContainer.style.pointerEvents = 'auto';
+    }
+
+    function updateStatus(message = '') {
+      if (message) {
+        statusText.innerHTML = `<span class="winner">${message}</span>`;
+      } else {
+        statusText.textContent = `${players[currentPlayer]}'s turn (${currentPlayer})`;
+      }
+    }
+
+    function checkWin() {
+      const winPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      for (let pattern of winPatterns) {
+        const [a, b, c] = pattern;
+        if (board[a] && board[a] === board[b] && board[b] === board[c]) {
+          gameActive = false;
+          updateStatus(`🎉 Congratulations, ${players[currentPlayer]} wins!`);
+          gameContainer.style.pointerEvents = 'none';
+          return;
+        }
+      }
+      if (!board.includes('')) {
+        gameActive = false;
+        updateStatus("It's a draw!");
+        gameContainer.style.pointerEvents = 'none';
+      }
+    }
+
+    function handleCellClick(e) {
+      const index = e.target.getAttribute('data-index');
+      if (!gameActive || board[index] !== '') return;
+      board[index] = currentPlayer;
+      createBoard();
+      checkWin();
+      if (gameActive) {
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        updateStatus();
+      }
+    }
+
+    function restartGame() {
+      board = ['', '', '', '', '', '', '', '', ''];
+      currentPlayer = 'X';
+      gameActive = true;
+      createBoard();
+      updateStatus();
+      gameContainer.style.pointerEvents = 'auto';
+    }
+
+    function clearBoard() {
+      playerXInput.value = '';
+      playerOInput.value = '';
+      board = ['', '', '', '', '', '', '', '', ''];
+      gameActive = false;
+      gameContainer.innerHTML = '';
+      statusText.textContent = "Enter player names to begin.";
+    }
+
+    // Modal handling
+    const modal = document.getElementById('howToModal');
+    const btn = document.getElementById('howToPlayBtn');
+    const span = document.querySelector('.close');
+    btn.onclick = () => modal.style.display = 'flex';
+    span.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; };
+
+    gameContainer.addEventListener('click', handleCellClick);
+    restartBtn.addEventListener('click', restartGame);
+    clearBtn.addEventListener('click', clearBoard);
+    startBtn.addEventListener('click', startGame);
+  </script>
+
+
+
+
+</body>
+
+</html>

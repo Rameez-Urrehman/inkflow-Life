@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html class='dark' lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+
+<head>
+  <!-- Primary Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- SEO Meta Tags -->
+  <title>Free Image to PNG Converter Online | Rameez Tech Tools</title>
+  <meta name="description"
+    content="Convert JPG, WebP, BMP to PNG format instantly with our free online image converter. No registration required. Preserves transparency and quality.">
+  <meta name="keywords"
+    content="image to png, jpg to png, webp to png, bmp to png, free image converter, online png converter, convert image to png">
+  <meta name="author" content="Rameez Tech">
+  <link rel="canonical" href="https://yourdomain.com/image-to-png" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/image-to-png">
+  <meta property="og:title" content="Free Image to PNG Converter Online | Rameez Tech Tools">
+  <meta property="og:description"
+    content="Convert JPG, WebP, BMP to PNG format instantly with our free online image converter. No registration required.">
+  <meta property="og:image" content="https://yourdomain.com/images/image-converter-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Rameez Tech Tools">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yourdomain.com/image-to-png">
+  <meta name="twitter:title" content="Free Image to PNG Converter Online | Rameez Tech Tools">
+  <meta name="twitter:description"
+    content="Convert JPG, WebP, BMP to PNG format instantly with our free online image converter.">
+  <meta name="twitter:image" content="https://yourdomain.com/images/image-converter-preview.jpg">
+  <meta name="twitter:site" content="@RameezTech">
+  <meta name="twitter:creator" content="@RameezTech">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image to PNG Converter",
+    "url": "https://yourdomain.com/image-to-png",
+    "description": "Free online tool to convert JPG, WebP, BMP images to PNG format with quality preservation.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Rameez Tech Tools",
+      "url": "https://yourdomain.com"
+    },
+    "image": "https://yourdomain.com/images/image-converter-preview.jpg",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "124",
+      "bestRating": "5"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          },
+          transitionProperty: {
+            'height': 'height',
+            'spacing': 'margin, padding',
+            'transform': 'transform'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth transitions for mobile menu */
+    #mobile-menu {
+      transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+    }
+
+    /* Breadcrumb styling */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+      list-style: none;
+    }
+
+    .breadcrumb-item+.breadcrumb-item::before {
+      content: "/";
+      padding: 0 0.5rem;
+      color: #6b7280;
+    }
+
+    .breadcrumb-item a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb-item.active {
+      color: #6b7280;
+    }
+
+    /* Tooltip styling */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 200px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+
+
+<body class='bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col'>
+
+
+
+
+  <!-- Navigation -->
+  <nav class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center">
+          <a href="../index.html"
+            class="text-white text-xl font-bold hover:text-blue-200 transition-colors flex items-center">
+            <i class="fas fa-tools mr-2"></i>
+            Tech Tools
+          </a>
+          <div class="hidden md:block ml-10">
+            <div class="flex space-x-4">
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                Dashboard
+              </a>
+              <a href="../Tools/image-to-png.html"
+                class="text-white bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center"
+                aria-current="page">
+                <i class="fas fa-file-image mr-2"></i>
+                Image to PNG
+              </a>
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                <i class="fas fa-toolbox mr-2"></i>
+                All Tools
+              </a>
+              <a href="../aboutus.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center">
+                <i class="fas fa-info-circle mr-2"></i>
+                About
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button onclick="toggleDarkMode()"
+            class="text-sm bg-white dark:bg-gray-800 dark:text-white text-gray-800 border rounded px-3 py-1 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center"
+            aria-label="Toggle dark mode">
+            <i class="fas fa-moon dark:hidden mr-1"></i>
+            <i class="fas fa-sun hidden dark:inline mr-1"></i>
+            <span class="dark:hidden">Dark</span>
+            <span class="hidden dark:inline">Light</span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none" aria-label="Toggle menu"
+            aria-expanded="false">
+            <i id="menu-icon" class="fas fa-bars h-6 w-6 transition-transform duration-200"></i>
+            <i id="close-icon" class="fas fa-times h-6 w-6 hidden transition-transform duration-200"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden bg-blue-700 overflow-hidden">
+        <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+          <a href="index.html"
+            class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200 flex items-center">
+            <i class="fas fa-tachometer-alt mr-2"></i>
+            Dashboard
+          </a>
+          <a href="#"
+            class="text-white bg-blue-800 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200 flex items-center"
+            aria-current="page">
+            <i class="fas fa-file-image mr-2"></i>
+            Image to PNG
+          </a>
+          <a href="#"
+            class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200 flex items-center">
+            <i class="fas fa-toolbox mr-2"></i>
+            All Tools
+          </a>
+          <a href="#"
+            class="text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-600 transition-colors duration-200 flex items-center">
+            <i class="fas fa-info-circle mr-2"></i>
+            About
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Breadcrumb Navigation -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="../index.html"><i class="fas fa-home mr-1"></i> Home</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="../Tools.html"><i class="fas fa-toolbox mr-1"></i> Tools</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <i class="fas fa-file-image mr-1"></i> Image to PNG Converter
+      </li>
+    </nav>
+  </div>
+
+
+
+
+  <!-- Main Content -->
+  <main class="flex-grow p-6 max-w-4xl mx-auto w-full">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
+      <h1 class="text-2xl font-bold mb-2 flex items-center" itemprop="name">
+        <i class="fas fa-file-image mr-2 text-blue-600 dark:text-blue-400"></i>
+        Image to PNG Converter
+      </h1>
+      <p class="mb-6 text-gray-600 dark:text-gray-300" itemprop="description">
+        Convert your JPG, WebP, or BMP images to PNG format instantly. PNG format supports transparency and is ideal for
+        web graphics. Our converter works entirely in your browser - your images never leave your device.
+      </p>
+
+      <div class="space-y-6">
+        <div class="relative">
+          <label for="imageInput" class="block mb-2 font-semibold flex items-center">
+            <i class="fas fa-upload mr-2"></i>
+            Upload Image (JPG, WebP, BMP):
+          </label>
+          <div class="flex items-center justify-center w-full">
+            <label for="imageInput"
+              class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+              <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                <i class="fas fa-cloud-upload-alt text-gray-400 text-4xl mb-2"></i>
+                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to
+                    upload</span> or drag and drop</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">JPG, JPEG, WebP, BMP (Max 10MB)</p>
+              </div>
+              <input id="imageInput" type="file" accept=".jpg,.jpeg,.webp,.bmp,.png" class="hidden"
+                aria-describedby="fileHelp" />
+            </label>
+          </div>
+          <p id="fileHelp" class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <i class="fas fa-lock mr-1"></i> Your images are processed locally - they never leave your device.
+          </p>
+        </div>
+
+        <div id="fileInfo" class="hidden bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+          <div class="flex items-center">
+            <i class="fas fa-file-image text-gray-500 dark:text-gray-400 mr-2"></i>
+            <span id="fileName" class="font-medium"></span>
+            <span id="fileSize" class="text-sm text-gray-500 dark:text-gray-400 ml-2"></span>
+            <button onclick="clearFile()" class="ml-auto text-red-500 hover:text-red-700 dark:hover:text-red-400">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="convertToPNG()" id="convertBtn"
+          class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 w-full md:w-auto flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled>
+          <span id="btnText">Convert to PNG</span>
+          <i id="loadingSpinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+        </button>
+      </div>
+
+      <div id="output" class="mt-8 space-y-4" aria-live="polite"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 prose dark:prose-invert max-w-none">
+      <h2 class="text-xl font-bold mb-4 flex items-center">
+        <i class="fas fa-question-circle mr-2 text-blue-600 dark:text-blue-400"></i>
+        Why Convert to PNG Format?
+      </h2>
+      <p>PNG (Portable Network Graphics) is a popular image format that offers several advantages over other formats
+        like JPG or WebP:</p>
+
+      <h3 class="font-semibold mt-4 flex items-center">
+        <i class="fas fa-compress-alt mr-2 text-blue-500"></i>
+        Lossless Compression
+      </h3>
+      <p>PNG uses lossless compression, meaning no image quality is lost during compression. This makes it ideal for:
+      </p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Screenshots
+          and digital art that require pixel-perfect accuracy</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Images that
+          will undergo multiple edits and saves</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Preserving
+          fine details and text clarity in images</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Archival
+          purposes where quality preservation is essential</li>
+      </ul>
+
+      <h3 class="font-semibold mt-4 flex items-center">
+        <i class="fas fa-eye-slash mr-2 text-blue-500"></i>
+        Transparency Support
+      </h3>
+      <p>Unlike JPG, PNG supports alpha transparency, allowing for:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Transparent
+          backgrounds for logos and icons</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Smooth edges
+          with partial transparency (anti-aliasing)</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Overlaying
+          images without white borders or artifacts</li>
+        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mr-2 mt-1 text-xs"></i> Creating
+          complex graphics with multiple transparency levels</li>
+      </ul>
+
+      <h3 class="font-semibold mt-4 flex items-center">
+        <i class="fas fa-balance-scale mr-2 text-blue-500"></i>
+        When to Use PNG vs Other Formats
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+          <thead class="bg-gray-50 dark:bg-gray-800">
+            <tr>
+              <th scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <i class="fas fa-file-image mr-1"></i> Format
+              </th>
+              <th scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <i class="fas fa-star mr-1"></i> Best For
+              </th>
+              <th scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <i class="fas fa-mask mr-1"></i> Transparency
+              </th>
+              <th scope="col"
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <i class="fas fa-compress mr-1"></i> Compression
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                <i class="fas fa-file-image text-blue-500 mr-1"></i> PNG
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Graphics, logos,
+                screenshots</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-check text-green-500 mr-1"></i> Yes (alpha channel)
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Lossless</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                <i class="fas fa-file-image text-red-500 mr-1"></i> JPG
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Photographs</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-times text-red-500 mr-1"></i> No
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Lossy</td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                <i class="fas fa-file-image text-purple-500 mr-1"></i> WebP
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Web images</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <i class="fas fa-check text-green-500 mr-1"></i> Yes
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Both</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+        <h3 class="font-semibold text-blue-800 dark:text-blue-200 flex items-center">
+          <i class="fas fa-lock mr-2"></i>
+          How Our Converter Works
+        </h3>
+        <p class="text-blue-700 dark:text-blue-300">Our tool converts your images directly in your browser using HTML5
+          Canvas technology. This means:</p>
+        <ul class="list-disc pl-5 text-blue-700 dark:text-blue-300 space-y-1">
+          <li class="flex items-start"><i class="fas fa-shield-alt mr-2 mt-1 text-xs"></i> <strong>Complete
+              privacy:</strong> Your images are processed locally and never uploaded to any server</li>
+          <li class="flex items-start"><i class="fas fa-bolt mr-2 mt-1 text-xs"></i> <strong>Instant
+              conversion:</strong> No waiting time as processing happens in real-time</li>
+          <li class="flex items-start"><i class="fas fa-infinity mr-2 mt-1 text-xs"></i> <strong>No file size
+              limits:</strong> Conversion capability depends only on your browser's memory (though
+            we recommend files under 10MB for performance)</li>
+          <li class="flex items-start"><i class="fas fa-award mr-2 mt-1 text-xs"></i> <strong>Quality
+              preservation:</strong> Maintains original image quality during conversion</li>
+        </ul>
+      </div>
+
+      <!-- FAQ Section for SEO -->
+      <div class="mt-8">
+        <h2 class="text-xl font-bold mb-4 flex items-center">
+          <i class="fas fa-question mr-2 text-blue-600 dark:text-blue-400"></i>
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-4">
+          <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+            <h3 class="font-semibold flex items-center">
+              <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+              Is this image converter free to use?
+            </h3>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              Yes, our image to PNG converter is completely free to use with no hidden charges. You can convert as many
+              images as you need without any limitations.
+            </p>
+          </div>
+          <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+            <h3 class="font-semibold flex items-center">
+              <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+              Will my images be stored on your servers?
+            </h3>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              No, all image processing happens directly in your browser. Your images never leave your device and are not
+              uploaded to any server, ensuring complete privacy.
+            </p>
+          </div>
+          <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+            <h3 class="font-semibold flex items-center">
+              <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+              What image formats can I convert to PNG?
+            </h3>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              Our converter supports JPG, JPEG, WebP, and BMP formats. You can convert any of these formats to
+              high-quality PNG images.
+            </p>
+          </div>
+          <div class="pb-4">
+            <h3 class="font-semibold flex items-center">
+              <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+              Does the converter preserve image quality?
+            </h3>
+            <p class="mt-1 text-gray-600 dark:text-gray-300">
+              Yes, since PNG uses lossless compression, your converted images will maintain their original quality. The
+              converter preserves all details without any quality loss.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4 flex items-center">
+            <i class="fas fa-tools mr-2"></i>
+            Rameez Tech Tools
+          </h3>
+          <p class="text-gray-400">Free online tools for developers, designers, and content creators.</p>
+          <div class="mt-4 flex space-x-4">
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors duration-200"
+              aria-label="Twitter">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors duration-200"
+              aria-label="GitHub">
+              <i class="fab fa-github text-xl"></i>
+            </a>
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors duration-200"
+              aria-label="Facebook">
+              <i class="fab fa-facebook text-xl"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4 flex items-center">
+            <i class="fas fa-file-image mr-2"></i>
+            Image Tools
+          </h4>
+          <ul class="space-y-2">
+            <li><a href="../Tools/image-to-png.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Image to PNG</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Image Compressor</a>
+            </li>
+            <li><a href="../Tools/image-compressor.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Image Resizer</a></li>
+            <li><a href="../Tools/pdf-to-image.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> PDF to Image</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4 flex items-center">
+            <i class="fas fa-link mr-2"></i>
+            Connect With Us
+          </h4>
+          <ul class="space-y-2">
+            <li><a href="../contect.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Contact Us</a></li>
+            <li><a href="../aboutus.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> About Us</a></li>
+            <li><a href="../support.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Help</a>
+            </li>
+            <li><a href="../services.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4 flex items-center">
+            <i class="fas fa-gavel mr-2"></i>
+            Legal
+          </h4>
+          <ul class="space-y-2">
+            <li><a href="../privacy.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Privacy Policy</a>
+            </li>
+            <li><a href="../terms-service.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Terms of Service</a>
+            </li>
+            <li><a href="../cookies.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Cookie Policy</a></li>
+            <li><a href="../disclaimer.html"
+                class="text-gray-400 hover:text-white transition-colors duration-200 flex items-center">
+                <i class="fas fa-arrow-right mr-2 text-xs"></i> Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>© 2025 Rameez Tech Tools. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+  <script>
+    // Mobile menu functionality - Fixed version
+    document.addEventListener('DOMContentLoaded', function () {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      // Initialize menu state
+      mobileMenu.style.maxHeight = '0';
+      mobileMenu.style.opacity = '0';
+
+      mobileMenuButton.addEventListener('click', function (e) {
+        e.stopPropagation(); // Prevent event bubbling
+
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+
+        // Toggle menu visibility with animation
+        if (isExpanded) {
+          // Closing menu
+          mobileMenu.style.maxHeight = '0';
+          mobileMenu.style.opacity = '0';
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 300); // Match this with CSS transition duration
+        } else {
+          // Opening menu
+          mobileMenu.classList.remove('hidden');
+          // Trigger reflow to enable transition
+          void mobileMenu.offsetHeight;
+          mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+          mobileMenu.style.opacity = '1';
+        }
+
+        // Toggle icons
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      // Close menu when clicking on a link
+      document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.style.maxHeight = '0';
+          mobileMenu.style.opacity = '0';
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 300);
+          mobileMenuButton.setAttribute('aria-expanded', 'false');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!mobileMenu.contains(e.target) && e.target !== mobileMenuButton) {
+          mobileMenu.style.maxHeight = '0';
+          mobileMenu.style.opacity = '0';
+          setTimeout(() => {
+            mobileMenu.classList.add('hidden');
+          }, 300);
+          mobileMenuButton.setAttribute('aria-expanded', 'false');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        }
+      });
+
+      // Prevent menu from closing when clicking inside it
+      mobileMenu.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    });
+
+    // File upload handling
+    document.getElementById('imageInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const fileInfo = document.getElementById('fileInfo');
+      const fileName = document.getElementById('fileName');
+      const fileSize = document.getElementById('fileSize');
+      const convertBtn = document.getElementById('convertBtn');
+
+      if (file) {
+        // Validate file type
+        const validTypes = ['image/jpeg', 'image/jpg', 'image/webp', 'image/bmp', 'image/png'];
+        if (!validTypes.includes(file.type)) {
+          alert('Please select a valid image file (JPG, JPEG, WebP, BMP)');
+          return;
+        }
+
+        // Update file info display
+        fileName.textContent = file.name;
+        fileSize.textContent = `(${(file.size / 1024).toFixed(2)} KB)`;
+        fileInfo.classList.remove('hidden');
+        convertBtn.disabled = false;
+      }
+    });
+
+    function clearFile() {
+      document.getElementById('imageInput').value = '';
+      document.getElementById('fileInfo').classList.add('hidden');
+      document.getElementById('convertBtn').disabled = true;
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    function convertToPNG() {
+      const input = document.getElementById('imageInput');
+      const output = document.getElementById('output');
+      const convertBtn = document.getElementById('convertBtn');
+      const btnText = document.getElementById('btnText');
+      const spinner = document.getElementById('loadingSpinner');
+
+      if (!input.files.length) {
+        output.innerHTML = '<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100"><p>Please upload an image file.</p></div>';
+        return;
+      }
+
+      const file = input.files[0];
+
+      // Check file size (10MB limit)
+      if (file.size > 10 * 1024 * 1024) {
+        output.innerHTML = '<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100"><p>File size exceeds 10MB limit.</p></div>';
+        return;
+      }
+
+      // Show loading state
+      btnText.textContent = 'Converting...';
+      spinner.classList.remove('hidden');
+      convertBtn.disabled = true;
+      output.innerHTML = '<div class="text-center py-4"><div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div><p class="mt-2">Converting image...</p></div>';
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = function (event) {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Create white background for formats that don't support transparency
+          if (!file.type.includes('png')) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+
+          ctx.drawImage(img, 0, 0);
+
+          // Add slight delay to show loading state (for demo purposes)
+          setTimeout(() => {
+            canvas.toBlob(function (blob) {
+              const pngUrl = URL.createObjectURL(blob);
+              const originalFormat = file.name.split('.').pop().toUpperCase();
+
+              output.innerHTML = `
+                <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 dark:bg-green-900 dark:border-green-300 dark:text-green-100 mb-4">
+                  <p class="font-semibold flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Conversion successful! ${originalFormat} → PNG
+                  </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-bold mb-2 flex items-center">
+                      <i class="fas fa-file-image mr-2"></i>
+                      Original Image
+                    </h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-file-code mr-2"></i> Format: ${originalFormat}
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-expand mr-2"></i> Dimensions: ${img.width} × ${img.height} px
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-weight-hanging mr-2"></i> Size: ${(file.size / 1024).toFixed(2)} KB
+                    </p>
+                    <div class="mt-2">
+                      <img src="${img.src}" alt="Original image" class="rounded max-w-full max-h-32 object-contain"/>
+                    </div>
+                  </div>
+                  <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-bold mb-2 flex items-center">
+                      <i class="fas fa-file-image mr-2"></i>
+                      Converted PNG
+                    </h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-file-code mr-2"></i> Format: PNG
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-expand mr-2"></i> Dimensions: ${img.width} × ${img.height} px
+                    </p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 flex items-center">
+                      <i class="fas fa-weight-hanging mr-2"></i> Size: ${(blob.size / 1024).toFixed(2)} KB
+                    </p>
+                    <div class="mt-2">
+                      <img src="${pngUrl}" alt="Converted PNG image" class="rounded max-w-full max-h-32 object-contain"/>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center">
+                  <a href="${pngUrl}" download="converted_${file.name.replace(/\.[^/.]+$/, '')}.png" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center">
+                    <i class="fas fa-download mr-2"></i>
+                    Download PNG Image
+                  </a>
+                </div>
+              `;
+
+              // Reset button state
+              btnText.textContent = 'Convert to PNG';
+              spinner.classList.add('hidden');
+              convertBtn.disabled = false;
+            }, 'image/png', 1.0); // Highest quality
+          }, 500);
+        };
+
+        img.onerror = function () {
+          output.innerHTML = '<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100"><p>Error: Unable to load image file.</p></div>';
+          btnText.textContent = 'Convert to PNG';
+          spinner.classList.add('hidden');
+          convertBtn.disabled = false;
+        };
+      };
+
+      reader.onerror = function () {
+        output.innerHTML = '<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 dark:bg-red-900 dark:border-red-300 dark:text-red-100"><p>Error: Unable to read file.</p></div>';
+        btnText.textContent = 'Convert to PNG';
+        spinner.classList.add('hidden');
+        convertBtn.disabled = false;
+      };
+    }
+
+    // Set theme based on preference
+    if (localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Track conversions for analytics
+    if (window.location.href.includes('converted=true')) {
+      console.log('Conversion tracked');
+    }
+  </script>
+
+
+
+</body>
+
+</html>

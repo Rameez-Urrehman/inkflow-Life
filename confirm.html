@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Successful</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+            overflow-y: auto;
+            color: var(--text-color);
+        }
+
+        /* Floating bubbles background */
+        .floating-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-bubbles::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation: float 15s infinite linear;
+        }
+
+        .floating-bubbles::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(33, 150, 243, 0.1);
+            border-radius: 50%;
+            top: 60%;
+            left: 80%;
+            animation: float 12s infinite linear reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+            }
+        }
+
+        /* Pulse circle effect */
+        .pulse-circle {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.05) 0%, rgba(76, 175, 80, 0) 70%);
+            animation: pulse 8s infinite ease-out;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .success-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .success-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            max-width: 700px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+            animation: contentEntrance 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes contentEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #66BB6A);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+            transform: scale(0);
+            animation: scaleIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .circle-shadow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.4);
+            animation: pulseCircle 2s infinite ease-out;
+            z-index: -1;
+        }
+
+        @keyframes pulseCircle {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 35px;
+            border-left: 5px solid white;
+            border-bottom: 5px solid white;
+            transform: rotate(-45deg) scale(0);
+            animation: checkmarkDraw 0.6s 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        @keyframes checkmarkDraw {
+            to {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        .success-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s forwards 0.8s;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: highlightUnderline 1s forwards 1.2s;
+        }
+
+        @keyframes highlightUnderline {
+            to {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+        }
+
+        .success-message {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s forwards 1s;
+        }
+
+        .success-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .detail-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .detail-card:nth-child(1) {
+            animation-delay: 1.2s;
+        }
+
+        .detail-card:nth-child(2) {
+            animation-delay: 1.4s;
+        }
+
+        .detail-card i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .detail-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .thank-you-message {
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #666;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards 1.6s;
+        }
+
+        .next-steps {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary-color);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards 1.8s;
+        }
+
+        .next-steps h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .next-steps li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .next-steps i {
+            color: var(--primary-color);
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .redirect-message {
+            color: #666;
+            font-size: 1rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards 2s;
+        }
+
+        .return-btn {
+            display: block;
+            margin: 0 auto;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards 2.2s;
+        }
+
+        .return-btn:hover {
+            background: #1e88e5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .success-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .success-title {
+                font-size: 2rem;
+            }
+
+            .success-details {
+                flex-direction: column;
+            }
+
+            .detail-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <div class="floating-bubbles"></div>
+    <div class="pulse-circle"></div>
+
+    <div class="success-container">
+        <div class="success-content">
+            <div class="checkmark-circle">
+                <div class="checkmark"></div>
+                <div class="circle-shadow"></div>
+            </div>
+            <h1 class="success-title">Congratulations!</h1>
+            <p class="success-message" id="successMessage">You've successfully applied for <span id="serviceName"
+                    class="highlight"></span> position.</p>
+
+            <div class="success-details">
+                <div class="detail-card">
+                    <i class="fas fa-envelope"></i>
+                    <p>We've sent a confirmation to your email</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fas fa-clock"></i>
+                    <p>Our team will review your application within 3 business days</p>
+                </div>
+            </div>
+
+            <p class="thank-you-message">Thank you for choosing our services. We're excited to work with you!</p>
+
+            <div class="next-steps">
+                <h3>What's Next?</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Review of your qualifications</li>
+                    <li><i class="fas fa-check-circle"></i> Possible interview scheduling</li>
+                    <li><i class="fas fa-check-circle"></i> Project discussion if selected</li>
+                </ul>
+            </div>
+
+            <p class="redirect-message">You'll be redirected back to services in <span id="countdown">5</span>
+                seconds...
+            </p>
+
+            <a href="./services.html"><button class="return-btn" id="returnBtn">Return Now</button></a>
+
+            <div class="success-animation">
+                <!-- Confetti elements will be added by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get the service name from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceName = urlParams.get('service');
+
+            if (serviceName) {
+                document.getElementById('serviceName').textContent = serviceName;
+            }
+
+            // Create dynamic confetti
+            createConfetti();
+
+            // Countdown timer
+            let seconds = 15;
+            const countdownElement = document.getElementById('countdown');
+            const countdownInterval = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    redirectToServices();
+                }
+            }, 1000);
+
+            // Manual return button
+            document.getElementById('returnBtn').addEventListener('click', redirectToServices);
+
+            // Add continuous subtle animation to the success container
+            const successContent = document.querySelector('.success-content');
+            setInterval(() => {
+                successContent.style.transform = `translateY(${Math.sin(Date.now() / 1000) * 3}px)`;
+            }, 50);
+        });
+
+        function redirectToServices() {
+            // Add exit animation
+            document.querySelector('.success-content').style.animation = 'contentEntrance 0.5s reverse forwards';
+            setTimeout(() => {
+                window.location.href = 'services.html';
+            }, 500);
+        }
+
+        function createConfetti() {
+            const colors = ['#4CAF50', '#2196F3', '#FFC107', '#F44336', '#9C27B0'];
+            const container = document.querySelector('.success-animation');
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 10 + 5}px`;
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100 - 10}%`;
+                confetti.style.opacity = Math.random() * 0.5 + 0.5;
+
+                // Random shape
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                }
+
+                // Random rotation
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+                // Animation
+                const animationDuration = Math.random() * 3 + 2;
+                confetti.style.animation = `confettiFall ${animationDuration}s ease-in ${Math.random() * 2}s forwards`;
+
+                container.appendChild(confetti);
+            }
+        }
+
+        // Add confetti animation
+        document.head.insertAdjacentHTML('beforeend', `
+<style>
+    @keyframes confettiFall {
+        0% {
+            transform: translateY(-100px) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+`);
+
+    </script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html class='dark' lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+
+<head>
+  <!-- Primary Meta Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- SEO Meta Tags -->
+  <title>Professional Image Compressor | Rameez Tech Tools</title>
+  <meta name="description"
+    content="Free online image compression tool to reduce file size while maintaining quality. Supports JPG, PNG, WEBP formats with advanced compression settings.">
+  <meta name="keywords"
+    content="image compressor, reduce image size, optimize images, jpg compressor, png compressor, webp converter, free image optimizer">
+  <meta name="author" content="Rameez Tech">
+  <link rel="canonical" href="https://yourdomain.com/image-compressor" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:title" content="Professional Image Compressor | Rameez Tech Tools">
+  <meta property="og:description"
+    content="Free online image compression tool to reduce file size while maintaining quality. Supports JPG, PNG, WEBP formats.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/image-compressor">
+  <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+  <meta property="og:site_name" content="Rameez Tech Tools">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Professional Image Compressor | Rameez Tech Tools">
+  <meta name="twitter:description"
+    content="Free online image compression tool to reduce file size while maintaining quality. Supports JPG, PNG, WEBP formats.">
+  <meta name="twitter:image" content="https://yourdomain.com/images/twitter-card.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image Compressor",
+      "url": "https://yourdomain.com/image-compressor",
+      "description": "Free online image compression tool to reduce file size while maintaining quality.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Rameez Tech Tools"
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-in-out',
+            'float': 'float 3s ease-in-out infinite',
+            'slide-down': 'slideDown 0.3s ease-out',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-slow': 'bounce 2s infinite',
+            'gradient-x': 'gradientX 15s ease infinite',
+            'wave': 'wave 1.5s ease-in-out infinite'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            slideDown: {
+              '0%': { opacity: '0', transform: 'translateY(-10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            gradientX: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' }
+            },
+            wave: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '25%': { transform: 'rotate(5deg)' },
+              '75%': { transform: 'rotate(-5deg)' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .highlight {
+      background-color: rgba(255, 235, 59, 0.3);
+      padding: 0.1em 0;
+      border-radius: 0.25em;
+    }
+
+    .search-result-highlight {
+      background-color: rgba(255, 235, 59, 0.5);
+      font-weight: 600;
+    }
+
+    .marker-animation {
+      position: relative;
+    }
+
+    .marker-animation::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #2563eb;
+      transition: width 0.3s ease;
+    }
+
+    .marker-animation:hover::after {
+      width: 100%;
+    }
+
+    .file-drop-zone {
+      transition: all 0.3s ease;
+    }
+
+    .file-drop-zone.active {
+      border-color: #2563eb;
+      background-color: rgba(37, 99, 235, 0.05);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .file-drop-zone.dark.active {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .tooltip {
+      position: relative;
+    }
+
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      width: 200px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .tooltip:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+
+<body class='bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col'>
+
+
+
+
+  <!-- Enhanced Navigation with Icons -->
+  <nav class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg gradient-animation sticky top-0 z-50"
+    aria-label="Main navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <!-- Logo and Desktop Menu -->
+        <div class="flex items-center">
+          <a href="index.html"
+            class="text-white text-xl font-bold hover:text-blue-200 transition-colors duration-200 flex items-center"
+            itemprop="url">
+            <i class="fas fa-tools mr-2 animate-wave"></i>
+            <span itemprop="name">Tech Tools</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block ml-10">
+            <div class="flex space-x-4">
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:scale-105 flex items-center"
+                itemprop="url">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span itemprop="name">Dashboard</span>
+              </a>
+
+              <!-- Dropdown Menu -->
+              <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+                <button
+                  class="text-white bg-blue-700 px-3 py-2 rounded-md text-sm font-medium flex items-center transition-all duration-200 hover:scale-105"
+                  itemprop="url" aria-current="page">
+                  <i class="fas fa-toolbox mr-2"></i>
+                  <span itemprop="name">More Tools</span>
+                  <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                </button>
+
+                <div x-show="open" x-transition:enter="transition ease-out duration-200"
+                  x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                  x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
+                  x-transition:leave-end="opacity-0 scale-95"
+                  class="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 hidden group-hover:block animate-slide-down">
+                  <a href="../Tools.html"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center"
+                    itemprop="url">
+                    <i class="fas fa-image mr-2 text-blue-500"></i>
+                    <span itemprop="name">Image Tools</span>
+                  </a>
+                  <a href="../Tools.html"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center"
+                    itemprop="url">
+                    <i class="fas fa-file-pdf mr-2 text-red-500"></i>
+                    <span itemprop="name">PDF Tools</span>
+                  </a>
+                  <a href="../Tools.html"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-100 dark:hover:bg-gray-700 transition-colors duration-200 flex items-center"
+                    itemprop="url">
+                    <i class="fas fa-font mr-2 text-green-500"></i>
+                    <span itemprop="name">Text Tools</span>
+                  </a>
+                </div>
+              </div>
+
+              <a href="../allGames.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:scale-105 flex items-center"
+                itemprop="url">
+                <i class="fas fa-gamepad mr-2"></i>
+                <span itemprop="name">Games</span>
+              </a>
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 hover:scale-105 flex items-center"
+                itemprop="url">
+                <i class="fas fa-rocket mr-2"></i>
+                <span itemprop="name">Productivity</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Items -->
+        <div class="flex items-center space-x-4">
+          <!-- Search Button (Mobile) -->
+          <button id="mobileSearchBtn"
+            class="md:hidden text-white p-2 rounded-md hover:bg-blue-700 transition-colors duration-200 flex items-center justify-center"
+            aria-label="Search">
+            <i class="fas fa-search text-lg"></i>
+          </button>
+
+          <!-- Search Bar (Desktop) -->
+          <div class="hidden md:block relative w-64">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-search text-blue-200"></i>
+            </div>
+            <input type="text" id="globalSearch" placeholder="Search tools..."
+              class="block w-full pl-10 pr-3 py-2 border border-transparent rounded-md leading-5 bg-blue-500/30 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent sm:text-sm transition-all duration-200">
+            <div id="searchResultsDesktop"
+              class="hidden absolute left-0 mt-1 w-full bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto z-50 animate-slide-down">
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()"
+            class="text-sm bg-white/20 backdrop-blur-sm dark:bg-gray-800/50 text-white border border-white/30 rounded-lg px-3 py-1 hover:bg-white/30 dark:hover:bg-gray-700 transition-all duration-200 transform hover:scale-105 active:scale-95 flex items-center space-x-2"
+            aria-label="Toggle dark mode">
+            <span class="dark:hidden"><i class="fas fa-moon"></i></span>
+            <span class="hidden dark:inline"><i class="fas fa-sun"></i></span>
+            <span class="hidden sm:inline-block dark:hidden">Dark</span>
+            <span class="hidden sm:inline-block dark:inline">Light</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobileMenuBtn"
+              class="text-white hover:bg-blue-700 p-2 rounded-md transition-colors duration-200 flex items-center justify-center"
+              aria-label="Open menu">
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-blue-700/90 backdrop-blur-sm animate-slide-down">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200 flex items-center">
+          <i class="fas fa-tachometer-alt mr-2"></i>
+          Dashboard
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white bg-blue-600 transition-colors duration-200 flex items-center"
+          aria-current="page">
+          <i class="fas fa-image mr-2"></i>
+          Image Tools
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200 flex items-center">
+          <i class="fas fa-file-pdf mr-2"></i>
+          PDF Tools
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200 flex items-center">
+          <i class="fas fa-exchange-alt mr-2"></i>
+          Converters
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div id="mobileSearch" class="hidden md:hidden bg-blue-700/90 backdrop-blur-sm p-4 animate-slide-down">
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fas fa-search text-blue-200"></i>
+        </div>
+        <input type="text"
+          class="block w-full pl-10 pr-3 py-2 border border-transparent rounded-md leading-5 bg-blue-500/30 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent sm:text-sm"
+          placeholder="Search tools..." aria-label="Search">
+      </div>
+    </div>
+  </nav>
+
+
+
+
+  <!-- Main Content -->
+  <main class="flex-grow p-6 max-w-4xl mx-auto w-full animate-fade-in">
+    <div
+      class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6 transform transition-all duration-300 hover:shadow-xl">
+      <h1 class="text-2xl font-bold mb-4" itemprop="name"><i class="fas fa-compress-alt mr-2"></i>Professional Image
+        Compressor</h1>
+      <p class="mb-6 text-gray-600 dark:text-gray-300">
+        Reduce your image file size without sacrificing quality. Our tool supports JPG, PNG, and WEBP formats,
+        allowing you to compress images for websites, emails, or storage optimization.
+      </p>
+
+      <div class="space-y-6">
+        <!-- File Upload Section -->
+        <div>
+          <label class="block mb-2 font-semibold"><i class="fas fa-upload mr-2"></i>Upload Image (JPG/PNG/WEBP):</label>
+          <div id="fileDropZone"
+            class="file-drop-zone relative border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center cursor-pointer transition-all duration-300">
+            <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            <div class="flex flex-col items-center justify-center pointer-events-none">
+              <i class="fas fa-cloud-upload-alt text-gray-400 text-5xl mb-2"></i>
+              <p class="font-medium">Drag & drop files here or</p>
+              <button
+                class="mt-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200">
+                <i class="fas fa-folder-open mr-2"></i>Browse Files
+              </button>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">Supports JPG, PNG, and WEBP formats (Max 10MB)</p>
+          </div>
+          <div id="fileInfo" class="hidden mt-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                <span id="fileName" class="font-medium truncate"></span>
+              </div>
+              <button onclick="clearFile()" class="text-red-500 hover:text-red-700 dark:hover:text-red-400">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div id="fileDetails" class="text-sm text-gray-600 dark:text-gray-300 mt-1"></div>
+          </div>
+        </div>
+
+        <!-- Compression Settings -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block mb-2 font-semibold"><i class="fas fa-file-export mr-2"></i>Output Format:</label>
+            <select id="outputFormat"
+              class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 transition-all duration-200">
+              <option value="original">Same as original</option>
+              <option value="jpeg">JPEG (JPG)</option>
+              <option value="png">PNG</option>
+              <option value="webp">WEBP</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-2 font-semibold"><i class="fas fa-sliders-h mr-2"></i>Compression Quality (0.1 to
+              1):</label>
+            <div class="flex items-center space-x-4">
+              <input type="range" id="qualityRange" value="70" min="10" max="100"
+                class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 transition-all duration-200 hover:bg-blue-200 dark:hover:bg-blue-600"
+                oninput="updateQualityValue()">
+              <input type="number" id="qualityInput" value="0.7" step="0.1" min="0.1" max="1"
+                class="w-20 p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 transition-all duration-200 hover:border-blue-500">
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              Higher values (1) = better quality but larger file size. Lower values (0.1) = smaller size but lower
+              quality.
+            </p>
+          </div>
+        </div>
+
+        <!-- Advanced Options -->
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+          <div class="flex items-center justify-between cursor-pointer" onclick="toggleAdvancedOptions()">
+            <h3 class="font-semibold"><i class="fas fa-cog mr-2"></i>Advanced Options</h3>
+            <i id="advancedOptionsArrow"
+              class="fas fa-chevron-down text-gray-500 transition-transform duration-200"></i>
+          </div>
+          <div id="advancedOptions" class="hidden mt-4 space-y-4">
+            <div>
+              <label class="block mb-2 font-semibold"><i class="fas fa-expand mr-2"></i>Resize Image:</label>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Width (px)</label>
+                  <input type="number" id="resizeWidth" placeholder="Original" min="1"
+                    class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-600 dark:text-gray-400 mb-1">Height (px)</label>
+                  <input type="number" id="resizeHeight" placeholder="Original" min="1"
+                    class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600">
+                </div>
+              </div>
+              <div class="mt-2 flex items-center">
+                <input type="checkbox" id="maintainAspect" checked class="mr-2">
+                <label for="maintainAspect" class="text-sm text-gray-600 dark:text-gray-400">Maintain aspect
+                  ratio</label>
+              </div>
+            </div>
+            <div>
+              <label class="block mb-2 font-semibold"><i class="fas fa-tools mr-2"></i>Additional Options:</label>
+              <div class="space-y-2">
+                <div class="flex items-center">
+                  <input type="checkbox" id="removeMetadata" checked class="mr-2">
+                  <label for="removeMetadata" class="text-sm text-gray-600 dark:text-gray-400">Remove metadata
+                    (EXIF)</label>
+                  <div class="tooltip ml-1">
+                    <i class="fas fa-info-circle text-gray-400 text-sm"></i>
+                    <span class="tooltip-text">Removes EXIF data like camera settings and location</span>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <input type="checkbox" id="optimizeForWeb" checked class="mr-2">
+                  <label for="optimizeForWeb" class="text-sm text-gray-600 dark:text-gray-400">Optimize for web</label>
+                  <div class="tooltip ml-1">
+                    <i class="fas fa-info-circle text-gray-400 text-sm"></i>
+                    <span class="tooltip-text">Applies additional optimizations for web use</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button onclick="compressImage()" id="compressBtn"
+          class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 w-full transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled>
+          <i class="fas fa-lock"></i>
+          <span>Compress Image</span>
+        </button>
+      </div>
+
+      <div id="output" class="mt-8 space-y-4"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <article
+      class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 transform transition-all duration-300 hover:shadow-xl">
+      <h2 class="text-xl font-bold mb-4"><i class="fas fa-info-circle mr-2"></i>About Image Compression</h2>
+      <div class="prose dark:prose-invert max-w-none">
+        <p>Image compression reduces the file size of an image by eliminating redundant or unnecessary data. This is
+          particularly useful for:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li class="transition-all duration-200 hover:pl-2"><i class="fas fa-rocket mr-2 text-blue-500"></i>Faster
+            website loading times (improves SEO ranking)</li>
+          <li class="transition-all duration-200 hover:pl-2"><i class="fas fa-hdd mr-2 text-blue-500"></i>Reducing
+            storage space requirements</li>
+          <li class="transition-all duration-200 hover:pl-2"><i
+              class="fas fa-envelope mr-2 text-blue-500"></i>Optimizing images for email attachments</li>
+          <li class="transition-all duration-200 hover:pl-2"><i
+              class="fas fa-mobile-alt mr-2 text-blue-500"></i>Improving performance on mobile devices</li>
+          <li class="transition-all duration-200 hover:pl-2"><i
+              class="fas fa-tachometer-alt mr-2 text-blue-500"></i>Reducing bandwidth usage</li>
+        </ul>
+
+        <h3 class="font-semibold mt-4"><i class="fas fa-file-image mr-2"></i>Supported Formats</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <div
+            class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center transition-all duration-200 hover:shadow-md">
+            <div
+              class="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-3 py-1 rounded-lg text-sm font-bold mr-3">
+              <i class="fas fa-file-image mr-1"></i>JPG
+            </div>
+            <div>
+              <h4 class="font-medium">JPEG/JPG</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Best for photographs</p>
+            </div>
+          </div>
+          <div
+            class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center transition-all duration-200 hover:shadow-md">
+            <div
+              class="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 px-3 py-1 rounded-lg text-sm font-bold mr-3">
+              <i class="fas fa-file-image mr-1"></i>PNG
+            </div>
+            <div>
+              <h4 class="font-medium">PNG</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Best for graphics with transparency</p>
+            </div>
+          </div>
+          <div
+            class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg flex items-center transition-all duration-200 hover:shadow-md">
+            <div
+              class="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 px-3 py-1 rounded-lg text-sm font-bold mr-3">
+              <i class="fas fa-file-image mr-1"></i>WEBP
+            </div>
+            <div>
+              <h4 class="font-medium">WEBP</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Modern format with excellent compression</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg transition-all duration-300 hover:shadow-md">
+          <h3 class="font-semibold text-blue-800 dark:text-blue-200"><i class="fas fa-lock mr-2"></i>Privacy Notice</h3>
+          <p class="text-blue-700 dark:text-blue-300">This tool runs entirely in your browser. Your images are never
+            uploaded to any server - ensuring complete privacy and security. All processing happens locally on your
+            device.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4"><i class="fas fa-tools mr-2"></i>Rameez Tech Tools</h3>
+          <p class="text-gray-400">Free, easy-to-use online tools for your daily technical needs.</p>
+        </div>
+        <div>
+          <h4 class="text-md font-semibold mb-4"><i class="fas fa-wrench mr-2"></i>Tools</h4>
+          <ul class="space-y-2">
+            <li><a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-image mr-2"></i>Image Tools</a></li>
+            <li><a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-file-pdf mr-2"></i>PDF Tools</a></li>
+            <li><a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-exchange-alt mr-2"></i>Converters</a></li>
+            <li><a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-cogs mr-2"></i>Generators</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-md font-semibold mb-4"><i class="fas fa-link mr-2"></i>Connect With Us</h4>
+          <ul class="space-y-2">
+            <li><a href="../contect.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-envelope mr-2"></i>Contact Us</a></li>
+            <li><a href="../aboutus.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-info-circle mr-2"></i>About Us</a></li>
+            <li><a href="../support.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-question-circle mr-2"></i>Help</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-md font-semibold mb-4"><i class="fas fa-gavel mr-2"></i>Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="../privacy.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-user-shield mr-2"></i>Privacy Policy</a></li>
+            <li><a href="../terms-service.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-file-contract mr-2"></i>Terms of Service</a></li>
+            <li><a href="../disclaimer.html" class="text-gray-400 hover:text-white transition-colors duration-200"><i
+                  class="fas fa-exclamation-triangle mr-2"></i>Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p><i class="far fa-copyright mr-1"></i>2025 Rameez Tech Tools. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+  <script>
+    // Mobile menu toggle functionality
+    document.addEventListener('DOMContentLoaded', function () {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+      const mobileSearch = document.getElementById('mobileSearch');
+
+      // Toggle mobile menu
+      mobileMenuBtn.addEventListener('click', function () {
+        mobileMenu.classList.toggle('hidden');
+        mobileSearch.classList.add('hidden'); // Ensure search is hidden when menu is toggled
+      });
+
+      // Toggle mobile search
+      mobileSearchBtn.addEventListener('click', function () {
+        mobileSearch.classList.toggle('hidden');
+        mobileMenu.classList.add('hidden'); // Ensure menu is hidden when search is toggled
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function (event) {
+        if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+          mobileMenu.classList.add('hidden');
+        }
+        if (!mobileSearch.contains(event.target) && !mobileSearchBtn.contains(event.target)) {
+          mobileSearch.classList.add('hidden');
+        }
+      });
+    });
+
+    // File upload handling
+    function setupFileUpload() {
+      const fileDropZone = document.getElementById('fileDropZone');
+      const fileInput = document.getElementById('imageInput');
+      const fileInfo = document.getElementById('fileInfo');
+      const fileName = document.getElementById('fileName');
+      const fileDetails = document.getElementById('fileDetails');
+      const compressBtn = document.getElementById('compressBtn');
+
+      // Handle file selection
+      fileInput.addEventListener('change', function (e) {
+        if (this.files && this.files.length > 0) {
+          handleFileSelection(this.files[0]);
+        }
+      });
+
+      // Drag and drop handling
+      fileDropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        this.classList.add('active');
+      });
+
+      fileDropZone.addEventListener('dragleave', function () {
+        this.classList.remove('active');
+      });
+
+      fileDropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        this.classList.remove('active');
+
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          handleFileSelection(e.dataTransfer.files[0]);
+          fileInput.files = e.dataTransfer.files; // Set the file input
+        }
+      });
+
+      // Handle the selected file
+      function handleFileSelection(file) {
+        // Check file size (max 10MB)
+        if (file.size > 10 * 1024 * 1024) {
+          showAlert('File size exceeds 10MB limit', 'error');
+          return;
+        }
+
+        // Check file type
+        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          showAlert('Only JPG, PNG, and WEBP files are supported', 'error');
+          return;
+        }
+
+        // Display file info
+        fileName.textContent = file.name;
+        fileDetails.innerHTML = `
+          <i class="fas fa-weight-hanging mr-1"></i>Size: ${(file.size / 1024).toFixed(2)} KB<br>
+          <i class="fas fa-file-image mr-1"></i>Type: ${file.type.replace('image/', '').toUpperCase()}
+        `;
+        fileInfo.classList.remove('hidden');
+        compressBtn.disabled = false;
+
+        // Preview image
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          // You could add image preview here if needed
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Clear selected file
+    function clearFile() {
+      const fileInput = document.getElementById('imageInput');
+      fileInput.value = '';
+      document.getElementById('fileInfo').classList.add('hidden');
+      document.getElementById('compressBtn').disabled = true;
+    }
+
+    // Toggle advanced options
+    function toggleAdvancedOptions() {
+      const advancedOptions = document.getElementById('advancedOptions');
+      const arrow = document.getElementById('advancedOptionsArrow');
+
+      if (advancedOptions.classList.contains('hidden')) {
+        advancedOptions.classList.remove('hidden');
+        arrow.classList.add('rotate-180');
+      } else {
+        advancedOptions.classList.add('hidden');
+        arrow.classList.remove('rotate-180');
+      }
+    }
+
+    // Update quality value between range and input
+    function updateQualityValue() {
+      const range = document.getElementById('qualityRange');
+      const input = document.getElementById('qualityInput');
+      input.value = (range.value / 100).toFixed(1);
+    }
+
+    // Image compression function
+    function compressImage() {
+      const fileInput = document.getElementById('imageInput');
+      const output = document.getElementById('output');
+      const compressBtn = document.getElementById('compressBtn');
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showAlert('Please select an image file first', 'error');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const quality = parseFloat(document.getElementById('qualityInput').value);
+      const outputFormat = document.getElementById('outputFormat').value;
+      const resizeWidth = document.getElementById('resizeWidth').value;
+      const resizeHeight = document.getElementById('resizeHeight').value;
+      const maintainAspect = document.getElementById('maintainAspect').checked;
+      const removeMetadata = document.getElementById('removeMetadata').checked;
+      const optimizeForWeb = document.getElementById('optimizeForWeb').checked;
+
+      // Show loading state
+      compressBtn.disabled = true;
+      compressBtn.innerHTML = `
+        <i class="fas fa-spinner fa-spin mr-2"></i>
+        Compressing...
+      `;
+
+      // Clear previous output with animation
+      output.innerHTML = '';
+      output.classList.add('animate-pulse-slow');
+
+      setTimeout(() => {
+        output.innerHTML = `
+          <div class="text-center py-4 animate-bounce-slow">
+            <div class="inline-flex items-center justify-center">
+              <i class="fas fa-spinner fa-spin text-blue-500 text-2xl mr-2"></i>
+              <span class="text-lg">Compressing image...</span>
+            </div>
+          </div>
+        `;
+      }, 100);
+
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+
+      reader.onload = function (event) {
+        const img = new Image();
+        img.src = event.target.result;
+
+        img.onload = function () {
+          // Calculate new dimensions if resizing
+          let newWidth = img.width;
+          let newHeight = img.height;
+
+          if (resizeWidth || resizeHeight) {
+            if (maintainAspect) {
+              const aspectRatio = img.width / img.height;
+
+              if (resizeWidth && !resizeHeight) {
+                newWidth = parseInt(resizeWidth);
+                newHeight = newWidth / aspectRatio;
+              } else if (!resizeWidth && resizeHeight) {
+                newHeight = parseInt(resizeHeight);
+                newWidth = newHeight * aspectRatio;
+              } else {
+                newWidth = parseInt(resizeWidth);
+                newHeight = parseInt(resizeHeight);
+              }
+            } else {
+              newWidth = resizeWidth ? parseInt(resizeWidth) : img.width;
+              newHeight = resizeHeight ? parseInt(resizeHeight) : img.height;
+            }
+          }
+
+          // Create canvas and draw image
+          const canvas = document.createElement('canvas');
+          canvas.width = newWidth;
+          canvas.height = newHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, newWidth, newHeight);
+
+          // Determine output format
+          let mimeType = 'image/jpeg';
+          if (outputFormat === 'png') mimeType = 'image/png';
+          if (outputFormat === 'webp') mimeType = 'image/webp';
+          if (outputFormat === 'original') mimeType = file.type;
+
+          // Get compressed data URL
+          const compressedDataUrl = canvas.toDataURL(mimeType, quality);
+
+          // Create download link
+          fetch(compressedDataUrl)
+            .then(res => res.blob())
+            .then(blob => {
+              const originalSize = (file.size / 1024).toFixed(2);
+              const compressedSize = (blob.size / 1024).toFixed(2);
+              const reduction = ((1 - (blob.size / file.size)) * 100).toFixed(2);
+              const compressedUrl = URL.createObjectURL(blob);
+              const fileExtension = mimeType.split('/')[1] || 'jpg';
+              const downloadName = `compressed_${file.name.split('.')[0]}.${fileExtension}`;
+
+              setTimeout(() => {
+                output.classList.remove('animate-pulse-slow');
+                output.innerHTML = `
+                  <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 dark:bg-green-900 dark:border-green-300 dark:text-green-100 mb-4 animate-fade-in">
+                    <div class="flex items-center">
+                      <i class="fas fa-check-circle mr-2"></i>
+                      <p class="font-semibold">Compression successful! File size reduced by ${reduction}%</p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 animate-fade-in">
+                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg transform transition-all duration-300 hover:scale-[1.02]">
+                      <h3 class="font-bold mb-2"><i class="fas fa-file-image mr-2"></i>Original Image</h3>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-weight-hanging mr-1"></i>Size: ${originalSize} KB</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-expand mr-1"></i>Dimensions: ${img.width} × ${img.height} px</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-file-code mr-1"></i>Type: ${file.type.replace('image/', '').toUpperCase()}</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg transform transition-all duration-300 hover:scale-[1.02]">
+                      <h3 class="font-bold mb-2"><i class="fas fa-file-image mr-2"></i>Compressed Image</h3>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-weight-hanging mr-1"></i>Size: ${compressedSize} KB</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-expand mr-1"></i>Dimensions: ${newWidth} × ${newHeight} px</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-file-code mr-1"></i>Format: ${mimeType.replace('image/', '').toUpperCase()}</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-sliders-h mr-1"></i>Quality: ${quality}</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300"><i class="fas fa-percentage mr-1"></i>Savings: ${reduction}%</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center animate-fade-in">
+                    <div class="relative group mb-4">
+                      <img src="${compressedUrl}" class="rounded-lg shadow-lg max-w-full mb-1 max-h-80 object-contain transform transition-all duration-300 group-hover:shadow-xl"/>
+                      <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <span class="text-white bg-black bg-opacity-70 px-3 py-1 rounded-lg text-sm"><i class="fas fa-search-plus mr-1"></i>Click to view full size</span>
+                      </div>
+                    </div>
+                    <a href="${compressedUrl}" download="${downloadName}" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg flex items-center space-x-2">
+                      <i class="fas fa-download"></i>
+                      <span>Download Compressed Image</span>
+                    </a>
+                  </div>
+                `;
+              }, 500);
+            })
+            .catch(error => {
+              showAlert('Error during compression: ' + error.message, 'error');
+              console.error('Compression error:', error);
+            })
+            .finally(() => {
+              compressBtn.disabled = false;
+              compressBtn.innerHTML = `
+                <i class="fas fa-lock"></i>
+                <span>Compress Image</span>
+              `;
+            });
+        };
+      };
+    }
+
+    // Show alert message
+    function showAlert(message, type = 'info') {
+      const alert = document.createElement('div');
+      alert.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg text-white ${type === 'error' ? 'bg-red-600' :
+        type === 'success' ? 'bg-green-600' :
+          type === 'warning' ? 'bg-yellow-500' : 'bg-blue-600'
+        }`;
+      alert.innerHTML = `<i class="fas fa-${type === 'error' ? 'exclamation-triangle' :
+        type === 'success' ? 'check-circle' :
+          type === 'warning' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>${message}`;
+      document.body.appendChild(alert);
+
+      setTimeout(() => {
+        alert.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => alert.remove(), 300);
+      }, 3000);
+    }
+
+    // Toggle dark mode
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+
+      // Animate the toggle button
+      const darkModeButton = document.querySelector('[onclick="toggleDarkMode()"]');
+      darkModeButton.classList.add('transform', 'scale-110');
+      setTimeout(() => {
+        darkModeButton.classList.remove('transform', 'scale-110');
+      }, 200);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set theme based on preference
+      if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Initialize components
+      updateQualityValue();
+      setupFileUpload();
+
+      // Quality input validation
+      document.getElementById('qualityInput').addEventListener('change', function () {
+        let value = parseFloat(this.value);
+        if (isNaN(value)) value = 0.7;
+        if (value < 0.1) value = 0.1;
+        if (value > 1) value = 1;
+        this.value = value.toFixed(1);
+        document.getElementById('qualityRange').value = value * 100;
+      });
+
+      // Maintain aspect ratio when one dimension changes
+      const resizeWidth = document.getElementById('resizeWidth');
+      const resizeHeight = document.getElementById('resizeHeight');
+      const maintainAspect = document.getElementById('maintainAspect');
+
+      let aspectRatio = 1;
+      let lastChanged = null;
+
+      resizeWidth.addEventListener('input', function () {
+        if (maintainAspect.checked && lastChanged !== 'height') {
+          lastChanged = 'width';
+          if (this.value && aspectRatio) {
+            resizeHeight.value = Math.round(this.value / aspectRatio);
+          }
+        }
+      });
+
+      resizeHeight.addEventListener('input', function () {
+        if (maintainAspect.checked && lastChanged !== 'width') {
+          lastChanged = 'height';
+          if (this.value && aspectRatio) {
+            resizeWidth.value = Math.round(this.value * aspectRatio);
+          }
+        }
+      });
+
+      // Calculate aspect ratio when image is loaded
+      document.getElementById('imageInput').addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+          const img = new Image();
+          img.onload = function () {
+            aspectRatio = this.width / this.height;
+          };
+          img.src = URL.createObjectURL(this.files[0]);
+        }
+      });
+    });
+  </script>
+
+
+
+</body>
+
+</html>

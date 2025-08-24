@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Pop Game | Fun Arcade Challenge</title>
+    <meta name="description"
+        content="Test your reflexes with this professional Bubble Pop game. Pop as many bubbles as you can before time runs out!">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --navbar-color: #16213e;
+            --footer-color: #16213e;
+            --highlight-color: #e94560;
+            --bubble-colors: #3498db, #e74c3c, #2ecc71, #f1c40f, #9b59b6, #1abc9c, #d35400;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navbar-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--highlight-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.5em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 1.1em;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            flex: 1;
+        }
+
+        .game-area {
+            width: 100%;
+            height: 500px;
+            margin-bottom: 2rem;
+            position: relative;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: inset 0 -3px 10px rgba(0, 0, 0, 0.2);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            user-select: none;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        .bubble:hover {
+            transform: scale(1.05) translateY(-5px);
+            animation: none;
+        }
+
+        .bubble:active {
+            transform: scale(0.95);
+        }
+
+        .bubble.popped {
+            animation: pop 0.4s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        .bubble-splatter {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .btn-start {
+            background-color: var(--success-color);
+        }
+
+        .btn-start:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-pause {
+            background-color: var(--warning-color);
+        }
+
+        .btn-pause:hover {
+            background-color: #d68910;
+        }
+
+        .btn-reset {
+            background-color: var(--accent-color);
+        }
+
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+
+        .timer-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            width: 100%;
+            transition: width 0.1s linear;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.7rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .difficulty-btn:active {
+            transform: translateY(1px);
+        }
+
+        .difficulty-btn.active {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions {
+            margin-bottom: 2rem;
+            text-align: left;
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .instructions h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: var(--footer-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            color: white;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Simplified modal content */
+        .simple-rules {
+            text-align: left;
+            margin: 1rem 0;
+            padding-left: 1rem;
+        }
+
+        .simple-rules li {
+            margin-bottom: 0.5rem;
+            list-style-position: inside;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+
+        /* Pause overlay */
+        .pause-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .pause-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .pause-text {
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* Score animation */
+        .score-popup {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            animation: floatUp 1s forwards;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .difficulty-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .difficulty-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .game-area {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .game-area {
+                height: 350px;
+            }
+        }
+
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus,
+        input:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo" aria-label="Bubble Pop Home">
+                <span class="logo-icon" aria-hidden="true">🫧</span>
+                <span>Bubble Pop</span>
+            </a>
+            <div class="nav-links">
+                <a href="../category.html" id="homeBtn">
+                    <span class="nav-icon" aria-hidden="true">🕹️</span>
+                    <span> Categories</span>
+                </a>
+                <a href="#" id="howToPlayBtn">
+                    <span class="nav-icon" aria-hidden="true">❓</span>
+                    <span>How to Play</span>
+                </a>
+                <a href="#" id="aboutBtn">
+                    <span class="nav-icon" aria-hidden="true">ℹ️</span>
+                    <span>About</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>Bubble Pop Challenge</h1>
+        <p class="subtitle">Pop as many bubbles as you can before time runs out!</p>
+    </header>
+
+
+
+
+
+    <main class="container">
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy" aria-label="Easy difficulty">
+                <span aria-hidden="true">😊</span> Easy
+            </button>
+            <button class="difficulty-btn" data-difficulty="medium" aria-label="Medium difficulty">
+                <span aria-hidden="true">😐</span> Medium
+            </button>
+            <button class="difficulty-btn" data-difficulty="hard" aria-label="Hard difficulty">
+                <span aria-hidden="true">😰</span> Hard
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="bubblesPopped">0</div>
+                <div class="stat-label">Bubbles Popped</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="timeLeft">60</div>
+                <div class="stat-label">Seconds Left</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="highScore">0</div>
+                <div class="stat-label">High Score</div>
+            </div>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-bar" id="timerBar"></div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="pause-overlay" id="pauseOverlay">
+                <div class="pause-text">PAUSED</div>
+            </div>
+            <!-- Bubbles will be generated here -->
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" id="startBtn">
+                <span aria-hidden="true">🚀</span> Start Game
+            </button>
+            <button class="btn btn-pause" id="pauseBtn" disabled>
+                <span aria-hidden="true">⏸️</span> Pause
+            </button>
+            <button class="btn btn-reset" id="resetBtn" disabled>
+                <span aria-hidden="true">🔄</span> Reset
+            </button>
+        </div>
+
+        <section class="instructions" aria-labelledby="instructions-heading">
+            <h3 id="instructions-heading"><span aria-hidden="true">📝</span> Quick Guide</h3>
+            <ol>
+                <li>Click the Start Game button to begin</li>
+                <li>Pop bubbles by clicking on them</li>
+                <li>Each popped bubble increases your score</li>
+                <li>Bigger bubbles give more points</li>
+                <li>Use Pause to take a break</li>
+                <li>Game ends when time runs out</li>
+                <li>Try to beat your high score!</li>
+            </ol>
+            <p><strong><span aria-hidden="true">💡</span> Tip:</strong> Higher difficulties have faster-moving bubbles
+                and less time!</p>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeResultModal" aria-label="Close modal">×</button>
+            <h2 id="resultModalTitle">Game Over</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Your score: <span id="finalScore"
+                    style="font-weight: bold;">0</span></p>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Bubbles popped: <span id="finalBubbles"
+                    style="font-weight: bold;">0</span></p>
+            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">High score: <span id="finalHighScore"
+                    style="font-weight: bold;">0</span></p>
+            <button class="btn btn-start" id="playAgainBtn" style="margin-top: 1rem;">
+                <span aria-hidden="true">🔄</span> Play Again
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div class="modal info-modal" id="howToPlayModal" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeHowToPlayModal" aria-label="Close modal">×</button>
+            <h2 id="howToPlayTitle"><span aria-hidden="true">❓</span> How to Play</h2>
+            <ol class="simple-rules">
+                <li>Click Start Game to begin the challenge</li>
+                <li>Bubbles will appear randomly on the screen</li>
+                <li>Click or tap on bubbles to pop them</li>
+                <li>Bigger bubbles are worth more points</li>
+                <li>Smaller bubbles move faster</li>
+                <li>Use Pause button to take a break</li>
+                <li>The game ends when the timer reaches zero</li>
+                <li>Try to beat your high score!</li>
+            </ol>
+            <button class="btn" id="gotItBtn">
+                <span aria-hidden="true">👍</span> Got it!
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- About Modal -->
+    <div class="modal info-modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAboutModal" aria-label="Close modal">×</button>
+            <h2 id="aboutModalTitle"><span aria-hidden="true">ℹ️</span> About Game</h2>
+            <ol class="simple-rules">
+                <li>Tests your reflexes and hand-eye coordination</li>
+                <li>Three difficulty levels with increasing challenge</li>
+                <li>Colorful, engaging bubble animations</li>
+                <li>Pause and resume functionality</li>
+                <li>Tracks your score and high score</li>
+                <li>Fun way to improve reaction time</li>
+            </ol>
+            <button class="btn" id="closeAboutBtn">
+                <span aria-hidden="true">👌</span> Close
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../index.html" id="footerHomeBtn">
+                    <span aria-hidden="true">🏠</span> Home
+                </a>
+                <a href="#" id="footerHowToPlayBtn">
+                    <span aria-hidden="true">❓</span> How to Play
+                </a>
+                <a href="#" id="footerAboutBtn">
+                    <span aria-hidden="true">ℹ️</span> About
+                </a>
+            </div>
+            <p class="copyright">Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a>
+            </p>
+            <p class="copyright">© <span id="currentYear"></span> Bubble Pop Game | Challenge your reflexes!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game elements
+        const gameArea = document.getElementById('gameArea');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const timerBar = document.getElementById('timerBar');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+
+        // Stats elements
+        const scoreElement = document.getElementById('score');
+        const bubblesPoppedElement = document.getElementById('bubblesPopped');
+        const timeLeftElement = document.getElementById('timeLeft');
+        const highScoreElement = document.getElementById('highScore');
+
+        // Modals
+        const resultModal = document.getElementById('resultModal');
+        const finalScoreElement = document.getElementById('finalScore');
+        const finalBubblesElement = document.getElementById('finalBubbles');
+        const finalHighScoreElement = document.getElementById('finalHighScore');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const closeResultModal = document.getElementById('closeResultModal');
+
+        const howToPlayModal = document.getElementById('howToPlayModal');
+        const closeHowToPlayModal = document.getElementById('closeHowToPlayModal');
+        const gotItBtn = document.getElementById('gotItBtn');
+
+        const aboutModal = document.getElementById('aboutModal');
+        const closeAboutModal = document.getElementById('closeAboutModal');
+        const closeAboutBtn = document.getElementById('closeAboutBtn');
+
+        // Game state
+        let score = 0;
+        let bubblesPopped = 0;
+        let highScore = localStorage.getItem('bubblePopHighScore') || 0;
+        let timeLeft = 60;
+        let gameTimer;
+        let bubbleInterval;
+        let difficulty = "easy";
+        let gameActive = false;
+        let gamePaused = false;
+        let bubbleSpeed = 1;
+        let bubbleElements = [];
+
+        // Bubble colors from CSS variable
+        const bubbleColors = getComputedStyle(document.documentElement)
+            .getPropertyValue('--bubble-colors')
+            .split(',')
+            .map(color => color.trim());
+
+        // Game settings by difficulty
+        const difficultySettings = {
+            easy: {
+                bubbleFrequency: 1500, // ms between bubbles
+                bubbleSpeed: 1,
+                gameDuration: 60,
+                sizeRange: [40, 80] // min and max bubble size in px
+            },
+            medium: {
+                bubbleFrequency: 1000,
+                bubbleSpeed: 1.5,
+                gameDuration: 45,
+                sizeRange: [30, 70]
+            },
+            hard: {
+                bubbleFrequency: 700,
+                bubbleSpeed: 2,
+                gameDuration: 30,
+                sizeRange: [20, 60]
+            }
+        };
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Initialize the game display
+        function initDisplay() {
+            scoreElement.textContent = score;
+            bubblesPoppedElement.textContent = bubblesPopped;
+            timeLeftElement.textContent = timeLeft;
+            highScoreElement.textContent = highScore;
+        }
+
+        // Start the game
+        function startGame() {
+            if (gameActive) return;
+
+            gameActive = true;
+            gamePaused = false;
+            score = 0;
+            bubblesPopped = 0;
+            timeLeft = difficultySettings[difficulty].gameDuration;
+            bubbleElements = [];
+
+            updateDisplay();
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            resetBtn.disabled = false;
+            pauseOverlay.classList.remove('active');
+
+            // Start game timer
+            gameTimer = setInterval(updateGameTimer, 1000);
+
+            // Start generating bubbles
+            bubbleInterval = setInterval(createBubble, difficultySettings[difficulty].bubbleFrequency);
+
+            // Create initial bubbles
+            for (let i = 0; i < 5; i++) {
+                createBubble();
+            }
+        }
+
+        // Pause the game
+        function pauseGame() {
+            if (!gameActive) return;
+
+            gamePaused = !gamePaused;
+
+            if (gamePaused) {
+                clearInterval(gameTimer);
+                clearInterval(bubbleInterval);
+                pauseOverlay.classList.add('active');
+                pauseBtn.innerHTML = '<span aria-hidden="true">▶️</span> Resume';
+            } else {
+                gameTimer = setInterval(updateGameTimer, 1000);
+                bubbleInterval = setInterval(createBubble, difficultySettings[difficulty].bubbleFrequency);
+                pauseOverlay.classList.remove('active');
+                pauseBtn.innerHTML = '<span aria-hidden="true">⏸️</span> Pause';
+
+                // Resume bubble animations
+                bubbleElements.forEach(bubble => {
+                    if (bubble && !bubble.classList.contains('popped')) {
+                        moveBubble(bubble);
+                    }
+                });
+            }
+        }
+
+        // Update game timer
+        function updateGameTimer() {
+            if (gamePaused) return;
+
+            timeLeft--;
+            updateDisplay();
+
+            // Update timer bar
+            const percentage = (timeLeft / difficultySettings[difficulty].gameDuration) * 100;
+            timerBar.style.width = `${percentage}%`;
+
+            // Change color based on time left
+            if (percentage > 50) {
+                timerBar.style.background = "linear-gradient(90deg, #2ecc71, #3498db)";
+            } else if (percentage > 20) {
+                timerBar.style.background = "linear-gradient(90deg, #f39c12, #e74c3c)";
+            } else {
+                timerBar.style.background = "linear-gradient(90deg, #e74c3c, #c0392b)";
+            }
+
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }
+
+        // Create a new bubble
+        function createBubble() {
+            if (!gameActive || gamePaused) return;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+
+            // Random size based on difficulty
+            const sizeRange = difficultySettings[difficulty].sizeRange;
+            const size = Math.floor(Math.random() * (sizeRange[1] - sizeRange[0] + 1)) + sizeRange[0];
+
+            // Random position within game area
+            const maxX = gameArea.clientWidth - size;
+            const maxY = gameArea.clientHeight - size;
+            const posX = Math.floor(Math.random() * maxX);
+            const posY = Math.floor(Math.random() * maxY);
+
+            // Random color
+            const color = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+
+            // Set bubble styles
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${posX}px`;
+            bubble.style.top = `${posY}px`;
+            bubble.style.backgroundColor = color;
+
+            // Points value based on size (smaller bubbles = more points)
+            const points = Math.floor(100 / (size / 20));
+            bubble.dataset.points = points;
+            bubble.textContent = points;
+
+            // Random movement direction and speed
+            const angle = Math.random() * Math.PI * 2;
+            const speed = difficultySettings[difficulty].bubbleSpeed * (1 + Math.random() * 0.5);
+
+            let dx = Math.cos(angle) * speed;
+            let dy = Math.sin(angle) * speed;
+
+            // Add click event to pop bubble
+            bubble.addEventListener('click', () => popBubble(bubble, points));
+
+            gameArea.appendChild(bubble);
+            bubbleElements.push(bubble);
+
+            // Start bubble movement
+            moveBubble(bubble, dx, dy);
+        }
+
+        // Move bubble animation
+        function moveBubble(bubble, dx, dy) {
+            if (!bubble || gamePaused) return;
+
+            // If dx/dy not provided, try to get from dataset
+            if (dx === undefined || dy === undefined) {
+                dx = parseFloat(bubble.dataset.dx);
+                dy = parseFloat(bubble.dataset.dy);
+
+                if (isNaN(dx)) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = difficultySettings[difficulty].bubbleSpeed * (1 + Math.random() * 0.5);
+                    dx = Math.cos(angle) * speed;
+                    dy = Math.sin(angle) * speed;
+                }
+            }
+
+            // Store current velocity in dataset
+            bubble.dataset.dx = dx;
+            bubble.dataset.dy = dy;
+
+            const rect = bubble.getBoundingClientRect();
+            const gameRect = gameArea.getBoundingClientRect();
+
+            let newX = parseFloat(bubble.style.left) + dx;
+            let newY = parseFloat(bubble.style.top) + dy;
+
+            // Bounce off walls
+            if (newX <= 0 || newX >= gameRect.width - rect.width) {
+                dx = -dx;
+                newX = parseFloat(bubble.style.left) + dx;
+                bubble.dataset.dx = dx;
+            }
+
+            if (newY <= 0 || newY >= gameRect.height - rect.height) {
+                dy = -dy;
+                newY = parseFloat(bubble.style.top) + dy;
+                bubble.dataset.dy = dy;
+            }
+
+            bubble.style.left = `${newX}px`;
+            bubble.style.top = `${newY}px`;
+
+            if (gameActive && !gamePaused) {
+                requestAnimationFrame(() => moveBubble(bubble));
+            }
+        }
+
+        // Pop a bubble
+        function popBubble(bubble, points) {
+            if (!gameActive || gamePaused) return;
+
+            bubble.classList.add('popped');
+            score += points;
+            bubblesPopped++;
+
+            // Create score popup
+            createScorePopup(bubble, points);
+
+            // Create bubble splatter effect
+            createSplatterEffect(bubble);
+
+            updateDisplay();
+
+            // Remove bubble after animation
+            setTimeout(() => {
+                bubble.remove();
+                bubbleElements = bubbleElements.filter(b => b !== bubble);
+            }, 400);
+        }
+
+        // Create score popup animation
+        function createScorePopup(bubble, points) {
+            const popup = document.createElement('div');
+            popup.className = 'score-popup';
+            popup.textContent = `+${points}`;
+            popup.style.left = `${parseFloat(bubble.style.left) + bubble.clientWidth / 2}px`;
+            popup.style.top = `${parseFloat(bubble.style.top) + bubble.clientHeight / 2}px`;
+            popup.style.color = bubble.style.backgroundColor;
+
+            gameArea.appendChild(popup);
+
+            // Remove after animation
+            setTimeout(() => {
+                popup.remove();
+            }, 1000);
+        }
+
+        // Create bubble splatter effect
+        function createSplatterEffect(bubble) {
+            const splatter = document.createElement('div');
+            splatter.className = 'bubble-splatter';
+            splatter.style.left = `${parseFloat(bubble.style.left) + bubble.clientWidth / 2 - 20}px`;
+            splatter.style.top = `${parseFloat(bubble.style.top) + bubble.clientHeight / 2 - 20}px`;
+            splatter.style.backgroundColor = bubble.style.backgroundColor;
+
+            gameArea.appendChild(splatter);
+
+            // Remove after animation
+            setTimeout(() => {
+                splatter.remove();
+            }, 1000);
+        }
+
+        // Update display
+        function updateDisplay() {
+            scoreElement.textContent = score;
+            bubblesPoppedElement.textContent = bubblesPopped;
+            timeLeftElement.textContent = timeLeft;
+
+            // Update high score if current score is higher
+            if (score > highScore) {
+                highScore = score;
+                highScoreElement.textContent = highScore;
+                localStorage.setItem('bubblePopHighScore', highScore);
+            }
+        }
+
+        // End the game
+        function endGame() {
+            gameActive = false;
+            gamePaused = false;
+            clearInterval(gameTimer);
+            clearInterval(bubbleInterval);
+
+            // Remove all bubbles
+            bubbleElements.forEach(bubble => bubble.remove());
+            bubbleElements = [];
+
+            // Update final stats
+            finalScoreElement.textContent = score;
+            finalBubblesElement.textContent = bubblesPopped;
+            finalHighScoreElement.textContent = highScore;
+
+            // Show result modal
+            resultModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Focus on the modal for keyboard users
+            setTimeout(() => {
+                playAgainBtn.focus();
+            }, 100);
+
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = true;
+            pauseOverlay.classList.remove('active');
+        }
+
+        // Reset the game
+        function resetGame() {
+            clearInterval(gameTimer);
+            clearInterval(bubbleInterval);
+
+            // Remove all bubbles
+            bubbleElements.forEach(bubble => bubble.remove());
+            bubbleElements = [];
+
+            gameActive = false;
+            gamePaused = false;
+            score = 0;
+            bubblesPopped = 0;
+            timeLeft = difficultySettings[difficulty].gameDuration;
+
+            updateDisplay();
+            timerBar.style.width = '100%';
+            timerBar.style.background = "linear-gradient(90deg, #2ecc71, #3498db)";
+
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = true;
+            pauseOverlay.classList.remove('active');
+            pauseBtn.innerHTML = '<span aria-hidden="true">⏸️</span> Pause';
+        }
+
+        // Set difficulty level
+        function setDifficulty(level) {
+            difficulty = level;
+
+            // Update active button
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.difficulty === level) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Reset time display for new difficulty
+            timeLeft = difficultySettings[difficulty].gameDuration;
+            timeLeftElement.textContent = timeLeft;
+
+            // Reset game if it's not active
+            if (!gameActive) {
+                resetGame();
+            }
+        }
+
+        // Close modal helper function
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize the game
+        function initGame() {
+            // Set up event listeners for modals
+            document.getElementById('howToPlayBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                howToPlayModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('aboutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('footerHowToPlayBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                howToPlayModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('footerAboutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close buttons
+            closeHowToPlayModal.addEventListener('click', function () {
+                closeModal(howToPlayModal);
+            });
+
+            gotItBtn.addEventListener('click', function () {
+                closeModal(howToPlayModal);
+            });
+
+            closeAboutModal.addEventListener('click', function () {
+                closeModal(aboutModal);
+            });
+
+            closeAboutBtn.addEventListener('click', function () {
+                closeModal(aboutModal);
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', function (e) {
+                if (e.target === howToPlayModal) {
+                    closeModal(howToPlayModal);
+                }
+                if (e.target === aboutModal) {
+                    closeModal(aboutModal);
+                }
+                if (e.target === resultModal) {
+                    closeModal(resultModal);
+                }
+            });
+
+            // Game control buttons
+            startBtn.addEventListener('click', startGame);
+            pauseBtn.addEventListener('click', pauseGame);
+            resetBtn.addEventListener('click', resetGame);
+
+            // Difficulty selection
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    setDifficulty(this.dataset.difficulty);
+                });
+            });
+
+            // Initialize display
+            initDisplay();
+        }
+
+        // Start the game when page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+
+
+
+
+</body>
+
+</html>

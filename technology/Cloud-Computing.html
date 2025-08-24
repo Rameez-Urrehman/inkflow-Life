@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing Trends 2024</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #8b5cf6;
+            --accent: #ef4444;
+            --dark: #1e1e2c;
+            --dark-light: #334155;
+            --light: #f8fafc;
+            --gray: #e2e8f0;
+            --public: #10b981;
+            --hybrid: #f59e0b;
+            --edge: #8b5cf6;
+            --serverless: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-logo i {
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--dark);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--dark-light);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .public .stat-icon {
+            color: var(--public);
+        }
+
+        .hybrid .stat-icon {
+            color: var(--hybrid);
+        }
+
+        .edge .stat-icon {
+            color: var(--edge);
+        }
+
+        .serverless .stat-icon {
+            color: var(--serverless);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .public .stat-value {
+            color: var(--public);
+        }
+
+        .hybrid .stat-value {
+            color: var(--hybrid);
+        }
+
+        .edge .stat-value {
+            color: var(--edge);
+        }
+
+        .serverless .stat-value {
+            color: var(--serverless);
+        }
+
+        /* Provider Logos */
+        .provider-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .provider-logo {
+            font-size: 2.5rem;
+            color: var(--dark-light);
+            transition: all 0.3s ease;
+        }
+
+        .provider-logo:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Trends List */
+        .trends-list {
+            margin: 3rem 0;
+        }
+
+        .trend-item {
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .trend-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-item.public {
+            border-left-color: var(--public);
+        }
+
+        .trend-item.hybrid {
+            border-left-color: var(--hybrid);
+        }
+
+        .trend-item.edge {
+            border-left-color: var(--edge);
+        }
+
+        .trend-item.serverless {
+            border-left-color: var(--serverless);
+        }
+
+        .trend-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trend-icon {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .public .trend-icon {
+            color: var(--public);
+        }
+
+        .hybrid .trend-icon {
+            color: var(--hybrid);
+        }
+
+        .edge .trend-icon {
+            color: var(--edge);
+        }
+
+        .serverless .trend-icon {
+            color: var(--serverless);
+        }
+
+        .trend-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+            background: var(--gray);
+            color: var(--dark);
+        }
+
+        .public .trend-badge {
+            background: var(--public);
+            color: white;
+        }
+
+        .hybrid .trend-badge {
+            background: var(--hybrid);
+            color: white;
+        }
+
+        .edge .trend-badge {
+            background: var(--edge);
+            color: white;
+        }
+
+        .serverless .trend-badge {
+            background: var(--serverless);
+            color: white;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .trend-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .trend-stat i {
+            color: var(--primary);
+        }
+
+        .trend-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-tag {
+            background: var(--gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                z-index: 999;
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .trend-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .highlight-title {
+                font-size: 1.5rem;
+            }
+
+            .provider-logos {
+                gap: 1.5rem;
+            }
+
+            .provider-logo {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <button class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <main>
+        <div class="container">
+            <header>
+                <h1><i class="fas fa-cloud"></i> Cloud Computing Trends 2024</h1>
+                <p>The evolution of cloud technologies and adoption patterns</p>
+            </header>
+
+            <section>
+                <h2><i class="fas fa-chart-line"></i> Cloud Market Overview</h2>
+                <div class="stats-container">
+                    <div class="stat-item public">
+                        <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                        <div class="stat-value" id="marketSize">0</div>
+                        <p>Public Cloud Market Size</p>
+                    </div>
+
+                    <div class="stat-item hybrid">
+                        <div class="stat-icon"><i class="fas fa-network-wired"></i></div>
+                        <div class="stat-value" id="hybridAdoption">0</div>
+                        <p>Hybrid Cloud Adoption</p>
+                    </div>
+
+                    <div class="stat-item edge">
+                        <div class="stat-icon"><i class="fas fa-satellite-dish"></i></div>
+                        <div class="stat-value" id="edgeGrowth">0</div>
+                        <p>Edge Computing Growth</p>
+                    </div>
+
+                    <div class="stat-item serverless">
+                        <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="stat-value" id="serverlessGrowth">0</div>
+                        <p>Serverless Growth</p>
+                    </div>
+                </div>
+
+                <div class="provider-logos">
+                    <i class="fab fa-aws provider-logo" title="AWS"></i>
+                    <i class="fab fa-microsoft provider-logo" title="Azure"></i>
+                    <i class="fab fa-google provider-logo" title="Google Cloud"></i>
+                    <i class="fas fa-database provider-logo" title="Oracle Cloud"></i>
+                    <i class="fab fa-ibm provider-logo" title="IBM Cloud"></i>
+                </div>
+            </section>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-trend-up"></i> Key Trends</h2>
+
+                <!-- Trend 1 -->
+                <div class="trend-item public">
+                    <div class="trend-header">
+                        <i class="fas fa-clouds trend-icon"></i>
+                        <h3>Multi-Cloud Strategies</h3>
+                        <span class="trend-badge">Public Cloud</span>
+                    </div>
+                    <p>Enterprises leveraging multiple cloud providers to avoid vendor lock-in and optimize costs.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>85% adoption</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-random"></i>
+                            <span>3+ providers</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">AWS</span>
+                        <span class="feature-tag">Azure</span>
+                        <span class="feature-tag">GCP</span>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="trend-item hybrid">
+                    <div class="trend-header">
+                        <i class="fas fa-sync-alt trend-icon"></i>
+                        <h3>Hybrid Cloud Evolution</h3>
+                        <span class="trend-badge">Hybrid</span>
+                    </div>
+                    <p>Seamless integration between on-prem and cloud with unified management platforms.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-chart-line"></i>
+                            <span>72% of enterprises</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Data portability</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Azure Arc</span>
+                        <span class="feature-tag">Anthos</span>
+                        <span class="feature-tag">VMware</span>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="trend-item edge">
+                    <div class="trend-header">
+                        <i class="fas fa-project-diagram trend-icon"></i>
+                        <h3>Edge Computing Expansion</h3>
+                        <span class="trend-badge">Edge</span>
+                    </div>
+                    <p>Processing data closer to the source for real-time applications and reduced latency.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>50% faster</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Distributed</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">5G</span>
+                        <span class="feature-tag">IoT</span>
+                        <span class="feature-tag">Local Zones</span>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="trend-item serverless">
+                    <div class="trend-header">
+                        <i class="fas fa-bolt trend-icon"></i>
+                        <h3>Serverless Maturity</h3>
+                        <span class="trend-badge">Serverless</span>
+                    </div>
+                    <p>Event-driven architectures becoming mainstream with improved tooling and support.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-bolt"></i>
+                            <span>40% adoption</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Cost efficient</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Lambda</span>
+                        <span class="feature-tag">Functions</span>
+                        <span class="feature-tag">Event-driven</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="highlight-section">
+                <div class="highlight-content">
+                    <h2 class="highlight-title">The Future of Cloud Computing</h2>
+                    <p class="highlight-subtitle">How distributed architectures and AI are transforming enterprise
+                        infrastructure</p>
+                </div>
+            </div>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-shield-alt"></i> Cloud Security Trends</h2>
+
+                <!-- Trend 5 -->
+                <div class="trend-item public">
+                    <div class="trend-header">
+                        <i class="fas fa-user-shield trend-icon"></i>
+                        <h3>Zero Trust Architecture</h3>
+                        <span class="trend-badge">Security</span>
+                    </div>
+                    <p>"Never trust, always verify" approach becoming cloud security standard.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-lock"></i>
+                            <span>65% adoption</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Identity-centric</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">IAM</span>
+                        <span class="feature-tag">Microsegmentation</span>
+                        <span class="feature-tag">MFA</span>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="trend-item hybrid">
+                    <div class="trend-header">
+                        <i class="fas fa-robot trend-icon"></i>
+                        <h3>Automated Compliance</h3>
+                        <span class="trend-badge">Security</span>
+                    </div>
+                    <p>AI-driven policy enforcement and continuous compliance monitoring.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-robot"></i>
+                            <span>Auto-remediation</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-clipboard-check"></i>
+                            <span>Real-time</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">CSPM</span>
+                        <span class="feature-tag">GDPR</span>
+                        <span class="feature-tag">HIPAA</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+            </div>
+            <div class="social-links" style="margin-top: 1.5rem;">
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-facebook-f"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2025 Cloud Trends Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Back to top button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+
+        // Counter animation
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (id === 'marketSize' ? 'B' : '%');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Start counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue('marketSize', 0, 680, 2000);
+                    animateValue('hybridAdoption', 0, 72, 2000);
+                    animateValue('edgeGrowth', 0, 50, 2000);
+                    animateValue('serverlessGrowth', 0, 40, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-container'));
+    </script>
+
+
+
+
+</body>
+
+</html>

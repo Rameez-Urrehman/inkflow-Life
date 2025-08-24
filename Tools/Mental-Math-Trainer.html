@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpeedMath Pro | Mental Math Trainer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-color: #111827;
+            --text-light: #6b7280;
+            --bg-color: #f9fafb;
+            --card-color: #ffffff;
+            --input-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --footer-bg: #292549;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --navbar-height: 70px;
+            --light: #ffffff;
+        }
+
+        .dark-mode {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #34d399;
+            --accent-color: #fbbf24;
+            --danger-color: #f87171;
+            --text-color: #f3f4f6;
+            --text-light: #9ca3af;
+            --bg-color: #111827;
+            --card-color: #1f2937;
+            --input-bg: #374151;
+            --border-color: #4b5563;
+            --footer-bg: #1a1a2e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background-color: var(--card-color);
+            height: var(--navbar-height);
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            padding: 0.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav-link i {
+            font-size: 0.9rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle::before {
+            transform: translateX(20px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-color);
+            border-radius: var(--radius);
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .score-value {
+            color: var(--secondary-color);
+        }
+
+        .timer-value {
+            color: var(--primary-color);
+        }
+
+        .problem-container {
+            text-align: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .math-problem {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.8rem 0;
+            color: var(--primary-color);
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+            word-break: break-all;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            transition: var(--transition);
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .feedback {
+            height: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            margin: 0.8rem 0;
+            opacity: 0;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .correct {
+            color: var(--secondary-color);
+        }
+
+        .incorrect {
+            color: var(--danger-color);
+        }
+
+        .btn {
+            padding: 0.8rem 1.2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--card-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .difficulty-selector {
+            margin-bottom: 1.2rem;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .difficulty-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border-radius: var(--radius);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .difficulty-btn i {
+            font-size: 0.8rem;
+        }
+
+        .difficulty-btn:hover,
+        .difficulty-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .screen-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .screen-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .final-score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 1.2rem 0;
+            text-align: center;
+        }
+
+        .performance-message {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.95rem;
+        }
+
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background-color: var(--bg-color);
+            border-radius: var(--radius);
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-item-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-item-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--light);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .footer-links li {
+            margin: 0;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            gap: 0.3rem;
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        footer a {
+            color: var(--light);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: var(--navbar-height);
+            left: 0;
+            right: 0;
+            background: var(--card-color);
+            padding: 1rem;
+            box-shadow: var(--shadow-md);
+            z-index: 90;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 0.8rem;
+            }
+
+            .logo-text {
+                max-width: 120px;
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .math-problem {
+                font-size: 2rem;
+            }
+
+            .answer-input {
+                font-size: 1.1rem;
+                padding: 0.7rem;
+            }
+
+            .difficulty-buttons {
+                flex-direction: column;
+            }
+
+            .game-controls {
+                flex-direction: column;
+            }
+
+            .stats-container,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .screen-title {
+                font-size: 1.3rem;
+            }
+
+            .final-score {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                display: none;
+            }
+
+            .math-problem {
+                font-size: 1.8rem;
+            }
+
+            .stat-value,
+            .stat-item-value {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+    <nav class="navbar">
+        <a href="../Tools.html" class="logo">
+            <div class="logo-icon">M</div>
+            <div class="logo-text">Speed<span>Math</span> Pro</div>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <i class="fas fa-bars" id="menu-icon"></i>
+        </button>
+
+        <div class="nav-links">
+            <a href="../category.html" class="nav-link" aria-label="Categories">
+                <i class="fas fa-list"></i>
+                <span class="nav-link-text">Categories</span>
+            </a>
+            <a href="../services.html" class="nav-link" aria-label="Services">
+                <i class="fas fa-concierge-bell"></i>
+                <span class="nav-link-text">Services</span>
+            </a>
+            <a href="../support.html" class="nav-link" aria-label="Help">
+                <i class="fas fa-headset"></i>
+                <span class="nav-link-text">Help</span>
+            </a>
+            <a href="../aboutus.html" class="nav-link" aria-label="About Us">
+                <i class="fas fa-info-circle"></i>
+                <span class="nav-link-text">About Us</span>
+            </a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></div>
+        </div>
+    </nav>
+
+
+
+
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="../category.html" class="nav-link" aria-label="Categories">
+            <i class="fas fa-list"></i>
+            <span class="nav-link-text">Categories</span>
+        </a>
+        <a href="../services.html" class="nav-link" aria-label="Services">
+            <i class="fas fa-concierge-bell"></i>
+            <span class="nav-link-text">Services</span>
+        </a>
+        <a href="../support.html" class="nav-link" aria-label="Help">
+            <i class="fas fa-headset"></i>
+            <span class="nav-link-text">Help</span>
+        </a>
+        <a href="../aboutus.html" class="nav-link" aria-label="About Us">
+            <i class="fas fa-info-circle"></i>
+            <span class="nav-link-text">About Us</span>
+        </a>
+    </div>
+
+
+
+
+
+    <div class="container">
+        <div class="game-container">
+            <!-- Start Screen -->
+            <div class="card screen active" id="start-screen">
+                <div class="card-header">
+                    <div class="card-title">Get Ready</div>
+                </div>
+
+                <h1 class="screen-title">SpeedMath Pro</h1>
+                <p class="screen-description">Sharpen your mental math skills with timed challenges. Solve as many
+                    problems as you can before time runs out!</p>
+
+                <div class="difficulty-selector">
+                    <h2 style="margin-bottom: 0.75rem; text-align: center;">Select Difficulty Level</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy" aria-label="Easy difficulty">
+                            <i class="fas fa-star"></i> Easy
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium" aria-label="Medium difficulty">
+                            <i class="fas fa-star-half-alt"></i> Medium
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard" aria-label="Hard difficulty">
+                            <i class="fas fa-star"></i> Hard
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="start-btn" aria-label="Start challenge">
+                    <i class="fas fa-play"></i> Start Challenge
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="card screen" id="game-screen">
+                <div class="card-header">
+                    <div class="card-title">Challenge Mode</div>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-label">Score</div>
+                        <div class="stat-value score-value" id="score-value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Time Remaining</div>
+                        <div class="stat-value timer-value" id="timer-value">60</div>
+                    </div>
+                </div>
+
+                <div class="problem-container">
+                    <div class="math-problem" id="math-problem">0 + 0</div>
+                    <input type="number" class="answer-input" id="answer-input" placeholder="Enter your answer"
+                        autocomplete="off" inputmode="numeric" aria-label="Math problem answer">
+                    <div class="feedback" id="feedback" aria-live="polite"></div>
+                </div>
+
+                <div class="game-controls">
+                    <button class="btn btn-secondary" id="skip-btn" aria-label="Skip problem">
+                        <i class="fas fa-forward"></i> Skip
+                    </button>
+                    <button class="btn btn-accent" id="end-game-btn" aria-label="End challenge">
+                        <i class="fas fa-stop"></i> End Challenge
+                    </button>
+                </div>
+            </div>
+
+            <!-- End Screen -->
+            <div class="card screen" id="end-screen">
+                <div class="card-header">
+                    <div class="card-title">Results</div>
+                </div>
+
+                <h1 class="screen-title">Challenge Complete!</h1>
+
+                <div class="final-score" id="final-score">Score: 0</div>
+
+                <div class="achievement-badge" id="achievement-badge" style="display: none;">
+                    <i class="fas fa-trophy"></i>
+                    <span id="badge-text">Math Master</span>
+                </div>
+
+                <p class="performance-message" id="performance-message">Keep practicing to improve your speed and
+                    accuracy!</p>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-item-value" id="correct-answers">0</div>
+                        <div class="stat-item-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value" id="accuracy-rate">0%</div>
+                        <div class="stat-item-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value" id="problems-solved">0</div>
+                        <div class="stat-item-label">Problems Solved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value" id="time-per-problem">0s</div>
+                        <div class="stat-item-label">Avg. Time</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="restart-btn" aria-label="Try again">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <footer class="footer">
+        <div>
+            <ul class="footer-links">
+                <li><a href="../privacy.html" aria-label="Privacy Policy"><i class="fas fa-user-shield"></i> Privacy
+                        Policy</a></li>
+                <li><a href="../terms-service.html" aria-label="Terms of Service"><i class="fas fa-file-contract"></i>
+                        Terms of Service</a></li>
+                <li><a href="../disclaimer.html" aria-label="Disclaimer"><i class="fas fa-exclamation-triangle"></i>
+                        Disclaimer</a></li>
+                <li><a href="../cookies.html" aria-label="Cookie Policy"><i class="fas fa-cookie-bite"></i> Cookie
+                        Policy</a></li>
+            </ul>
+        </div>
+        <p>&copy; 2024 <a href="#">SpeedMath | Mental Math Trainer</a>. All rights reserved.</p>
+    </footer>
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const themeToggle = document.getElementById('theme-toggle');
+            const startScreen = document.getElementById('start-screen');
+            const gameScreen = document.getElementById('game-screen');
+            const endScreen = document.getElementById('end-screen');
+            const startBtn = document.getElementById('start-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const endGameBtn = document.getElementById('end-game-btn');
+            const skipBtn = document.getElementById('skip-btn');
+            const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+            const mathProblem = document.getElementById('math-problem');
+            const answerInput = document.getElementById('answer-input');
+            const feedback = document.getElementById('feedback');
+            const scoreValue = document.getElementById('score-value');
+            const timerValue = document.getElementById('timer-value');
+            const finalScore = document.getElementById('final-score');
+            const performanceMessage = document.getElementById('performance-message');
+            const achievementBadge = document.getElementById('achievement-badge');
+            const badgeText = document.getElementById('badge-text');
+            const correctAnswersEl = document.getElementById('correct-answers');
+            const accuracyRateEl = document.getElementById('accuracy-rate');
+            const problemsSolvedEl = document.getElementById('problems-solved');
+            const timePerProblemEl = document.getElementById('time-per-problem');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            // Game variables
+            let score = 0;
+            let timeLeft = 60;
+            let timer;
+            let currentProblem = {};
+            let difficulty = 'easy';
+            let gameStats = {
+                correct: 0,
+                incorrect: 0,
+                skipped: 0,
+                startTime: 0,
+                lastAnswerTime: 0
+            };
+
+            // Initialize app
+            init();
+
+            function init() {
+                // Check for saved theme preference
+                if (localStorage.getItem('darkMode') === 'true') {
+                    document.body.classList.add('dark-mode');
+                }
+
+                // Theme toggle
+                themeToggle.addEventListener('click', function () {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+                });
+
+                // Mobile menu toggle
+                mobileMenuBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('active');
+
+                    if (mobileMenu.classList.contains('active')) {
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-times');
+                    } else {
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function (e) {
+                    if (!mobileMenu.contains(e.target) && e.target !== mobileMenuBtn) {
+                        mobileMenu.classList.remove('active');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+
+                // Close mobile menu when clicking on links
+                const mobileLinks = mobileMenu.querySelectorAll('.nav-link');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.remove('active');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+
+                // Difficulty selection
+                difficultyBtns.forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        difficultyBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        difficulty = this.dataset.difficulty;
+                    });
+                });
+
+                // Start game button
+                startBtn.addEventListener('click', startGame);
+
+                // Restart game button
+                restartBtn.addEventListener('click', startGame);
+
+                // End game button
+                endGameBtn.addEventListener('click', endGame);
+
+                // Skip problem button
+                skipBtn.addEventListener('click', skipProblem);
+
+                // Answer input
+                answerInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        checkAnswer();
+                    }
+                });
+            }
+
+            function switchScreen(toScreen) {
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                toScreen.classList.add('active');
+
+                // Close mobile menu when switching screens
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            }
+
+            function startGame() {
+                // Stop any running timer
+                clearInterval(timer);
+
+                // Reset game state
+                score = 0;
+                timeLeft = 60;
+                gameStats = {
+                    correct: 0,
+                    incorrect: 0,
+                    skipped: 0,
+                    startTime: Date.now(),
+                    lastAnswerTime: Date.now()
+                };
+
+                // Update UI
+                scoreValue.textContent = score;
+                timerValue.textContent = timeLeft;
+                answerInput.value = '';
+                feedback.textContent = '';
+                feedback.className = 'feedback';
+                timerValue.style.color = 'var(--primary-color)';
+                timerValue.classList.remove('pulse');
+
+                // Switch to game screen
+                switchScreen(gameScreen);
+
+                // Focus input
+                setTimeout(() => {
+                    answerInput.focus();
+                }, 100);
+
+                // Generate first problem
+                generateProblem();
+
+                // Start timer
+                timer = setInterval(updateTimer, 1000);
+            }
+
+            function endGame() {
+                // Stop timer
+                clearInterval(timer);
+
+                // Calculate stats
+                const totalProblems = gameStats.correct + gameStats.incorrect + gameStats.skipped;
+                const accuracy = totalProblems > 0 ? Math.round((gameStats.correct / totalProblems) * 100) : 0;
+                const duration = (Date.now() - gameStats.startTime) / 1000;
+                const avgTime = totalProblems > 0 ? (duration / totalProblems).toFixed(1) : 0;
+
+                // Update end screen
+                finalScore.textContent = `Score: ${score}`;
+                correctAnswersEl.textContent = gameStats.correct;
+                accuracyRateEl.textContent = `${accuracy}%`;
+                problemsSolvedEl.textContent = totalProblems;
+                timePerProblemEl.textContent = `${avgTime}s`;
+
+                // Save high score
+                saveHighScore(score);
+
+                // Performance message and achievement
+                achievementBadge.style.display = 'none';
+
+                if (score >= 40) {
+                    performanceMessage.textContent = 'Incredible! You have exceptional math skills!';
+                    achievementBadge.style.display = 'flex';
+                    badgeText.textContent = 'Math Genius';
+                    achievementBadge.style.backgroundColor = 'var(--primary-color)';
+                } else if (score >= 30) {
+                    performanceMessage.textContent = 'Excellent! You\'re a math wizard!';
+                    achievementBadge.style.display = 'flex';
+                    badgeText.textContent = 'Math Wizard';
+                    achievementBadge.style.backgroundColor = 'var(--secondary-color)';
+                } else if (score >= 20) {
+                    performanceMessage.textContent = 'Great job! Your mental math is getting stronger!';
+                    achievementBadge.style.display = 'flex';
+                    badgeText.textContent = 'Quick Thinker';
+                    achievementBadge.style.backgroundColor = 'var(--accent-color)';
+                } else if (score >= 10) {
+                    performanceMessage.textContent = 'Good work! Keep practicing to improve your speed!';
+                } else {
+                    performanceMessage.textContent = 'Practice makes perfect! Try again to beat your score!';
+                }
+
+                // Show end screen
+                switchScreen(endScreen);
+            }
+
+            function saveHighScore(newScore) {
+                try {
+                    const highScores = JSON.parse(localStorage.getItem('speedMathHighScores')) || {};
+                    const currentHigh = highScores[difficulty] || 0;
+
+                    if (newScore > currentHigh) {
+                        highScores[difficulty] = newScore;
+                        localStorage.setItem('speedMathHighScores', JSON.stringify(highScores));
+                    }
+                } catch (e) {
+                    console.error('Failed to save high score:', e);
+                }
+            }
+
+            function updateTimer() {
+                timeLeft--;
+                timerValue.textContent = timeLeft;
+
+                // Change color when time is running low
+                if (timeLeft <= 10) {
+                    timerValue.style.color = 'var(--danger-color)';
+                    if (timeLeft <= 5) {
+                        timerValue.classList.add('pulse');
+                    }
+                }
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }
+
+            function generateProblem() {
+                // Reset feedback
+                feedback.textContent = '';
+                feedback.className = 'feedback';
+                answerInput.value = '';
+
+                // Generate problem based on difficulty
+                let num1, num2, operator, answer;
+
+                switch (difficulty) {
+                    case 'easy':
+                        num1 = Math.floor(Math.random() * 15) + 1;
+                        num2 = Math.floor(Math.random() * 15) + 1;
+                        operator = ['+', '-'][Math.floor(Math.random() * 2)];
+                        break;
+                    case 'medium':
+                        num1 = Math.floor(Math.random() * 50) + 1;
+                        num2 = Math.floor(Math.random() * 50) + 1;
+                        operator = ['+', '-', '×'][Math.floor(Math.random() * 3)];
+                        break;
+                    case 'hard':
+                        num1 = Math.floor(Math.random() * 100) + 1;
+                        num2 = Math.floor(Math.random() * 100) + 1;
+                        operator = ['+', '-', '×', '÷'][Math.floor(Math.random() * 4)];
+                        // Ensure division problems result in whole numbers
+                        if (operator === '÷') {
+                            const divisor = Math.floor(Math.random() * 12) + 1;
+                            num1 = divisor * (Math.floor(Math.random() * 12) + 1);
+                            num2 = divisor;
+                        }
+                        break;
+                }
+
+                // Calculate answer
+                switch (operator) {
+                    case '+':
+                        answer = num1 + num2;
+                        break;
+                    case '-':
+                        answer = num1 - num2;
+                        // Ensure positive results for easy/medium difficulty
+                        if (difficulty !== 'hard' && answer < 0) {
+                            [num1, num2] = [num2, num1];
+                            answer = num1 - num2;
+                        }
+                        break;
+                    case '×':
+                        answer = num1 * num2;
+                        break;
+                    case '÷':
+                        answer = num1 / num2;
+                        break;
+                }
+
+                // Store current problem
+                currentProblem = {
+                    num1: num1,
+                    num2: num2,
+                    operator: operator,
+                    answer: answer,
+                    startTime: Date.now()
+                };
+
+                // Display problem
+                mathProblem.textContent = `${num1} ${operator} ${num2}`;
+
+                // Focus input
+                setTimeout(() => {
+                    answerInput.focus();
+                }, 100);
+            }
+
+            function checkAnswer() {
+                const userAnswer = parseFloat(answerInput.value);
+
+                if (isNaN(userAnswer)) {
+                    feedback.textContent = 'Please enter a valid number';
+                    feedback.className = 'feedback incorrect';
+                    feedback.style.opacity = 1;
+                    return;
+                }
+
+                // Record response time
+                const responseTime = (Date.now() - currentProblem.startTime) / 1000;
+                gameStats.lastAnswerTime = Date.now();
+
+                if (Math.abs(userAnswer - currentProblem.answer) < 0.0001) { // Account for floating point precision
+                    // Correct answer
+                    score += calculatePoints(responseTime);
+                    gameStats.correct++;
+                    scoreValue.textContent = score;
+                    feedback.textContent = 'Correct!';
+                    feedback.className = 'feedback correct';
+                    feedback.style.opacity = 1;
+
+                    // Generate new problem after short delay
+                    setTimeout(generateProblem, 800);
+                } else {
+                    // Incorrect answer
+                    gameStats.incorrect++;
+                    feedback.textContent = `Incorrect! The answer was ${currentProblem.answer}`;
+                    feedback.className = 'feedback incorrect';
+                    feedback.style.opacity = 1;
+                    answerInput.classList.add('shake');
+                    setTimeout(() => answerInput.classList.remove('shake'), 500);
+
+                    // Show correct answer briefly before next problem
+                    setTimeout(generateProblem, 1500);
+                }
+
+                answerInput.value = '';
+            }
+
+            function skipProblem() {
+                gameStats.skipped++;
+                feedback.textContent = `Skipped! Answer was ${currentProblem.answer}`;
+                feedback.className = 'feedback incorrect';
+                feedback.style.opacity = 1;
+
+                // Generate new problem after short delay
+                setTimeout(generateProblem, 800);
+            }
+
+            function calculatePoints(responseTime) {
+                // Award more points for faster answers
+                let basePoints = 1;
+
+                if (difficulty === 'medium') basePoints = 2;
+                if (difficulty === 'hard') basePoints = 3;
+
+                if (responseTime < 2) return basePoints * 2;
+                if (responseTime < 5) return basePoints;
+                return Math.max(1, Math.floor(basePoints * (8 - responseTime) / 5));
+            }
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

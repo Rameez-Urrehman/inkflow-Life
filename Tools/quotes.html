@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Get daily motivational quotes to inspire your life. InspireQuote provides wisdom from famous authors, leaders, and thinkers.">
+    <meta name="keywords"
+        content="motivational quotes, daily inspiration, life wisdom, success quotes, work motivation">
+    <meta name="author" content="InspireQuote">
+    <meta property="og:title" content="InspireQuote | Daily Motivation">
+    <meta property="og:description" content="Get daily motivational quotes to inspire your life">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inspirequote.com">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://inspirequote.com">
+
+    <title>InspireQuote | Daily Motivation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+        :root {
+            --primary-color: #6d28d9;
+            --secondary-color: #8b5cf6;
+            --text-color: #1f2937;
+            --text-light: #6b7280;
+            --bg-color: #f9fafb;
+            --card-color: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #8b5cf6;
+            --secondary-color: #a78bfa;
+            --text-color: #f3f4f6;
+            --text-light: #9ca3af;
+            --bg-color: #111827;
+            --card-color: #1f2937;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            src: url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: var(--card-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--primary-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle::before {
+            transform: translateX(20px);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--card-color);
+            z-index: 999;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            padding: 6rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background-color: rgba(107, 114, 128, 0.1);
+            color: var(--primary-color);
+        }
+
+        .mobile-nav-actions {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--text-light);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .quote-container {
+            background-color: var(--card-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            position: relative;
+            padding-left: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-align: right;
+            font-style: italic;
+            opacity: 0;
+            transform: translateX(20px);
+            animation: fadeIn 0.5s ease 0.3s forwards;
+        }
+
+        .quote-author::before {
+            content: '— ';
+        }
+
+        .quote-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.5s ease 0.5s forwards;
+        }
+
+        .quote-tag {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .quote-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(107, 114, 128, 0.1);
+        }
+
+        .category-selector {
+            margin-bottom: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .category-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background-color: var(--card-color);
+            color: var(--text-color);
+            border: 1px solid var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--card-color);
+            color: var(--text-light);
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin: 1.2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translate(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .quote-text {
+                font-size: 1.25rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .quote-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .category-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+    <nav class="navbar">
+        <a href="../Tools.html" class="logo">
+            <div class="logo-icon"><i class="fas fa-quote-left"></i></div>
+            <div class="logo-text">Inspire<span>Quote</span></div>
+        </a>
+
+        <div class="nav-links d-none d-lg-flex">
+            <a href="../category.html" class="nav-link p-2">
+                <i class="fas fa-list"></i> Categories
+            </a>
+            <a href="../services.html" class="nav-link p-2">
+                <i class="fas fa-concierge-bell"></i> Services
+            </a>
+            <a href="../support.html" class="nav-link p-2">
+                <i class="fas fa-headset"></i> Help
+            </a>
+            <a href="../aboutus.html" class="nav-link p-2">
+                <i class="fas fa-info-circle"></i> About Us
+            </a>
+            <a href="../signin.html" class="nav-link p-2">
+                <i class="fas fa-user"></i> Sign In
+            </a>
+            <a href="../signup.html" class="nav-link p-2">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="../category.html" class="mobile-nav-link">
+                <i class="fas fa-list"></i> Categories
+            </a>
+            <a href="../services.html" class="mobile-nav-link">
+                <i class="fas fa-concierge-bell"></i> Services
+            </a>
+            <a href="../support.html" class="mobile-nav-link">
+                <i class="fas fa-headset"></i> Help
+            </a>
+            <a href="../aboutus.html" class="mobile-nav-link">
+                <i class="fas fa-info-circle"></i> About Us
+            </a>
+            <a href="../signin.html" class="mobile-nav-link">
+                <i class="fas fa-user"></i> Sign In
+            </a>
+            <a href="../signup.html" class="mobile-nav-link">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+        </div>
+
+        <div class="mobile-nav-actions">
+            <button class="theme-toggle" id="mobile-theme-toggle" aria-label="Toggle dark mode"></button>
+        </div>
+    </div>
+
+
+
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+
+
+
+    <div class="container">
+        <div class="category-selector">
+            <div class="category-buttons" id="category-buttons">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="motivation">Motivation</button>
+                <button class="category-btn" data-category="success">Success</button>
+                <button class="category-btn" data-category="life">Life</button>
+                <button class="category-btn" data-category="wisdom">Wisdom</button>
+                <button class="category-btn" data-category="work">Work</button>
+                <button class="category-btn" data-category="love">Love</button>
+                <button class="category-btn" data-category="inspiration">Inspiration</button>
+            </div>
+        </div>
+
+        <div class="quote-container" id="quote-container">
+            <div class="quote-text" id="quote-text">
+                Click the button below to get an inspirational quote!
+            </div>
+            <div class="quote-author" id="quote-author">InspireQuote</div>
+            <div class="quote-tags" id="quote-tags">
+                <span class="quote-tag">inspiration</span>
+            </div>
+        </div>
+
+        <div class="quote-actions">
+            <button class="btn btn-primary" id="new-quote-btn">
+                <i class="fas fa-sync-alt"></i> New Quote
+            </button>
+            <button class="btn btn-outline" id="tweet-quote-btn">
+                <i class="fab fa-twitter"></i> Tweet
+            </button>
+            <button class="btn btn-outline" id="copy-quote-btn">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+        </div>
+    </div>
+
+
+
+
+    <footer class="footer">
+        <div>
+            <ul class="footer-links">
+                <li><a href="../privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a></li>
+                <li><a href="../terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                <li><a href="../disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a></li>
+                <li><a href="../cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+            </ul>
+        </div>
+        <p>&copy; 2024 <a href="#">InspireQuote</a>. All rights reserved.</p>
+    </footer>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const themeToggle = document.getElementById('theme-toggle');
+            const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const overlay = document.getElementById('overlay');
+            const newQuoteBtn = document.getElementById('new-quote-btn');
+            const tweetQuoteBtn = document.getElementById('tweet-quote-btn');
+            const copyQuoteBtn = document.getElementById('copy-quote-btn');
+            const quoteText = document.getElementById('quote-text');
+            const quoteAuthor = document.getElementById('quote-author');
+            const quoteTags = document.getElementById('quote-tags');
+            const quoteContainer = document.getElementById('quote-container');
+            const categoryButtons = document.getElementById('category-buttons');
+
+            // Expanded quotes database with 50+ quotes
+            const quotes = [
+                // Motivation
+                {
+                    text: "The only way to do great work is to love what you do.",
+                    author: "Steve Jobs",
+                    tags: ["motivation", "work", "passion"]
+                },
+                {
+                    text: "Believe you can and you're halfway there.",
+                    author: "Theodore Roosevelt",
+                    tags: ["motivation", "belief", "success"]
+                },
+                {
+                    text: "Your limitation—it's only your imagination.",
+                    author: "Unknown",
+                    tags: ["motivation", "inspiration"]
+                },
+                {
+                    text: "Push yourself, because no one else is going to do it for you.",
+                    author: "Unknown",
+                    tags: ["motivation", "determination"]
+                },
+                {
+                    text: "Great things never come from comfort zones.",
+                    author: "Unknown",
+                    tags: ["motivation", "growth"]
+                },
+                {
+                    text: "Dream it. Wish it. Do it.",
+                    author: "Unknown",
+                    tags: ["motivation", "action"]
+                },
+                {
+                    text: "Success doesn't just find you. You have to go out and get it.",
+                    author: "Unknown",
+                    tags: ["motivation", "success"]
+                },
+                {
+                    text: "The harder you work for something, the greater you'll feel when you achieve it.",
+                    author: "Unknown",
+                    tags: ["motivation", "hard work"]
+                },
+                {
+                    text: "Don't stop when you're tired. Stop when you're done.",
+                    author: "Unknown",
+                    tags: ["motivation", "perseverance"]
+                },
+
+                // Success
+                {
+                    text: "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+                    author: "Winston Churchill",
+                    tags: ["success", "failure", "perseverance"]
+                },
+                {
+                    text: "Success is walking from failure to failure with no loss of enthusiasm.",
+                    author: "Winston Churchill",
+                    tags: ["success", "failure"]
+                },
+                {
+                    text: "Don't be afraid to give up the good to go for the great.",
+                    author: "John D. Rockefeller",
+                    tags: ["success", "growth"]
+                },
+                {
+                    text: "I find that the harder I work, the more luck I seem to have.",
+                    author: "Thomas Jefferson",
+                    tags: ["success", "hard work"]
+                },
+                {
+                    text: "Success is the sum of small efforts, repeated day in and day out.",
+                    author: "Robert Collier",
+                    tags: ["success", "consistency"]
+                },
+                {
+                    text: "The secret of success is to do the common thing uncommonly well.",
+                    author: "John D. Rockefeller",
+                    tags: ["success", "excellence"]
+                },
+                {
+                    text: "Success isn't about how much money you make, it's about the difference you make in people's lives.",
+                    author: "Michelle Obama",
+                    tags: ["success", "purpose"]
+                },
+                {
+                    text: "The only place where success comes before work is in the dictionary.",
+                    author: "Vidal Sassoon",
+                    tags: ["success", "hard work"]
+                },
+
+                // Life
+                {
+                    text: "Life is what happens when you're busy making other plans.",
+                    author: "John Lennon",
+                    tags: ["life", "wisdom"]
+                },
+                {
+                    text: "You only live once, but if you do it right, once is enough.",
+                    author: "Mae West",
+                    tags: ["life", "wisdom"]
+                },
+                {
+                    text: "In the end, it's not the years in your life that count. It's the life in your years.",
+                    author: "Abraham Lincoln",
+                    tags: ["life", "wisdom"]
+                },
+                {
+                    text: "Life is really simple, but we insist on making it complicated.",
+                    author: "Confucius",
+                    tags: ["life", "wisdom"]
+                },
+                {
+                    text: "The purpose of our lives is to be happy.",
+                    author: "Dalai Lama",
+                    tags: ["life", "happiness"]
+                },
+                {
+                    text: "Life is either a daring adventure or nothing at all.",
+                    author: "Helen Keller",
+                    tags: ["life", "adventure"]
+                },
+                {
+                    text: "Life is 10% what happens to you and 90% how you react to it.",
+                    author: "Charles R. Swindoll",
+                    tags: ["life", "attitude"]
+                },
+                {
+                    text: "The best way to predict your future is to create it.",
+                    author: "Abraham Lincoln",
+                    tags: ["life", "future"]
+                },
+
+                // Wisdom
+                {
+                    text: "Knowing yourself is the beginning of all wisdom.",
+                    author: "Aristotle",
+                    tags: ["wisdom", "self-knowledge"]
+                },
+                {
+                    text: "The only true wisdom is in knowing you know nothing.",
+                    author: "Socrates",
+                    tags: ["wisdom", "humility"]
+                },
+                {
+                    text: "Turn your wounds into wisdom.",
+                    author: "Oprah Winfrey",
+                    tags: ["wisdom", "growth"]
+                },
+                {
+                    text: "Wisdom is not a product of schooling but of the lifelong attempt to acquire it.",
+                    author: "Albert Einstein",
+                    tags: ["wisdom", "learning"]
+                },
+                {
+                    text: "The fool doth think he is wise, but the wise man knows himself to be a fool.",
+                    author: "William Shakespeare",
+                    tags: ["wisdom", "humility"]
+                },
+                {
+                    text: "Wisdom is the reward you get for a lifetime of listening when you'd have preferred to talk.",
+                    author: "Doug Larson",
+                    tags: ["wisdom", "listening"]
+                },
+
+                // Work
+                {
+                    text: "Choose a job you love, and you will never have to work a day in your life.",
+                    author: "Confucius",
+                    tags: ["work", "passion"]
+                },
+                {
+                    text: "Work hard in silence, let your success be your noise.",
+                    author: "Frank Ocean",
+                    tags: ["work", "success"]
+                },
+                {
+                    text: "The only way to achieve the impossible is to believe it is possible.",
+                    author: "Charles Kingsleigh",
+                    tags: ["work", "belief"]
+                },
+                {
+                    text: "Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work.",
+                    author: "Steve Jobs",
+                    tags: ["work", "satisfaction"]
+                },
+                {
+                    text: "The price of success is hard work, dedication to the job at hand.",
+                    author: "Vince Lombardi",
+                    tags: ["work", "success"]
+                },
+                {
+                    text: "Hard work beats talent when talent doesn't work hard.",
+                    author: "Tim Notke",
+                    tags: ["work", "hard work"]
+                },
+
+                // Love
+                {
+                    text: "Where there is love there is life.",
+                    author: "Mahatma Gandhi",
+                    tags: ["love", "life"]
+                },
+                {
+                    text: "Love is composed of a single soul inhabiting two bodies.",
+                    author: "Aristotle",
+                    tags: ["love", "relationship"]
+                },
+                {
+                    text: "The best thing to hold onto in life is each other.",
+                    author: "Audrey Hepburn",
+                    tags: ["love", "relationship"]
+                },
+                {
+                    text: "We are most alive when we're in love.",
+                    author: "John Updike",
+                    tags: ["love", "life"]
+                },
+                {
+                    text: "Love isn't something you find. Love is something that finds you.",
+                    author: "Loretta Young",
+                    tags: ["love", "destiny"]
+                },
+
+                // Inspiration
+                {
+                    text: "The future belongs to those who believe in the beauty of their dreams.",
+                    author: "Eleanor Roosevelt",
+                    tags: ["inspiration", "future", "dreams"]
+                },
+                {
+                    text: "You miss 100% of the shots you don't take.",
+                    author: "Wayne Gretzky",
+                    tags: ["inspiration", "opportunity", "action"]
+                },
+                {
+                    text: "Do not watch the clock. Do what it does. Keep going.",
+                    author: "Sam Levenson",
+                    tags: ["inspiration", "perseverance", "time"]
+                },
+                {
+                    text: "The only limit to our realization of tomorrow is our doubts of today.",
+                    author: "Franklin D. Roosevelt",
+                    tags: ["inspiration", "future", "doubt"]
+                },
+                {
+                    text: "It always seems impossible until it's done.",
+                    author: "Nelson Mandela",
+                    tags: ["inspiration", "persistence", "achievement"]
+                },
+                {
+                    text: "Happiness is not something ready made. It comes from your own actions.",
+                    author: "Dalai Lama",
+                    tags: ["inspiration", "happiness", "action"]
+                },
+                {
+                    text: "You must be the change you wish to see in the world.",
+                    author: "Mahatma Gandhi",
+                    tags: ["inspiration", "change", "action"]
+                },
+                {
+                    text: "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+                    author: "Zig Ziglar",
+                    tags: ["inspiration", "growth", "goals"]
+                }
+            ];
+
+            // Current quote and selected category
+            let currentQuote = null;
+            let currentCategory = "all";
+            let filteredQuotes = [...quotes];
+
+            // Initialize app
+            init();
+
+            function init() {
+                // Mobile menu toggle
+                mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+                overlay.addEventListener('click', toggleMobileMenu);
+
+                // Close mobile menu when clicking on a link
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', toggleMobileMenu);
+                });
+
+                // Theme toggle
+                themeToggle.addEventListener('click', toggleTheme);
+                mobileThemeToggle.addEventListener('click', toggleTheme);
+
+                // New quote button
+                newQuoteBtn.addEventListener('click', getNewQuote);
+
+                // Tweet quote button
+                tweetQuoteBtn.addEventListener('click', tweetQuote);
+
+                // Copy quote button
+                copyQuoteBtn.addEventListener('click', copyQuote);
+
+                // Category buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        // Update active button
+                        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+
+                        // Filter quotes by category
+                        currentCategory = this.dataset.category;
+                        if (currentCategory === 'all') {
+                            filteredQuotes = [...quotes];
+                        } else {
+                            filteredQuotes = quotes.filter(quote =>
+                                quote.tags.includes(currentCategory)
+                            );
+                        }
+
+                        // Get new quote from filtered list
+                        getNewQuote();
+                    });
+                });
+
+                // Check for saved theme preference
+                if (localStorage.getItem('darkMode') === 'true') {
+                    document.body.classList.add('dark-mode');
+                }
+
+                // Get first quote
+                getNewQuote();
+            }
+
+            function toggleMobileMenu() {
+                mobileNav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+
+                // Change icon based on menu state
+                if (mobileNav.classList.contains('active')) {
+                    mobileMenuToggle.innerHTML = '<i class="fas fa-times"></i>';
+                    mobileMenuToggle.setAttribute('aria-label', 'Close mobile menu');
+                } else {
+                    mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    mobileMenuToggle.setAttribute('aria-label', 'Open mobile menu');
+                }
+            }
+
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+            }
+
+            function getNewQuote() {
+                if (filteredQuotes.length === 0) {
+                    quoteText.textContent = "No quotes found in this category. Try another one!";
+                    quoteAuthor.textContent = "InspireQuote";
+                    quoteTags.innerHTML = '<span class="quote-tag">info</span>';
+                    return;
+                }
+
+                // Reset animations
+                quoteText.style.animation = 'none';
+                quoteAuthor.style.animation = 'none';
+                quoteTags.style.animation = 'none';
+
+                // Trigger reflow
+                void quoteText.offsetWidth;
+                void quoteAuthor.offsetWidth;
+                void quoteTags.offsetWidth;
+
+                // Reset animations
+                quoteText.style.animation = '';
+                quoteAuthor.style.animation = '';
+                quoteTags.style.animation = '';
+
+                // Get random quote from filtered list
+                const randomIndex = Math.floor(Math.random() * filteredQuotes.length);
+                currentQuote = filteredQuotes[randomIndex];
+
+                // Update DOM
+                quoteText.textContent = currentQuote.text;
+                quoteAuthor.textContent = currentQuote.author;
+
+                // Update tags
+                quoteTags.innerHTML = '';
+                currentQuote.tags.forEach(tag => {
+                    const tagElement = document.createElement('span');
+                    tagElement.className = 'quote-tag';
+                    tagElement.textContent = tag;
+                    quoteTags.appendChild(tagElement);
+                });
+
+                // Add fade-in animations
+                quoteText.style.animation = 'fadeIn 0.5s ease forwards';
+                quoteAuthor.style.animation = 'fadeIn 0.5s ease 0.3s forwards';
+                quoteTags.style.animation = 'fadeIn 0.5s ease 0.5s forwards';
+            }
+
+            function tweetQuote() {
+                if (!currentQuote) return;
+
+                const tweetText = `"${currentQuote.text}" - ${currentQuote.author}`;
+                const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+                window.open(tweetUrl, '_blank');
+            }
+
+            function copyQuote() {
+                if (!currentQuote) return;
+
+                const quoteToCopy = `"${currentQuote.text}" - ${currentQuote.author}`;
+                navigator.clipboard.writeText(quoteToCopy).then(() => {
+                    // Show temporary feedback
+                    const originalText = copyQuoteBtn.innerHTML;
+                    copyQuoteBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyQuoteBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

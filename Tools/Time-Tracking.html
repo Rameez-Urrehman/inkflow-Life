@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional time tracking tool to log work hours, monitor productivity, and achieve work-life balance. Simple, intuitive work hours logger for freelancers and teams.">
+    <meta name="keywords"
+        content="time tracking, work hours log, productivity tool, work timer, employee hours tracker, freelance time tracking">
+    <meta name="author" content="WorkHours Log">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="WorkHours Log | Professional Time Tracking">
+    <meta property="og:description"
+        content="Track your work hours with precision. Our professional time tracking tool helps you monitor productivity and maintain work-life balance.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:image" content="https://yourdomain.com/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://yourdomain.com/workhours-log">
+    <title>WorkHours Log | Professional Time Tracking Tool for Productivity</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --info-color: #2980b9;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --text-color: #2c3e50;
+            --bg-color: #f5f7fa;
+            --card-bg: white;
+            --footer-bg: #2c3e50;
+            --footer-text: white;
+            --navbar-height: 70px;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #5dade2;
+            --light-color: #34495e;
+            --dark-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+            --text-color: #ecf0f1;
+            --bg-color: #2c3e50;
+            --card-bg: #34495e;
+            --footer-bg: #1a252f;
+            --footer-text: #ecf0f1;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-top: var(--navbar-height);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--box-shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            height: var(--navbar-height);
+        }
+
+        .navbar-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .navbar-brand i {
+            font-size: 1.75rem;
+            color: var(--accent-color);
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .navbar-menu a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Nav Toggle */
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: rotate(30deg);
+        }
+
+        /* Main Content */
+        .container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-header i {
+            margin-right: 0.75rem;
+            color: var(--accent-color);
+            font-size: 1.25rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Time Tracking Card */
+        .clock-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .clock-status p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .clock-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 200px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .clock-in {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .clock-out {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .clock-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .current-time {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            color: var(--primary-color);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Stats Card */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item h3 {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .stat-item p {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-container h3 {
+            margin-bottom: 0.75rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #5dade2);
+            border-radius: 6px;
+            width: 0;
+            transition: width 0.5s ease-in-out;
+            position: relative;
+        }
+
+        .progress-percentage {
+            position: absolute;
+            right: 10px;
+            top: -25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            margin-top: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .step {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-divider {
+            width: 50px;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .navbar-menu {
+                position: fixed;
+                top: var(--navbar-height);
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - var(--navbar-height));
+                background-color: var(--card-bg);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .navbar-menu.active {
+                left: 0;
+            }
+
+            .navbar-menu a {
+                width: 100%;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-menu a::after {
+                display: none;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .theme-toggle {
+                margin-left: auto;
+                margin-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clock-btn {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .navbar-brand i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="../Tools.html" class="navbar-brand">
+                <i class="fas fa-clock"></i>
+                <span>WorkHours Log</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="navbar-menu" id="navbar-menu">
+                <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+                <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+                <a href="../support.html"> <i class="fas fa-headset"></i> Help</a>
+                <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Time Tracking Card -->
+            <div class="card">
+                <div class="section-header">
+                    <i class="fas fa-user-clock"></i>
+                    <h2>Time Tracking</h2>
+                </div>
+                <div class="clock-status">
+                    <p id="status-message">You are currently clocked out</p>
+                    <div class="current-time" id="current-time">00:00:00</div>
+                    <button class="clock-btn clock-in" id="clock-btn">Clock In</button>
+                </div>
+                <div class="current-session" id="current-session">
+                    <!-- Current session info will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="card">
+                <div class="section-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2>Work Hours</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>Today</h3>
+                        <p id="today-hours">0h 0m</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>This Week</h3>
+                        <p id="week-hours">0h 0m</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Total Hours</h3>
+                        <p id="total-hours">0h 0m</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Current Streak</h3>
+                        <p id="current-streak">0 days</p>
+                    </div>
+                </div>
+
+                <!-- Weekly Progress Bar -->
+                <div class="progress-container">
+                    <h3>Weekly Goal Progress (40 hours)</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="weekly-progress">
+                            <span class="progress-percentage" id="progress-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="card how-it-works">
+                <div class="section-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h2>How It Works</h2>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Clock In</h3>
+                        <p>Click the "Clock In" button when you start your work session. The system will record your
+                            start time.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Work</h3>
+                        <p>Focus on your work. The system tracks your time automatically in the background.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Clock Out</h3>
+                        <p>When you finish working, click "Clock Out" to end your session. Your hours will be calculated
+                            and saved.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Track Progress</h3>
+                        <p>View your daily, weekly, and total hours worked. Monitor your progress toward weekly goals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="../disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                <a href="../cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="copyright">
+                &copy; <span id="current-year"></span> WorkHours Log. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile navbar toggle functionality
+            const navbarToggle = document.getElementById('navbar-toggle');
+            const navbarMenu = document.getElementById('navbar-menu');
+
+            navbarToggle.addEventListener('click', function () {
+                navbarMenu.classList.toggle('active');
+                // Change icon based on menu state
+                const icon = navbarToggle.querySelector('i');
+                if (navbarMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking on a link (for single page applications)
+            const navLinks = document.querySelectorAll('.navbar-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarMenu.classList.remove('active');
+                    navbarToggle.querySelector('i').classList.remove('fa-times');
+                    navbarToggle.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // Dark mode toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const currentTheme = localStorage.getItem('theme');
+
+            // Check for saved theme or preferred scheme
+            if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function () {
+                const currentTheme = document.body.getAttribute('data-theme');
+                if (currentTheme === 'light') {
+                    document.body.setAttribute('data-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.setAttribute('data-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Update current time
+            function updateCurrentTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('current-time').textContent = timeString;
+            }
+            setInterval(updateCurrentTime, 1000);
+            updateCurrentTime();
+
+            // Clock in/out functionality
+            const clockBtn = document.getElementById('clock-btn');
+            const statusMessage = document.getElementById('status-message');
+            const currentSessionDiv = document.getElementById('current-session');
+            let isClockedIn = false;
+            let clockInTime = null;
+            let todayHours = 0;
+            let weekHours = 0;
+            let totalHours = 0;
+            let currentStreak = 0;
+
+            // Load data from localStorage if available
+            if (localStorage.getItem('workHoursData')) {
+                const data = JSON.parse(localStorage.getItem('workHoursData'));
+                todayHours = data.todayHours || 0;
+                weekHours = data.weekHours || 0;
+                totalHours = data.totalHours || 0;
+                currentStreak = data.currentStreak || 0;
+                updateStats();
+            }
+
+            clockBtn.addEventListener('click', function () {
+                if (isClockedIn) {
+                    // Clock out
+                    const now = new Date();
+                    const timeWorked = (now - clockInTime) / (1000 * 60 * 60); // in hours
+
+                    // Update hours
+                    todayHours += timeWorked;
+                    weekHours += timeWorked;
+                    totalHours += timeWorked;
+
+                    // Update UI
+                    statusMessage.textContent = "You are currently clocked out";
+                    clockBtn.textContent = "Clock In";
+                    clockBtn.className = "clock-btn clock-in";
+                    clockBtn.classList.remove('pulse');
+                    currentSessionDiv.innerHTML = `
+                        <div style="margin-top: 1.5rem; background: var(--light-color); padding: 1rem; border-radius: var(--border-radius);">
+                            <p style="font-weight: 500; color: var(--primary-color);">Last Work Session</p>
+                            <p><i class="far fa-clock" style="color: var(--accent-color);"></i> ${formatTime(clockInTime)} - ${formatTime(now)}</p>
+                            <p><i class="fas fa-hourglass-half" style="color: var(--accent-color);"></i> Duration: ${formatHours(timeWorked)}</p>
+                        </div>
+                    `;
+
+                    // Reset clock in time
+                    clockInTime = null;
+
+                    // Check if this continues a streak
+                    checkStreak();
+                } else {
+                    // Clock in
+                    clockInTime = new Date();
+                    statusMessage.textContent = "You are currently clocked in";
+                    clockBtn.textContent = "Clock Out";
+                    clockBtn.className = "clock-btn clock-out pulse";
+                    currentSessionDiv.innerHTML = `
+                        <div style="margin-top: 1.5rem; background: var(--light-color); padding: 1rem; border-radius: var(--border-radius);">
+                            <p style="font-weight: 500; color: var(--primary-color);">Current Session</p>
+                            <p><i class="far fa-clock" style="color: var(--accent-color);"></i> Clocked in at: ${formatTime(clockInTime)}</p>
+                        </div>
+                    `;
+                }
+
+                isClockedIn = !isClockedIn;
+                updateStats();
+                saveData();
+            });
+
+            // Helper functions
+            function formatTime(date) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function formatHours(hours) {
+                const h = Math.floor(hours);
+                const m = Math.floor((hours - h) * 60);
+                return `${h}h ${m}m`;
+            }
+
+            function updateStats() {
+                document.getElementById('today-hours').textContent = formatHours(todayHours);
+                document.getElementById('week-hours').textContent = formatHours(weekHours);
+                document.getElementById('total-hours').textContent = formatHours(totalHours);
+                document.getElementById('current-streak').textContent = `${currentStreak} days`;
+
+                // Update progress bar
+                const weeklyProgress = Math.min((weekHours / 40) * 100, 100);
+                const progressFill = document.getElementById('weekly-progress');
+                progressFill.style.width = `${weeklyProgress}%`;
+                document.getElementById('progress-percentage').textContent = `${Math.round(weeklyProgress)}%`;
+            }
+
+            function checkStreak() {
+                // In a real app, we'd check the actual calendar dates
+                // For this demo, we'll just randomly increase the streak sometimes
+                if (Math.random() > 0.3) {
+                    currentStreak++;
+                } else {
+                    currentStreak = 0;
+                }
+            }
+
+            function saveData() {
+                const data = {
+                    todayHours,
+                    weekHours,
+                    totalHours,
+                    currentStreak
+                };
+                localStorage.setItem('workHoursData', JSON.stringify(data));
+            }
+
+            // Simulate some initial data for demo purposes
+            if (todayHours === 0 && weekHours === 0 && totalHours === 0) {
+                todayHours = 4.5;
+                weekHours = 22.75;
+                totalHours = 148.25;
+                currentStreak = 5;
+                updateStats();
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

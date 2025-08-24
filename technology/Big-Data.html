@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data Technology Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4fc3f7;
+            --dark: #0a1128;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links i {
+            margin-right: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile menu toggle */
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .data-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .data-visualization {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-node {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .data-connection {
+            position: absolute;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.3);
+            transform-origin: left center;
+            animation: glow 2s infinite alternate;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        /* Tech Logos */
+        .tech-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-logo {
+            height: 40px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .tech-logo:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p:first-child {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer p:last-child {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1000px) translateX(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            /* Mobile navbar */
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: left 0.3s ease;
+            }
+
+            .navbar-links.active {
+                left: 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <div class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="data-particles" id="particles"></div>
+        <div class="header-content">
+            <h1>Big Data Technology Trends 2024</h1>
+            <p class="subtitle">Harnessing massive datasets to drive innovation and insights across industries</p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section id="intro">
+            <h2>The Data Revolution</h2>
+            <p>Big Data technologies are transforming how organizations collect, process, and analyze information at
+                unprecedented scales. In 2024, these technologies are becoming more powerful, accessible, and essential
+                for business success.</p>
+            <p>From real-time analytics to AI-driven data processing, the latest trends are enabling organizations to
+                extract valuable insights from increasingly complex and voluminous data sources.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="stat-value" id="marketSize">$274B</div>
+                    <p>Big Data Market Size</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-database"></i></div>
+                    <div class="stat-value" id="dataGrowth">175ZB</div>
+                    <p>Global Data Volume</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-cloud"></i></div>
+                    <div class="stat-value" id="cloudAdoption">83%</div>
+                    <p>Cloud Data Adoption</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="stat-value" id="edgeGrowth">65%</div>
+                    <p>Edge Computing Growth</p>
+                </div>
+            </div>
+
+            <div class="tech-logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apache_Spark_logo.svg/1200px-Apache_Spark_logo.svg.png"
+                    alt="Apache Spark" class="tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Apache_Hadoop_logo.svg/1200px-Apache_Hadoop_logo.svg.png"
+                    alt="Hadoop" class="tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/1200px-Postgresql_elephant.svg.png"
+                    alt="PostgreSQL" class="tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/MongoDB_Logo.svg/1200px-MongoDB_Logo.svg.png"
+                    alt="MongoDB" class="tech-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Apache_kafka.svg/1200px-Apache_kafka.svg.png"
+                    alt="Kafka" class="tech-logo">
+            </div>
+        </section>
+
+        <section id="applications">
+            <h2>Key Trends in Big Data</h2>
+            <p>The big data landscape is evolving rapidly. Here are the most significant trends shaping 2024:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Stream processing technologies enabling instant insights from live data streams with sub-second
+                        latency, transforming decision-making processes.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Data Lakes</h3>
+                    <p>Unified repositories that allow organizations to store all structured and unstructured data at
+                        any scale, with advanced governance capabilities.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI-powered Data Processing</h3>
+                    <p>Machine learning automating data preparation, quality checks, and feature engineering to
+                        accelerate analytics pipelines.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>Big Data Evolution</h2>
+            <p>The journey of big data technologies has transformed how we handle information:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2000s</div>
+                        <p>The emergence of distributed computing frameworks like Hadoop enables processing of large
+                            datasets across clusters of computers.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2010</div>
+                        <p>Apache Spark introduces in-memory processing, significantly accelerating big data analytics
+                            compared to disk-based systems.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2015</div>
+                        <p>Cloud providers launch managed big data services, making the technology accessible to
+                            organizations without large infrastructure.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020</div>
+                        <p>Real-time stream processing becomes mainstream with technologies like Kafka and Flink
+                            handling millions of events per second.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024</div>
+                        <p>Convergence of big data and AI creates intelligent data platforms that automate much of the
+                            analytics workflow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future">
+            <h2>Future Directions</h2>
+            <p>As we look ahead, big data technologies continue to evolve in exciting ways:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Edge Analytics</h3>
+                    <p>Processing data at the source to reduce latency and bandwidth, enabling real-time insights from
+                        IoT devices and sensors.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Data Governance</h3>
+                    <p>Advanced tools for ensuring data quality, lineage, and compliance with increasing regulatory
+                        requirements.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Serverless Architectures</h3>
+                    <p>Event-driven data processing that automatically scales with workload, reducing infrastructure
+                        management overhead.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <script>
+        // Create floating particles in header
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                // Random animation duration and delay
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create data network visualization
+        function createDataNetwork() {
+            const container = document.createElement('div');
+            container.className = 'data-visualization';
+            document.getElementById('intro').appendChild(container);
+
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+
+            // Create nodes
+            const nodeCount = 15;
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.classList.add('data-node');
+
+                // Random position
+                const xPos = Math.random() * width;
+                const yPos = Math.random() * height;
+
+                node.style.left = `${xPos}px`;
+                node.style.top = `${yPos}px`;
+
+                // Random animation delay
+                node.style.animationDelay = `${Math.random() * 2}s`;
+
+                container.appendChild(node);
+
+                // Create connections to other nodes
+                for (let j = 0; j < 2; j++) {
+                    const targetX = Math.random() * width;
+                    const targetY = Math.random() * height;
+
+                    const angle = Math.atan2(targetY - yPos, targetX - xPos);
+                    const length = Math.sqrt(Math.pow(targetX - xPos, 2) + Math.pow(targetY - yPos, 2));
+
+                    const conn = document.createElement('div');
+                    conn.classList.add('data-connection');
+                    conn.style.width = `${length}px`;
+                    conn.style.left = `${xPos}px`;
+                    conn.style.top = `${yPos}px`;
+                    conn.style.transform = `rotate(${angle}rad)`;
+
+                    // Random animation properties
+                    conn.style.animationDuration = `${Math.random() * 2 + 1}s`;
+                    conn.style.animationDelay = `${Math.random() * 1}s`;
+
+                    container.appendChild(conn);
+                }
+            }
+        }
+
+        // Animate stats counting up
+        function animateStats() {
+            const stats = [
+                { id: 'marketSize', target: 274, suffix: 'B' },
+                { id: 'dataGrowth', target: 175, suffix: 'ZB' },
+                { id: 'cloudAdoption', target: 83, suffix: '%' },
+                { id: 'edgeGrowth', target: 65, suffix: '%' }
+            ];
+
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                let current = 0;
+                const increment = stat.target / 50;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current) + stat.suffix;
+                }, 20);
+            });
+        }
+
+        // Scroll animation for sections
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('section');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        if (entry.target.id === 'intro') {
+                            animateStats();
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Animate timeline items sequentially
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobile-menu');
+            const menu = document.getElementById('nav-links');
+
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+                // Change icon from bars to X when active
+                const icon = toggle.querySelector('i');
+                if (menu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking on a link
+            const navLinks = menu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                    const icon = toggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createDataNetwork();
+            animateOnScroll();
+            setupMobileMenu();
+
+            // Make back to top button visible
+            const backToTop = document.querySelector('.fabs');
+            backToTop.classList.add('visible');
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

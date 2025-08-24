@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Management Guide | Financial Wellness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2a9d8f;
+            --secondary-color: #e9c46a;
+            --dark-color: #264653;
+            --light-color: #f8f9fa;
+            --danger-color: #e76f51;
+            --warning-color: #f4a261;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Enhanced Navigation */
+        .navbar {
+            background-color: var(--dark-color);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .navbar-logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .navbar-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Navigation */
+        .navbar-toggler {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .navbar-toggler:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--dark-color), var(--primary-color));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .blog-post:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .blog-post:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .blog-post:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .blog-post:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Calculator Styles */
+        .wealth-calculator {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(42, 157, 143, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #21867a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0b758;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Results Section */
+        .results-container {
+            background-color: rgba(42, 157, 143, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--primary-color);
+            display: none;
+        }
+
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 600;
+        }
+
+        .positive {
+            color: var(--primary-color);
+        }
+
+        .negative {
+            color: var(--danger-color);
+        }
+
+        /* Wealth Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        /* Highlight Box */
+        .highlight {
+            background: linear-gradient(to right, rgba(42, 157, 143, 0.1), rgba(233, 196, 106, 0.1));
+            padding: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Tips List */
+        .tips-list {
+            margin: 1.5rem 0;
+        }
+
+        .tip-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tip-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Enhanced Chart Container */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin: 2.5rem 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-content p {
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .footer-links i {
+            margin-right: 0.5rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+            border: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+                transform: translateY(-150%);
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+            }
+
+            .navbar-links a {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .navbar-toggler {
+                display: block;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile-specific chart adjustments */
+            .chart-container {
+                height: auto;
+                min-height: 300px;
+                aspect-ratio: 1 / 0.7;
+            }
+
+            /* Adjust chart margins for mobile */
+            .chart-holder {
+                padding: 1rem;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .page-header {
+                padding: 3rem 0;
+            }
+
+            .blog-post {
+                padding: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .result-item {
+                flex-direction: column;
+            }
+
+            .result-label,
+            .result-value {
+                width: 100%;
+            }
+
+            .result-value {
+                margin-top: 0.3rem;
+            }
+
+            .chart-container {
+                min-height: 250px;
+                aspect-ratio: 1 / 0.8;
+            }
+
+            /* Force horizontal scrolling for very wide charts */
+            .chart-scroll-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Finance & Investing.html" class="navbar-logo">
+            <i class="fas fa-piggy-bank"></i>WealthWise
+        </a>
+        <button class="navbar-toggler" id="navbarToggler">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-links" id="navbarLinks">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Comprehensive Wealth Management Guide</h1>
+            <p class="subtitle">Build, protect, and grow your wealth with our expert strategies and tools</p>
+        </div>
+    </header>
+
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="container">
+            <!-- Calculator Section -->
+            <article class="blog-post">
+                <h2>Wealth Assessment Calculator</h2>
+                <p>Evaluate your current financial position and discover opportunities for growth with our comprehensive
+                    wealth calculator.
+                </p>
+
+                <div class="wealth-calculator">
+                    <div class="calculator-grid">
+                        <div>
+                            <div class="calculator-section">
+                                <h3 class="calculator-title">Assets</h3>
+                                <div class="form-group">
+                                    <label for="liquid-assets">Liquid Assets (Cash, Savings)</label>
+                                    <input type="number" id="liquid-assets" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="investment-assets">Investment Assets</label>
+                                    <input type="number" id="investment-assets" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="real-estate">Real Estate Equity</label>
+                                    <input type="number" id="real-estate" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="business-value">Business Value</label>
+                                    <input type="number" id="business-value" placeholder="Enter amount">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="calculator-section">
+                                <h3 class="calculator-title">Liabilities</h3>
+                                <div class="form-group">
+                                    <label for="mortgages">Mortgages</label>
+                                    <input type="number" id="mortgages" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="loans">Other Loans</label>
+                                    <input type="number" id="loans" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="credit-cards">Credit Card Debt</label>
+                                    <input type="number" id="credit-cards" placeholder="Enter amount">
+                                </div>
+                            </div>
+
+                            <div class="calculator-section">
+                                <h3 class="calculator-title">Financial Goals</h3>
+                                <div class="form-group">
+                                    <label for="annual-income">Annual Income</label>
+                                    <input type="number" id="annual-income" placeholder="Enter amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="financial-goal">Financial Goal Amount</label>
+                                    <input type="number" id="financial-goal" placeholder="Enter target amount">
+                                </div>
+                                <div class="form-group">
+                                    <label for="time-horizon">Time Horizon (Years)</label>
+                                    <input type="number" id="time-horizon" placeholder="Enter years">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="calculateWealth()">Calculate Wealth</button>
+                        <button class="btn btn-secondary" onclick="resetCalculator()">Reset</button>
+                    </div>
+
+                    <div class="results-container" id="results">
+                        <h3 class="results-title">Your Wealth Assessment</h3>
+                        <div class="result-item">
+                            <span class="result-label">Net Worth:</span>
+                            <span class="result-value" id="net-worth">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Asset Allocation:</span>
+                            <span class="result-value" id="asset-allocation">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Debt-to-Asset Ratio:</span>
+                            <span class="result-value" id="debt-ratio">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Projected Goal Achievement:</span>
+                            <span class="result-value" id="goal-projection">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Recommended Strategy:</span>
+                            <span class="result-value" id="recommended-strategy">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Risk Profile:</span>
+                            <span class="result-value" id="risk-profile">-</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Strategies Section -->
+            <article class="blog-post">
+                <h2>Key Wealth Management Strategies</h2>
+                <p>Implement these proven strategies to build and protect your wealth effectively:</p>
+
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="category-title">Asset Allocation</h3>
+                        <p>Diversify across stocks, bonds, real estate, and alternative investments based on your risk
+                            tolerance and goals.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="category-title">Risk Management</h3>
+                        <p>Protect your assets with appropriate insurance coverage and hedging strategies against market
+                            volatility.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3 class="category-title">Tax Efficiency</h3>
+                        <p>Structure investments and income streams to minimize tax liabilities through strategic
+                            planning.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="category-title">Growth Investing</h3>
+                        <p>Focus on assets with potential for long-term appreciation while managing risk appropriately.
+                        </p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3 class="category-title">Real Estate</h3>
+                        <p>Build equity through property investments that generate income and appreciate over time.</p>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-chess"></i>
+                        </div>
+                        <h3 class="category-title">Estate Planning</h3>
+                        <p>Ensure your wealth transfers according to your wishes with proper legal structures.</p>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <p><strong>Wealth Principle:</strong> The most successful investors focus on long-term growth rather
+                        than short-term gains. Time in the market beats timing the market.</p>
+                </div>
+            </article>
+
+            <!-- Investment Vehicles Section -->
+            <article class="blog-post">
+                <h2>Investment Vehicles for Wealth Building</h2>
+                <p>Compare different investment options to find what works best for your financial situation:</p>
+
+                <div class="chart-container" id="investmentChart">
+                    <!-- Chart will be rendered by JavaScript -->
+                </div>
+
+                <h3>1. Stocks & Equities</h3>
+                <p>Ownership in companies with potential for capital appreciation and dividends. Higher risk but
+                    historically strong returns over long periods.</p>
+
+                <h3>2. Bonds & Fixed Income</h3>
+                <p>Lower-risk investments that provide regular interest payments. Essential for portfolio stability and
+                    predictable income.</p>
+
+                <h3>3. Real Estate</h3>
+                <p>Tangible assets that generate rental income and appreciate over time. Provides diversification and
+                    inflation protection.</p>
+
+                <div class="highlight">
+                    <p><strong>Pro Tip:</strong> Dollar-cost averaging (investing fixed amounts regularly) reduces risk
+                        and takes emotion out of investing, leading to better long-term results.</p>
+                </div>
+            </article>
+
+            <!-- Wealth Principles Section -->
+            <article class="blog-post">
+                <h2>10 Pillars of Wealth Management</h2>
+                <p>Fundamental principles for building and maintaining lasting prosperity:</p>
+
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <p><strong>Define Clear Financial Goals</strong> - Establish specific, measurable targets with
+                            timelines to guide all financial decisions.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Live Below Your Means</strong> - The foundation of wealth accumulation is positive
+                            cash flow through disciplined spending.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Diversify Intelligently</strong> - Spread risk across uncorrelated asset classes
+                            based on your risk tolerance.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Minimize Taxes Legally</strong> - Use all available tax-advantaged accounts and
+                            strategies to maximize after-tax returns.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Protect What You Have</strong> - Appropriate insurance is crucial for wealth
+                            preservation against unforeseen events.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Plan Your Estate</strong> - Ensure your wealth transfers according to your wishes
+                            with proper legal structures.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Manage Debt Strategically</strong> - Not all debt is bad; use leverage wisely for
+                            appreciating assets at low interest rates.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Invest in Yourself</strong> - Your greatest asset is your earning potential through
+                            continuous learning and skills development.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Review Regularly</strong> - Rebalance and adjust your plan as life circumstances and
+                            market conditions change.</p>
+                    </div>
+                    <div class="tip-item">
+                        <p><strong>Seek Professional Advice</strong> - Complex wealth situations require expert guidance
+                            from qualified professionals.</p>
+                    </div>
+                </div>
+
+                <div class="chart-container" id="wealthChart">
+                    <!-- Chart will be rendered by JavaScript -->
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>Building wealth is a marathon, not a sprint. Consistent, disciplined strategies implemented over time
+                lead to lasting financial success.
+            </p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 WealthWise Financial. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+
+
+
+    <script>
+        // Enhanced JavaScript with modern features
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Navigation Toggle
+            const navbarToggler = document.getElementById('navbarToggler');
+            const navbarLinks = document.getElementById('navbarLinks');
+
+            navbarToggler.addEventListener('click', () => {
+                navbarLinks.classList.toggle('active');
+                navbarToggler.innerHTML = navbarLinks.classList.contains('active') ?
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.navbar-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        navbarLinks.classList.remove('active');
+                        navbarToggler.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                });
+            });
+
+            // Back to Top Button
+            const backToTopBtn = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Initialize animations
+            const animateOnScroll = (elements) => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = 1;
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                elements.forEach(element => {
+                    element.style.opacity = 0;
+                    element.style.transform = 'translateY(20px)';
+                    element.style.transition = 'all 0.6s ease';
+                    observer.observe(element);
+                });
+            };
+
+            animateOnScroll(document.querySelectorAll('.category-card, .tip-item'));
+
+            // Initialize charts with responsive handling
+            createResponsiveChart('investmentChart', drawInvestmentChart);
+            createResponsiveChart('wealthChart', drawWealthChart);
+        });
+
+        // Responsive chart creation function
+        function createResponsiveChart(chartId, drawFunction) {
+            const container = document.getElementById(chartId);
+            if (!container) return;
+
+            // Create canvas and container elements
+            container.innerHTML = `
+                <div class="chart-holder">
+                    <div class="chart-scroll-container">
+                        <canvas></canvas>
+                    </div>
+                </div>
+            `;
+
+            const canvas = container.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Initial draw
+            function redraw() {
+                const containerWidth = container.clientWidth;
+                const containerHeight = Math.min(containerWidth * 0.7, 450);
+
+                // Set canvas dimensions
+                canvas.width = containerWidth;
+                canvas.height = containerHeight;
+
+                // Clear and redraw
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawFunction(ctx, canvas.width, canvas.height);
+            }
+
+            // Initial draw
+            redraw();
+
+            // Redraw on window resize with debounce
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(redraw, 100);
+            });
+        }
+
+        // Investment Chart Drawing Function
+        function drawInvestmentChart(ctx, width, height) {
+            // Chart data
+            const investments = ['Stocks', 'Bonds', 'RE', 'ETFs', 'Commod', 'Cash'];
+            const returns = [9.5, 4.2, 7.8, 8.1, 5.5, 2.0];
+            const risk = [85, 30, 65, 70, 75, 5];
+
+            // Dimensions
+            const margin = { top: 30, right: 20, bottom: 50, left: 40 };
+            const chartWidth = width - margin.left - margin.right;
+            const chartHeight = height - margin.top - margin.bottom;
+
+            // Find maximum values
+            const maxReturn = Math.max(...returns);
+            const maxRisk = Math.max(...risk);
+
+            // Mobile adjustments
+            const isMobile = window.innerWidth <= 768;
+            const barWidth = isMobile ? 20 : 30;
+            const fontSize = isMobile ? 10 : 12;
+            const dotSize = isMobile ? 5 : 8;
+
+            // Draw grid lines
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+
+            // Horizontal grid
+            for (let i = 0; i <= 5; i++) {
+                const y = margin.top + (chartHeight - (i * chartHeight / 5));
+                ctx.beginPath();
+                ctx.moveTo(margin.left, y);
+                ctx.lineTo(width - margin.right, y);
+                ctx.stroke();
+
+                // Y-axis labels
+                ctx.fillStyle = '#78909c';
+                ctx.font = `${fontSize}px Arial`;
+                ctx.textAlign = 'right';
+                const value = (maxReturn * i / 5).toFixed(1) + '%';
+                ctx.fillText(value, margin.left - 5, y + 5);
+            }
+
+            // Draw bars and dots
+            const stepX = chartWidth / (investments.length - 1);
+
+            for (let i = 0; i < investments.length; i++) {
+                const x = margin.left + (i * stepX);
+                const returnY = margin.top + (chartHeight - (returns[i] / maxReturn * chartHeight));
+                const riskY = margin.top + (chartHeight - (risk[i] / maxRisk * chartHeight));
+
+                // Return bar
+                ctx.fillStyle = 'rgba(42, 157, 143, 0.7)';
+                ctx.fillRect(x - barWidth / 2, returnY, barWidth, margin.top + chartHeight - returnY);
+
+                // Risk dot
+                ctx.fillStyle = 'rgba(231, 111, 81, 0.8)';
+                ctx.beginPath();
+                ctx.arc(x, riskY, dotSize, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Investment name (shortened for mobile)
+                ctx.fillStyle = '#264653';
+                ctx.font = `${fontSize}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.fillText(investments[i], x, height - margin.bottom + 15);
+            }
+
+            // Chart title
+            ctx.fillStyle = '#264653';
+            ctx.font = `bold ${isMobile ? 14 : 16}px Arial`;
+            ctx.textAlign = 'center';
+            const title = isMobile ? 'Returns vs Risk' : 'Investment Returns vs Risk Profile';
+            ctx.fillText(title, width / 2, margin.top - 10);
+
+            // Legend
+            const legendX = width - (isMobile ? 150 : 200);
+            ctx.fillStyle = 'rgba(42, 157, 143, 0.7)';
+            ctx.fillRect(legendX, margin.top, 12, 12);
+            ctx.fillStyle = '#264653';
+            ctx.font = `${fontSize}px Arial`;
+            ctx.textAlign = 'left';
+            ctx.fillText('Returns', legendX + 15, margin.top + 10);
+
+            ctx.fillStyle = 'rgba(231, 111, 81, 0.8)';
+            ctx.beginPath();
+            ctx.arc(legendX + 6, margin.top + 25, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#264653';
+            ctx.fillText('Risk', legendX + 15, margin.top + 28);
+        }
+
+        // Wealth Chart Drawing Function
+        function drawWealthChart(ctx, width, height) {
+            // Chart data
+            const years = ['25', '30', '35', '40', '45', '50', '55', '60'];
+            const earlyStart = [50000, 120000, 220000, 350000, 520000, 750000, 1050000, 1450000];
+            const lateStart = [0, 0, 50000, 120000, 220000, 350000, 520000, 750000];
+
+            // Dimensions
+            const margin = { top: 30, right: 20, bottom: 50, left: 40 };
+            const chartWidth = width - margin.left - margin.right;
+            const chartHeight = height - margin.top - margin.bottom;
+
+            // Find maximum value
+            const maxValue = Math.max(...[...earlyStart, ...lateStart]);
+            const scaleY = chartHeight / maxValue;
+
+            // Mobile adjustments
+            const isMobile = window.innerWidth <= 768;
+            const fontSize = isMobile ? 10 : 12;
+            const lineWidth = isMobile ? 2 : 3;
+            const dotSize = isMobile ? 4 : 6;
+
+            // Draw grid lines
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+
+            // Horizontal grid
+            for (let i = 0; i <= 5; i++) {
+                const y = margin.top + (chartHeight - (i * chartHeight / 5));
+                ctx.beginPath();
+                ctx.moveTo(margin.left, y);
+                ctx.lineTo(width - margin.right, y);
+                ctx.stroke();
+
+                // Y-axis labels
+                ctx.fillStyle = '#78909c';
+                ctx.font = `${fontSize}px Arial`;
+                ctx.textAlign = 'right';
+                const value = '$' + Math.round((i * maxValue / 5) / 1000) + 'K';
+                ctx.fillText(value, margin.left - 5, y + 5);
+            }
+
+            // Draw lines
+            const stepX = chartWidth / (years.length - 1);
+
+            // Early start line
+            ctx.strokeStyle = 'rgba(42, 157, 143, 0.8)';
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+
+            for (let i = 0; i < years.length; i++) {
+                const x = margin.left + (i * stepX);
+                const y = margin.top + (chartHeight - (earlyStart[i] * scaleY));
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+
+                // Draw data points
+                ctx.fillStyle = 'rgba(42, 157, 143, 0.8)';
+                ctx.beginPath();
+                ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.stroke();
+
+            // Late start line
+            ctx.strokeStyle = 'rgba(231, 111, 81, 0.8)';
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+
+            for (let i = 0; i < years.length; i++) {
+                const x = margin.left + (i * stepX);
+                const y = margin.top + (chartHeight - (lateStart[i] * scaleY));
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+
+                // Draw data points
+                ctx.fillStyle = 'rgba(231, 111, 81, 0.8)';
+                ctx.beginPath();
+                ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.stroke();
+
+            // X-axis labels
+            ctx.fillStyle = '#78909c';
+            ctx.font = `${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+
+            for (let i = 0; i < years.length; i++) {
+                const x = margin.left + (i * stepX);
+                ctx.fillText(years[i], x, height - margin.bottom + 15);
+            }
+
+            // Chart title
+            ctx.fillStyle = '#264653';
+            ctx.font = `bold ${isMobile ? 14 : 16}px Arial`;
+            ctx.textAlign = 'center';
+            const title = isMobile ? 'Wealth Accumulation' : 'The Power of Starting Early: Projected Wealth Accumulation';
+            ctx.fillText(title, width / 2, margin.top - 10);
+
+            // X-axis label
+            ctx.fillStyle = '#78909c';
+            ctx.font = `${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('Age', width / 2, height - margin.bottom + 30);
+
+            // Legend
+            const legendX = width - (isMobile ? 150 : 200);
+            ctx.fillStyle = 'rgba(42, 157, 143, 0.8)';
+            ctx.fillRect(legendX, margin.top, 12, 12);
+            ctx.fillStyle = '#264653';
+            ctx.font = `${fontSize}px Arial`;
+            ctx.textAlign = 'left';
+            ctx.fillText('Start at 25', legendX + 15, margin.top + 10);
+
+            ctx.fillStyle = 'rgba(231, 111, 81, 0.8)';
+            ctx.fillRect(legendX, margin.top + 20, 12, 12);
+            ctx.fillStyle = '#264653';
+            ctx.fillText('Start at 35', legendX + 15, margin.top + 28);
+        }
+
+        // Wealth Calculator Functions
+        function calculateWealth() {
+            // Get input values with fallback to 0
+            const getValue = id => parseFloat(document.getElementById(id).value) || 0;
+
+            const liquidAssets = getValue('liquid-assets');
+            const investmentAssets = getValue('investment-assets');
+            const realEstate = getValue('real-estate');
+            const businessValue = getValue('business-value');
+            const mortgages = getValue('mortgages');
+            const loans = getValue('loans');
+            const creditCards = getValue('credit-cards');
+            const annualIncome = getValue('annual-income');
+            const financialGoal = getValue('financial-goal');
+            const timeHorizon = getValue('time-horizon');
+
+            // Calculations
+            const totalAssets = liquidAssets + investmentAssets + realEstate + businessValue;
+            const totalLiabilities = mortgages + loans + creditCards;
+            const netWorth = totalAssets - totalLiabilities;
+
+            // Asset allocation percentages
+            const calculatePercentage = (value) => totalAssets > 0 ? (value / totalAssets * 100).toFixed(1) : 0;
+            const liquidPercent = calculatePercentage(liquidAssets);
+            const investmentPercent = calculatePercentage(investmentAssets);
+            const realEstatePercent = calculatePercentage(realEstate);
+            const businessPercent = calculatePercentage(businessValue);
+
+            // Debt ratio
+            const debtRatio = totalAssets > 0 ? (totalLiabilities / totalAssets * 100).toFixed(1) : 0;
+
+            // Goal projection
+            let goalProjection = "Not enough data";
+            let recommendedStrategy = "Basic wealth building";
+            let riskProfile = "Moderate";
+
+            if (annualIncome > 0 && timeHorizon > 0) {
+                const annualSavingsPotential = annualIncome * 0.2; // Assuming 20% savings rate
+                const investmentGrowth = Math.pow(1.07, timeHorizon); // 7% annual return
+                const projectedWealth = netWorth * investmentGrowth + annualSavingsPotential * ((investmentGrowth - 1) / 0.07);
+
+                if (financialGoal > 0) {
+                    const percentage = (projectedWealth / financialGoal * 100).toFixed(0);
+                    goalProjection = `${percentage}% of goal`;
+
+                    // Determine strategy based on projection
+                    if (percentage < 75) {
+                        recommendedStrategy = "Aggressive growth strategy";
+                        riskProfile = "High";
+                    } else if (percentage < 100) {
+                        recommendedStrategy = "Balanced growth strategy";
+                        riskProfile = "Moderate";
+                    } else {
+                        recommendedStrategy = "Wealth preservation strategy";
+                        riskProfile = "Conservative";
+                    }
+                } else {
+                    goalProjection = `$${Math.round(projectedWealth / 1000)}K projected`;
+                }
+            }
+
+            // Format results
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD',
+                    maximumFractionDigits: 0
+                }).format(amount);
+            };
+
+            // Display results
+            document.getElementById('net-worth').textContent = formatCurrency(netWorth);
+            document.getElementById('asset-allocation').textContent =
+                `Cash: ${liquidPercent}% | Investments: ${investmentPercent}% | Real Estate: ${realEstatePercent}% | Business: ${businessPercent}%`;
+            document.getElementById('debt-ratio').textContent = `${debtRatio}%`;
+            document.getElementById('goal-projection').textContent = goalProjection;
+            document.getElementById('recommended-strategy').textContent = recommendedStrategy;
+            document.getElementById('risk-profile').textContent = riskProfile;
+
+            // Color coding for debt ratio
+            const debtRatioElement = document.getElementById('debt-ratio');
+            if (parseFloat(debtRatio) > 30) {
+                debtRatioElement.classList.add('negative');
+                debtRatioElement.classList.remove('positive');
+            } else {
+                debtRatioElement.classList.add('positive');
+                debtRatioElement.classList.remove('negative');
+            }
+
+            // Show results with animation
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.classList.add('show');
+
+            // Smooth scroll to results
+            setTimeout(() => {
+                resultsContainer.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 300);
+        }
+
+        function resetCalculator() {
+            // Clear all input fields
+            document.querySelectorAll('#wealth-calculator input[type="number"]').forEach(input => {
+                input.value = '';
+            });
+
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+        }
+    </script>
+
+
+
+
+</body>
+
+</html>

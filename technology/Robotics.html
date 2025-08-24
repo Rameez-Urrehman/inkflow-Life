@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotics Technology Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --secondary: #4a42e8;
+            --accent: #f72585;
+            --dark: #1e1e2c;
+            --light: #f8f9fa;
+            --industrial: #f59e0b;
+            --service: #10b981;
+            --medical: #8b5cf6;
+            --ai: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links i {
+            margin-right: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile menu toggle */
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .robot-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .robot-visualization {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .robot-arm {
+            position: absolute;
+            width: 30px;
+            height: 100px;
+            background-color: var(--accent);
+            border-radius: 15px;
+            animation: moveArm 4s infinite ease-in-out;
+            transform-origin: top center;
+        }
+
+        .robot-joint {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p:first-child {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer p:last-child {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Stats section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card.industrial {
+            border-top-color: var(--industrial);
+        }
+
+        .stat-card.service {
+            border-top-color: var(--service);
+        }
+
+        .stat-card.medical {
+            border-top-color: var(--medical);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stat-card.industrial .stat-icon {
+            color: var(--industrial);
+        }
+
+        .stat-card.service .stat-icon {
+            color: var(--service);
+        }
+
+        .stat-card.medical .stat-icon {
+            color: var(--medical);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .stat-card.industrial .stat-value {
+            color: var(--industrial);
+        }
+
+        .stat-card.service .stat-value {
+            color: var(--service);
+        }
+
+        .stat-card.medical .stat-value {
+            color: var(--medical);
+        }
+
+        /* Company logos */
+        .company-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .company-logo {
+            height: 40px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .company-logo:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Highlight section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1000px) translateX(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes moveArm {
+            0%, 100% {
+                transform: rotate(-30deg);
+            }
+            50% {
+                transform: rotate(30deg);
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            /* Mobile navbar */
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: left 0.3s ease;
+            }
+
+            .navbar-links.active {
+                left: 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <div class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="robot-particles" id="particles"></div>
+        <div class="header-content">
+            <h1><i class="fas fa-robot"></i> Robotics Technology 2024</h1>
+            <p class="subtitle">Intelligent machines transforming industries and daily life</p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section id="intro">
+            <h2>The Robotics Revolution</h2>
+            <p>Robotics technology is advancing at an unprecedented pace, with intelligent machines becoming increasingly integrated into our workplaces, homes, and daily lives. From manufacturing to healthcare, logistics to personal assistance, robots are transforming how we live and work.</p>
+            <p>Modern robotics combines mechanical engineering, artificial intelligence, and advanced sensors to create machines that can perceive, learn, and interact with their environments in sophisticated ways.</p>
+
+            <div class="robot-visualization" id="robotScene">
+                <!-- Robot visualization will be added here with JavaScript -->
+            </div>
+        </section>
+
+        <section id="market">
+            <h2>Robotics Market Overview</h2>
+            <p>The global robotics market is experiencing explosive growth across multiple sectors. Here are some key statistics:</p>
+
+            <div class="stats-grid">
+                <div class="stat-card industrial">
+                    <div class="stat-icon"><i class="fas fa-industry"></i></div>
+                    <div class="stat-value" id="marketSize">0</div>
+                    <p>Market Size (2024)</p>
+                </div>
+
+                <div class="stat-card service">
+                    <div class="stat-icon"><i class="fas fa-concierge-bell"></i></div>
+                    <div class="stat-value" id="serviceGrowth">0</div>
+                    <p>Service Robot Growth</p>
+                </div>
+
+                <div class="stat-card medical">
+                    <div class="stat-icon"><i class="fas fa-briefcase-medical"></i></div>
+                    <div class="stat-value" id="surgicalRobots">0</div>
+                    <p>Surgical Robots Installed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                    <div class="stat-value" id="installedBase">0</div>
+                    <p>Industrial Robots Installed</p>
+                </div>
+            </div>
+
+            <div class="company-logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fanuc_logo.svg/1200px-Fanuc_logo.svg.png" alt="Fanuc" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/ABB_logo.svg/1200px-ABB_logo.svg.png" alt="ABB" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/KUKA_logo.svg/1200px-KUKA_logo.svg.png" alt="KUKA" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Boston_Dynamics_logo.svg/1200px-Boston_Dynamics_logo.svg.png" alt="Boston Dynamics" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Intuitive_Surgical_logo.svg/1200px-Intuitive_Surgical_logo.svg.png" alt="Intuitive Surgical" class="company-logo">
+            </div>
+        </section>
+
+        <section id="applications">
+            <h2>Key Robotics Applications</h2>
+            <p>Robotics technology is being applied across diverse industries, creating new possibilities and efficiencies:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Industrial Automation</h3>
+                    <p>Advanced robotic arms and autonomous mobile robots are revolutionizing manufacturing, increasing precision and productivity while reducing costs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-medkit"></i></div>
+                    <h3>Medical Robotics</h3>
+                    <p>Surgical robots enable minimally invasive procedures with superhuman precision, while rehabilitation robots assist in patient therapy.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-home"></i></div>
+                    <h3>Service Robots</h3>
+                    <p>From domestic cleaning to elderly care, service robots are becoming increasingly common in homes and businesses worldwide.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>Robotics Evolution Timeline</h2>
+            <p>The development of robotics has been marked by significant milestones. Here's how the technology has progressed:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1954</div>
+                        <p>George Devol invents the first programmable robot, Unimate, laying the foundation for industrial robotics.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1961</div>
+                        <p>First industrial robot installed at a General Motors plant, handling hot pieces of metal from a die-casting machine.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1985</div>
+                        <p>The PUMA 560 robotic surgical arm assists in a neurosurgical biopsy, marking the beginning of medical robotics.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2000</div>
+                        <p>Honda introduces ASIMO, one of the first advanced humanoid robots capable of walking and interacting with humans.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2012</div>
+                        <p>First robotic exoskeleton receives FDA approval, helping paralyzed patients walk again.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020s</div>
+                        <p>AI-powered robots with advanced computer vision and machine learning capabilities become commercially available across industries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="highlight-section">
+            <div class="highlight-content">
+                <h2 class="highlight-title">The Future of Robotics</h2>
+                <p class="highlight-subtitle">How intelligent machines will transform manufacturing, healthcare, and daily life in the coming decade</p>
+            </div>
+        </div>
+
+        <section id="future">
+            <h2>Emerging Robotics Trends</h2>
+            <p>As we look to the future, several key trends are shaping the evolution of robotics technology:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3>Collaborative Robots</h3>
+                    <p>Cobots designed to work safely alongside humans in shared workspaces, combining human flexibility with robotic precision.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI-Powered Robotics</h3>
+                    <p>Machine learning enables robots to adapt to new tasks and environments without explicit programming.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Soft Robotics</h3>
+                    <p>Flexible, compliant robots inspired by biological systems that can safely interact with fragile objects and humans.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2>Robotics Challenges</h2>
+            <p>While robotics offers tremendous potential, several challenges must be addressed:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Safety Standards</h3>
+                    <p>Developing protocols for human-robot interaction and ensuring fail-safe operation in all conditions.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Ethical Considerations</h3>
+                    <p>Addressing job displacement, decision-making autonomy, and the moral implications of robotic systems.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Cybersecurity</h3>
+                    <p>Protecting robotic systems from hacking and ensuring data privacy in an increasingly connected world.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <script>
+        // Create floating particles in header
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                // Random animation duration and delay
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create robot visualization
+        function createRobotVisualization() {
+            const container = document.getElementById('robotScene');
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+
+            // Create robot base
+            const base = document.createElement('div');
+            base.style.position = 'absolute';
+            base.style.width = '100px';
+            base.style.height = '30px';
+            base.style.backgroundColor = 'var(--accent)';
+            base.style.borderRadius = '15px';
+            base.style.bottom = '50px';
+            base.style.left = '50%';
+            base.style.transform = 'translateX(-50%)';
+            container.appendChild(base);
+
+            // Create robot arm segments
+            const armSegments = 3;
+            let prevSegment = base;
+            
+            for (let i = 0; i < armSegments; i++) {
+                const segment = document.createElement('div');
+                segment.classList.add('robot-arm');
+                segment.style.bottom = `${50 + (i * 100)}px`;
+                segment.style.left = '50%';
+                segment.style.transform = 'translateX(-50%) rotate(0deg)';
+                segment.style.animationDelay = `${i * 0.5}s`;
+                container.appendChild(segment);
+                
+                const joint = document.createElement('div');
+                joint.classList.add('robot-joint');
+                joint.style.bottom = `${50 + (i * 100)}px`;
+                joint.style.left = '50%';
+                joint.style.transform = 'translate(-50%, 50%)';
+                container.appendChild(joint);
+            }
+        }
+
+        // Animate statistics counting up
+        function animateStats() {
+            const marketSize = document.getElementById('marketSize');
+            const serviceGrowth = document.getElementById('serviceGrowth');
+            const surgicalRobots = document.getElementById('surgicalRobots');
+            const installedBase = document.getElementById('installedBase');
+
+            animateValue(marketSize, 0, 147, 2000); // $147 billion
+            animateValue(serviceGrowth, 0, 32, 2000); // 32% CAGR
+            animateValue(surgicalRobots, 0, 8500, 2000); // 8,500 units
+            animateValue(installedBase, 0, 3.5, 2000); // 3.5 million
+        }
+
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                let value;
+                
+                if (element === document.getElementById('installedBase')) {
+                    value = (progress * (end - start) + start).toFixed(1);
+                    element.innerHTML = value + "M";
+                } else if (element === document.getElementById('serviceGrowth')) {
+                    value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = value + "%";
+                } else if (element === document.getElementById('surgicalRobots')) {
+                    value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = value.toLocaleString();
+                } else {
+                    value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = "$" + value + "B";
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Scroll animation for sections
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('section');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Animate timeline items sequentially
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobile-menu');
+            const menu = document.getElementById('nav-links');
+
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+                // Change icon from bars to X when active
+                const icon = toggle.querySelector('i');
+                if (menu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking on a link
+            const navLinks = menu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                    const icon = toggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createRobotVisualization();
+            animateStats();
+            animateOnScroll();
+            setupMobileMenu();
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

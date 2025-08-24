@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+<head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4361ee">
+
+    <!-- SEO Meta Tags -->
+    <title>Free Online Games Collection | Professional Web Games | Inkflow Games</title>
+    <meta name="description"
+        content="Comprehensive collection of free professional online games including puzzles, classics, action and word games. No installation required - play instantly in your browser.">
+    <meta name="keywords"
+        content="online games, free games, puzzle games, classic games, action games, word games, browser games, no download games">
+    <meta name="author" content="Inkflow Games">
+    <link rel="canonical" href="https://inkflowgames.com/games" />
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Free Online Games Collection | Professional Web Games">
+    <meta property="og:description"
+        content="Collection of free professional online games including puzzles, classics, action and word games">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inkflowgames.com/games">
+    <meta property="og:image" content="https://inkflowgames.com/images/games-og-image.jpg">
+    <meta property="og:site_name" content="Inkflow Games">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Games Collection | Professional Web Games">
+    <meta name="twitter:description"
+        content="Collection of free professional online games including puzzles, classics, action and word games">
+    <meta name="twitter:image" content="https://inkflowgames.com/images/games-twitter-card.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Inkflow Games Collection",
+      "url": "https://inkflowgames.com/games",
+      "description": "Collection of free professional online games including puzzles, classics, action and word games",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Inkflow Games"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .dark-mode {
+            background-color: var(--dark);
+            color: #e2e8f0;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .navbar-brand {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header Styles */
+        .games-header {
+            text-align: center;
+            padding: 8rem 0 6rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .games-header h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .games-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Game List Section */
+        .game-list-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Game Categories List */
+        .game-categories-list {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .game-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(67, 97, 238, 0.2);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 15px;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .category-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .dark-mode .category-title {
+            color: #f8fafc;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .dark-mode .game-item {
+            background: rgba(30, 41, 59, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.2);
+        }
+
+        .game-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .game-item:hover .game-icon {
+            transform: rotate(15deg) scale(1.2);
+        }
+
+        .game-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .dark-mode .game-name {
+            color: #f8fafc;
+        }
+
+        .game-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode .game-description {
+            color: #e2e8f0;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn i {
+            margin-left: 0.5rem;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .play-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 6rem 0 3rem;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            position: relative;
+        }
+
+        .footer-logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links h5 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: #64748b;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .games-header h1 {
+                font-size: 3rem;
+            }
+
+            .games-header {
+                padding: 6rem 0 4rem;
+            }
+
+            .category-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .games-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .games-header p {
+                font-size: 1.1rem;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .footer {
+                clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+                padding: 4rem 0 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .games-header {
+                padding: 5rem 0 3rem;
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+
+            .games-header h1 {
+                font-size: 2rem;
+            }
+
+            .theme-toggle-container {
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="./index.html">
+                <i class="fas fa-gamepad"></i> Inkflow Games
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./category.html">
+                            <i class="fas fa-list"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./services.html">
+                            <i class="fas fa-concierge-bell"></i> Services
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Tools.html">
+                            <i class="fas fa-tools"></i> All Tools
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./signin.html">
+                            <i class="fas fa-user"></i> Sign In
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./signup.html">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="ms-3 d-flex align-items-center">
+                    <a href="./support.html" class="btn btn-sm btn-light">
+                        <i class="fas fa-headset"></i> Help
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="./index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Games Collection</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="games-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Game Collection</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Browse and play our collection of exciting browser-based games -
+                no downloads required!</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Game List Section -->
+        <section class="game-list-section">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Featured Games</h2>
+                </div>
+
+                <div class="game-categories-list">
+                    <!-- Puzzle Games -->
+                    <div class="game-category" data-aos="fade-up">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <h3 class="category-title">Puzzle Games</h3>
+                        </div>
+
+                        <div class="games-grid">
+                            <div class="game-item" style="animation-delay: 0.1s">
+                                <div class="game-icon">
+                                    <i class="fas fa-cubes"></i>
+                                </div>
+                                <h4 class="game-name">Bricks Breaker</h4>
+                                <p class="game-description">Smash colorful bricks in this addictive breakout game</p>
+                                <a href="./games/Brick-Breaker.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.2s">
+                                <div class="game-icon">
+                                    <i class="fas fa-puzzle-piece"></i>
+                                </div>
+                                <h4 class="game-name">Jigsaw Puzzle</h4>
+                                <p class="game-description">Solve beautiful jigsaw puzzles with various difficulty
+                                    levels</p>
+                                <a href="./games/Puzzle-Game15.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.3s">
+                                <div class="game-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <h4 class="game-name">Mystery Hunt</h4>
+                                <p class="game-description">Find hidden objects in mysterious scenes</p>
+                                <a href="./games/Mystery-Number-Hunt.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.4s">
+                                <div class="game-icon">
+                                    <i class="fas fa-shapes"></i>
+                                </div>
+                                <h4 class="game-name">Shape Matcher</h4>
+                                <p class="game-description">Match shapes and colors in this challenging puzzle</p>
+                                <a href="./games/Shape-Matcher.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classic Games -->
+                    <div class="game-category" data-aos="fade-up">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-chess"></i>
+                            </div>
+                            <h3 class="category-title">Classic Games</h3>
+                        </div>
+
+                        <div class="games-grid">
+                            <div class="game-item" style="animation-delay: 0.1s">
+                                <div class="game-icon">
+                                    <i class="fas fa-user-alt"></i>
+                                </div>
+                                <h4 class="game-name">Hangman</h4>
+                                <p class="game-description">Guess the word before the hangman is complete</p>
+                                <a href="./games/Hangman-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.2s">
+                                <div class="game-icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <h4 class="game-name">Tic Tac Toe</h4>
+                                <p class="game-description">The classic X and O game with smart AI</p>
+                                <a href="./games/tic-tac-toy.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.3s">
+                                <div class="game-icon">
+                                    <i class="fas fa-table-tennis"></i>
+                                </div>
+                                <h4 class="game-name">Ultimate Pong</h4>
+                                <p class="game-description">Modern twist on the classic paddle game</p>
+                                <a href="./games/Pong-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.4s">
+                                <div class="game-icon">
+                                    <i class="fas fa-hand-rock"></i>
+                                </div>
+                                <h4 class="game-name">Rock Paper Scissors</h4>
+                                <p class="game-description">Play against our AI in this classic game</p>
+                                <a href="./games/Rock-crushes-Scissors.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Games -->
+                    <div class="game-category" data-aos="fade-up">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h3 class="category-title">Action Games</h3>
+                        </div>
+
+                        <div class="games-grid">
+                            <div class="game-item" style="animation-delay: 0.1s">
+                                <div class="game-icon">
+                                    <i class="fas fa-basketball-ball"></i>
+                                </div>
+                                <h4 class="game-name">Ball Catcher</h4>
+                                <p class="game-description">Catch falling balls with your basket</p>
+                                <a href="./games/Catch-Ball-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.2s">
+                                <div class="game-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <h4 class="game-name">Bubble Pop</h4>
+                                <p class="game-description">Pop bubbles before they reach the top</p>
+                                <a href="./games/Bubble-Pop-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.4s">
+                                <div class="game-icon">
+                                    <i class="fas fa-stopwatch"></i>
+                                </div>
+                                <h4 class="game-name">Reaction Time</h4>
+                                <p class="game-description">Test your reflexes with this timing game</p>
+                                <a href="./games/Reaction-Timer-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word Games -->
+                    <div class="game-category" data-aos="fade-up">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <i class="fas fa-font"></i>
+                            </div>
+                            <h3 class="category-title">Word Games</h3>
+                        </div>
+
+                        <div class="games-grid">
+                            <div class="game-item" style="animation-delay: 0.1s">
+                                <div class="game-icon">
+                                    <i class="fas fa-random"></i>
+                                </div>
+                                <h4 class="game-name">Word Scramble</h4>
+                                <p class="game-description">Unscramble letters to form words</p>
+                                <a href="./games/Word-Scramble-Game.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.2s">
+                                <div class="game-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h4 class="game-name">Color Match</h4>
+                                <p class="game-description">Match color names with their actual colors</p>
+                                <a href="./games/color-name.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+
+                            <div class="game-item" style="animation-delay: 0.4s">
+                                <div class="game-icon">
+                                    <i class="fas fa-quote-right"></i>
+                                </div>
+                                <h4 class="game-name">Quote Quiz</h4>
+                                <p class="game-description">Guess who said these famous quotes</p>
+                                <a href="./games/Math-Quiz-Shooter.html" class="play-btn">Play Now <i
+                                        class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <sooter class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Inkflow Games</span>
+                    </div>
+                    <p>Your premier destination for fun and engaging browser-based games across all categories.</p>
+                    <div class="social-links">
+                        <a href="./social.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="./social.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="./social.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="./social.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                            <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                            <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                            <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h5>Legal</h5>
+                        <ul>
+                            <li><a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a></li>
+                            <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                            </li>
+                            <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                            </li>
+                            <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Newsletter</h5>
+                        <p>Subscribe to get updates on new games and special offers.</p>
+                        <form class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your email" aria-label="Your email"
+                                aria-describedby="subscribe-button">
+                            <button class="btn btn-primary" type="submit" id="subscribe-button">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> Inkflow Games. All rights reserved.</p>
+            </div>
+        </div>
+    </sooter>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Dark Mode Toggle -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check for saved preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeToggle.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Back to Top Button
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 1rem';
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '1rem 2rem';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Track game clicks for analytics
+        document.querySelectorAll('.play-btn').forEach(button => {
+            button.addEventListener('click', function (e) {
+                // In a real implementation, you would send this data to your analytics platform
+                const gameName = this.closest('.game-item').querySelector('.game-name').textContent;
+                console.log('Game played:', gameName);
+            });
+        });
+    </script>
+</body>
+
+</html>

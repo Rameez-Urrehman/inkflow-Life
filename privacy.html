@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Inkflow Life</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .privacy-header {
+            background-color: #f8f9fa;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .privacy-section {
+            margin-bottom: 3rem;
+        }
+
+        .privacy-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .privacy-section h3 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .update-date {
+            font-style: italic;
+            color: #7f8c8d;
+            text-align: right;
+            margin-top: 2rem;
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="side-wrapper">
+
+
+
+
+        <header class="header">
+
+
+
+            <a href="index.html">
+                <div class="header-content">
+                    <div class="background-animation"></div>
+                    <div class="content-wrapper">
+                        <i class="fas fa-feather"></i>
+                        <span class="typing-container">
+                            <span class="typing-text">inkflowlife</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- first-nav -->
+            <div class="daraz-navbar">
+
+                <div class="top-nav">
+                    <div class="container">
+
+                        <div class="top-nav-left">
+
+                            <!-- Main Navigation Items -->
+                            <a href="./index.html" id="content"><i class="fas fa-home"></i>
+                                Home
+                            </a>
+
+
+                            <a href="./Quran.html" id="content"><i class="fas fa-quran"></i>Quran Pak
+                            </a>
+
+                            <a href="stories.html" id="content"><i class="fas fa-book-reader"></i> Islamic Stories</a>
+                            <a href="services.html" id="content"><i class="fas fa-concierge-bell"></i> Services</a>
+                            <a href="./category.html" id="content"><i class="fas fa-th-large"></i> Categories </a>
+                            <a href="blog.html" id="content"><i class="fas fa-blog"></i> Blog </a>
+                        </div>
+
+                        <div class="top-nav-right">
+                            <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                            <a href="signin.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="support.html"><i class="fas fa-headset"></i> Help</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- navbar for mobile -->
+            <div class="buttons d-none">
+                <div class="btns">
+                    <ul class="inner-buttons">
+                        <!-- Home Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="index.html">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+
+                        <!-- About Dropdown -->
+                        <li class="outer-buttons first ">
+                            <a href="stories.html">
+                                <i class="fas fa-book-reader"></i>
+                                <span>Stories</span>
+                            </a>
+
+                        </li>
+
+                        <!-- Services Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="#">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>More</span>
+                            </a>
+                            <ul class="dropdown-menus">
+                                <li><a href="./Quran.html"><i class="fas fa-quran"></i><span>Quran Pak</span></a></li>
+
+                                <li><a href="./blog.html"><i class="fas fa-blog"></i><span>Blog</span></a></li>
+
+                                <li>
+                                    <a href="services.html">
+                                        <i class="fas fa-concierge-bell"></i><span>Services</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./category.html">
+                                        <i class="fas fa-th-large"></i><span> Categories</span>
+                                    </a>
+                                </li>
+
+                                <li><a href="./support.html"><i class="fas fa-headset"></i> <span>Help</span></a></li>
+                        </li>
+                    </ul>
+                    </li>
+
+                    <!-- Gallery Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signup.html">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </li>
+
+                    <!-- Contact Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signin.html">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="search">
+
+                <!-- Search button -->
+                <button class="search-btn" id="searchBtn"></button>
+
+                <!-- Search container -->
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search...">
+                </div>
+
+            </div>
+
+
+        </header><!-- /.header -->
+
+
+
+
+        <main class="main">
+            <div class="privacy-header text-center">
+                <div class="container">
+                    <h1><i class="fas fa-user-shield"></i> Privacy Policy</h1>
+                    <p class="lead">Last Updated: June 10, 2024</p>
+                </div>
+            </div>
+
+            <div class="container privacy-container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="privacy-section">
+                            <p>Welcome to Inkflow Life ("we," "our," or "us"). We are committed to protecting your
+                                privacy and ensuring the security of your personal information. This Privacy Policy
+                                explains how we collect, use, disclose, and safeguard your information when you visit
+                                our website <a href="https://inkflowlife.com">inkflowlife.com</a> (the "Site").</p>
+
+                            <div class="highlight-box">
+                                <p><i class="fas fa-info-circle"></i> <strong>Key Point:</strong> By using our Site, you
+                                    consent to the data practices described in this policy. If you do not agree with our
+                                    policies and practices, please do not use our Site.</p>
+                            </div>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-database"></i> Information We Collect</h2>
+
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <p>We may collect personally identifiable information that you voluntarily provide to us,
+                                including:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Name and contact details (email address, phone
+                                    number)</li>
+                                <li><i class="fas fa-check-circle"></i> Demographic information (age, gender, location)
+                                </li>
+                                <li><i class="fas fa-check-circle"></i> Payment information for services (processed
+                                    securely through third-party processors)</li>
+                                <li><i class="fas fa-check-circle"></i> Account credentials when you register</li>
+                                <li><i class="fas fa-check-circle"></i> Communications and correspondence with us</li>
+                            </ul>
+
+                            <h3><i class="fas fa-cookie"></i> Automatic Data Collection</h3>
+                            <p>We automatically collect certain information when you visit our Site:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> IP address and device information</li>
+                                <li><i class="fas fa-check-circle"></i> Browser type and operating system</li>
+                                <li><i class="fas fa-check-circle"></i> Pages visited, time spent, and navigation paths
+                                </li>
+                                <li><i class="fas fa-check-circle"></i> Referring website details</li>
+                                <li><i class="fas fa-check-circle"></i> Cookies and similar tracking technologies (see
+                                    our <a href="./cookies.html">Cookie Policy</a>)</li>
+                            </ul>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-chart-pie"></i> How We Use Your Information</h2>
+                            <p>We use the information we collect for various purposes:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> To provide and maintain our Site and services
+                                </li>
+                                <li><i class="fas fa-check-circle"></i> To personalize your experience and content</li>
+                                <li><i class="fas fa-check-circle"></i> To process transactions and send service-related
+                                    communications</li>
+                                <li><i class="fas fa-check-circle"></i> To respond to inquiries and provide customer
+                                    support</li>
+                                <li><i class="fas fa-check-circle"></i> To improve our Site, products, and services</li>
+                                <li><i class="fas fa-check-circle"></i> To send newsletters, marketing materials, and
+                                    promotional offers (with your consent)</li>
+                                <li><i class="fas fa-check-circle"></i> To detect, prevent, and address technical issues
+                                    and security breaches</li>
+                                <li><i class="fas fa-check-circle"></i> To comply with legal obligations and enforce our
+                                    terms</li>
+                            </ul>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-share-alt"></i> Sharing Your Information</h2>
+                            <p>We may share your information in the following situations:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> <strong>Service Providers:</strong> With
+                                    third-party vendors who perform services for us (hosting, analytics, payment
+                                    processing, marketing)</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Legal Requirements:</strong> When
+                                    required by law or to protect our rights</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Business Transfers:</strong> In
+                                    connection with a merger, acquisition, or sale of assets</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>With Your Consent:</strong> For any
+                                    other purpose disclosed when you provide the information</li>
+                            </ul>
+
+                            <div class="highlight-box">
+                                <p><i class="fas fa-lock"></i> <strong>Security Note:</strong> We require all third
+                                    parties to respect the security of your personal data and to treat it in accordance
+                                    with the law. We do not sell your personal information to third parties.</p>
+                            </div>
+                        </div>
+
+                        <div class="privacy-section" id="cookies">
+                            <h2><i class="fas fa-cookie-bite"></i> Cookies and Tracking Technologies</h2>
+                            <p>We use cookies and similar tracking technologies to:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Remember user preferences and settings</li>
+                                <li><i class="fas fa-check-circle"></i> Analyze site traffic and usage patterns</li>
+                                <li><i class="fas fa-check-circle"></i> Deliver personalized content and ads</li>
+                                <li><i class="fas fa-check-circle"></i> Improve site functionality and performance</li>
+                            </ul>
+
+                            <p>You can control cookies through your browser settings. However, disabling cookies may
+                                affect your experience on our Site.</p>
+
+                            <div class="highlight-box">
+                                <p><i class="fas fa-cookie"></i> For detailed information about the cookies we use and
+                                    your choices, please see our <a href="./cookies.html">Cookie Policy</a>.</p>
+                            </div>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-globe"></i> International Data Transfers</h2>
+                            <p>Your information, including personal data, may be transferred to — and maintained on —
+                                computers located outside of your state, province, country, or other governmental
+                                jurisdiction where the data protection laws may differ from those of your jurisdiction.
+                            </p>
+                            <p>If you are located outside Pakistan and choose to provide information to us, please note
+                                that we transfer the data, including personal data, to Pakistan and process it there.
+                            </p>
+                            <p>Your consent to this Privacy Policy followed by your submission of such information
+                                represents your agreement to that transfer.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-shield-alt"></i> Data Security</h2>
+                            <p>We implement appropriate technical and organizational measures to protect your personal
+                                data, including:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Secure servers and encryption technologies</li>
+                                <li><i class="fas fa-check-circle"></i> Regular security assessments and updates</li>
+                                <li><i class="fas fa-check-circle"></i> Limited access to personal data on a
+                                    need-to-know basis</li>
+                                <li><i class="fas fa-check-circle"></i> Secure protocols for data transmission</li>
+                            </ul>
+
+                            <p>However, no method of transmission over the Internet or electronic storage is 100%
+                                secure. While we strive to use commercially acceptable means to protect your personal
+                                data, we cannot guarantee absolute security.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-user-cog"></i> Your Data Protection Rights</h2>
+                            <p>Depending on your location, you may have the following rights regarding your personal
+                                data:</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> <strong>Access:</strong> Request copies of your
+                                    personal data</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Rectification:</strong> Request
+                                    correction of inaccurate or incomplete data</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Erasure:</strong> Request deletion of
+                                    your personal data under certain conditions</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Restriction:</strong> Request
+                                    restriction of processing your personal data</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Objection:</strong> Object to our
+                                    processing of your personal data</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Portability:</strong> Request transfer
+                                    of your data to another organization</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Withdraw Consent:</strong> Withdraw your
+                                    consent at any time where we rely on consent to process your data</li>
+                            </ul>
+
+                            <p>To exercise any of these rights, please contact us using the information below. We may
+                                need to verify your identity before responding to such requests.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-external-link-alt"></i> Third-Party Links</h2>
+                            <p>Our Site may contain links to third-party websites that are not operated by us. If you
+                                click on a third-party link, you will be directed to that third party's site. We
+                                strongly advise you to review the Privacy Policy of every site you visit.</p>
+                            <p>We have no control over and assume no responsibility for the content, privacy policies,
+                                or practices of any third-party sites or services.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-child"></i> Children's Privacy</h2>
+                            <p>Our Site is not intended for children under 13. We do not knowingly collect personally
+                                identifiable information from children under 13. If you are a parent or guardian and you
+                                are aware that your child has provided us with personal data, please contact us.</p>
+                            <p>If we become aware that we have collected personal data from children without
+                                verification of parental consent, we take steps to remove that information from our
+                                servers.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-calendar-alt"></i> Changes to This Privacy Policy</h2>
+                            <p>We may update our Privacy Policy from time to time. We will notify you of any changes by
+                                posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                            <p>You are advised to review this Privacy Policy periodically for any changes. Changes to
+                                this Privacy Policy are effective when they are posted on this page.</p>
+                        </div>
+
+                        <div class="privacy-section">
+                            <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                            <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                            <ul>
+                                <li><i class="fas fa-envelope"></i> By email: rameez@inkflowlife.com</li>
+                                <li><i class="fas fa-globe"></i> Through our website: <a href="./contect.html">Contact
+                                        Page</a></li>
+                                <li><i class="fas fa-map-marker-alt"></i> By mail: Mail:123 Knowledge Street, Suite 456
+                                    Islamabad, Pakistan 44000</li>
+                            </ul>
+                        </div>
+
+                        <div class="update-date">
+                            <p>This Privacy Policy was last updated on June 10, 2024.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+
+
+        <footer class="footer">
+            <div class="footer-container">
+                <!-- Main Footer Content -->
+                <div class="footer-main">
+                    <!-- About Section -->
+                    <div class="footer-about">
+                        <div class="footer-logo">
+                            <i class="fas fa-feather"></i>
+                            <span>inkflowlife</span>
+                        </div>
+                        <p class="footer-about-text">
+                            Your premier destination for insightful content on technology, health, finance, and
+                            lifestyle.
+                            We strive to deliver quality information to enrich your daily life.
+                        </p>
+                        <div class="footer-social">
+                            <a href="social.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Footer Links Columns -->
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4 class="footer-title">Quick Links</h4>
+                            <ul>
+                                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                                <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                                <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                                <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                                <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Categories</h4>
+                            <ul>
+                                <li>
+                                    <a href="technology.html"><i class="fas fa-laptop-code"></i> Technology</a>
+                                </li>
+
+                                <li>
+                                    <a href="Health & Wellness.html"><i class="fas fa-heartbeat"></i>
+                                        Health & Wellness
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Finance & Investing.html"><i class="fas fa-chart-line"></i>
+                                        Finance & Investing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Digital Marketing .html"><i class="fas fa-bullhorn"></i>
+                                        Digital Marketing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Lifestyle & Travel.html"><i class="fas fa-globe"></i>
+                                        Lifestyle & Travel
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Legal</h4>
+                            <ul>
+                                <li>
+                                    <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                                </li>
+                                <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of
+                                        Service</a></li>
+                                <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                                </li>
+                                <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        &copy; <span id="year"></span> inkflowlife. All rights reserved.
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a> |
+                        <a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to Top Button -->
+        <a href="#" class="fabs">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/animation.js"></script>
+</body>
+
+</html>

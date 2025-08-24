@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Improve your typing speed and accuracy with TypeMaster - the ultimate typing test tool with real-time feedback and comprehensive statistics.">
+    <meta name="keywords" content="typing test, typing speed, WPM, typing practice, keyboard skills">
+    <meta name="author" content="TypeMaster">
+    <meta property="og:title" content="TypeMaster | Typing Speed Test">
+    <meta property="og:description"
+        content="Measure and improve your typing speed with real-time feedback and comprehensive statistics.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://yourdomain.com/typing-test">
+
+    <title>TypeMaster | Typing Speed Test & Practice Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-light: #a29bfe;
+            --primary-dark: #5649c0;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gray: #636e72;
+            --light-gray: #dfe6e9;
+            --success: #00b894;
+            --danger: #d63031;
+            --warning: #fdcb6e;
+            --border-radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --navbar-bg: #ffffff;
+            --navbar-text: #2d3436;
+            --footer-bg: #16213e;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --input-bg: #ffffff;
+        }
+
+        .dark-mode {
+            --navbar-bg: #1a1a2e;
+            --navbar-text: #f8f9fa;
+            --footer-bg: #0a0e1f;
+            --card-bg: #1e1e2e;
+            --text-color: #f8f9fa;
+            --light: #2d2d42;
+            --light-gray: #2a2a3a;
+            --dark: #f8f9fa;
+            --input-bg: #2a2a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            background: var(--navbar-bg);
+            color: var(--navbar-text);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 3rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-brand i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover i {
+            transform: rotate(15deg);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-link {
+            text-decoration: none;
+            color: var(--navbar-text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-link:hover {
+            color: var(--primary);
+        }
+
+        .navbar-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .navbar-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--navbar-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin: auto;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.6s 0.2s forwards;
+            transition: var(--transition);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Test Content */
+        .test-container {
+            margin-bottom: 2rem;
+        }
+
+        .quote-display {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            min-height: 150px;
+            position: relative;
+            color: var(--text-color);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+        }
+
+        .quote-display::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.1), transparent);
+        }
+
+        .quote-input {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            resize: none;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transition: var(--transition);
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .quote-input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+            background: linear-gradient(45deg, var(--primary-dark), var(--primary));
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--text-color);
+            border: 1px solid var(--light-gray);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .btn-tertiary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-tertiary:hover {
+            background: rgba(108, 92, 231, 0.1);
+        }
+
+        .correct {
+            color: var(--success);
+            background-color: rgba(0, 184, 148, 0.1);
+            border-radius: 2px;
+        }
+
+        .incorrect {
+            color: var(--danger);
+            background-color: rgba(214, 48, 49, 0.1);
+            border-radius: 2px;
+        }
+
+        .current {
+            background: rgba(108, 92, 231, 0.2);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .current::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Difficulty selector */
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .difficulty-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            background: var(--light);
+        }
+
+        .difficulty-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Premium Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 3px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #b8c2cc;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+            padding-left: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b8c2cc;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            border-radius: 15px;
+            background: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            transition: var(--transition);
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            transition: var(--transition);
+        }
+
+        .theme-toggle .fa-moon {
+            left: 5px;
+            color: #f1c40f;
+        }
+
+        .theme-toggle .fa-sun {
+            right: 5px;
+            color: #f39c12;
+            opacity: 0;
+        }
+
+        .dark-mode .theme-toggle .fa-moon {
+            opacity: 0;
+        }
+
+        .dark-mode .theme-toggle .fa-sun {
+            opacity: 1;
+        }
+
+        .toggle-ball {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            left: 4px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .toggle-ball {
+            transform: translateX(30px);
+        }
+
+        /* Result Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-stat {
+            text-align: center;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            background: var(--light);
+        }
+
+        .modal-stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--navbar-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                gap: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 99;
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .footer-section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+
+    <!-- Modern Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="../Tools.html" class="navbar-brand">
+            <i class="fas fa-keyboard"></i>
+            TypeMaster
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="navbar-links" id="navbarLinks">
+            <a href="../category.html" class="navbar-link"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html" class="navbar-link"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../support.html" class="navbar-link"><i class="fas fa-headset"></i> Help</a>
+            <a href="../signup.html" class="nav-cta"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <div class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+                <i class="fas fa-sun"></i>
+                <div class="toggle-ball"></div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <header>
+                <h1>Typing Speed Test</h1>
+                <p class="subtitle">Measure your typing speed and accuracy in real-time</p>
+            </header>
+
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                <button class="difficulty-btn" data-difficulty="expert">Expert</button>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-value" id="wpm">0</div>
+                    <div class="stat-label">Words/Min</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="time">0</div>
+                    <div class="stat-label">Seconds</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="chars">0</div>
+                    <div class="stat-label">Characters</div>
+                </div>
+            </div>
+
+            <div class="test-container">
+                <div class="quote-display" id="quoteDisplay"></div>
+                <textarea class="quote-input" id="quoteInput" placeholder="Start typing here..."
+                    aria-label="Typing test input area"></textarea>
+            </div>
+
+            <div class="controls">
+                <button class="btn-primary" id="newTestBtn">
+                    <i class="fas fa-redo"></i>
+                    New Test
+                </button>
+                <button class="btn-secondary" id="toggleThemeBtn">
+                    <i class="fas fa-moon"></i>
+                    Dark Mode
+                </button>
+                <button class="btn-tertiary" id="historyBtn">
+                    <i class="fas fa-history"></i>
+                    History
+                </button>
+            </div>
+        </div>
+    </main>
+
+
+
+
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title">Test Completed!</h2>
+
+            <div class="modal-stats">
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalWpm">0</div>
+                    <div class="modal-stat-label">Words/Min</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalAccuracy">0%</div>
+                    <div class="modal-stat-label">Accuracy</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalTime">0s</div>
+                    <div class="modal-stat-label">Time</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-value" id="modalChars">0</div>
+                    <div class="modal-stat-label">Characters</div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-primary" id="modalNewTest">
+                    <i class="fas fa-redo"></i> New Test
+                </button>
+                <button class="btn-secondary" id="modalShare">
+                    <i class="fas fa-share"></i> Share
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Premium Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TypeMaster</h3>
+                <p>TypeMaster helps you improve your typing skills with real-time feedback and comprehensive statistics.
+                </p>
+                <p>Our mission is to make typing practice engaging and effective.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="../technology.html"><i class="fas fa-laptop-code"></i> Technology</a>
+                <a href="../Health & Wellness.html"><i class="fas fa-heartbeat"></i> Health & Wellness</a>
+                <a href="../Finance & Investing.html"><i class="fas fa-chart-line"></i> Finance & Investing</a>
+                <a href="../Digital Marketing .html"><i class="fas fa-bullhorn"></i> Digital Marketing</a>
+                <a href="../Lifestyle & Travel.html"><i class="fas fa-globe"></i> Lifestyle & Travel</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="../privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="../disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                <a href="../cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="../social.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="../social.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="../social.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="../social.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p><a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a></p>
+                <p><a href="../aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></p>
+                <p><a href="../support"><i class="fas fa-headset"></i> Help</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 TypeMaster. All rights reserved.
+                | <a href="../privacy.html" style="color: var(--primary-light);">Privacy Policy</a>
+                | <a href="../terms-service.html" style="color: var(--primary-light);">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const quoteDisplay = document.getElementById('quoteDisplay');
+            const quoteInput = document.getElementById('quoteInput');
+            const wpmElement = document.getElementById('wpm');
+            const accuracyElement = document.getElementById('accuracy');
+            const timeElement = document.getElementById('time');
+            const charsElement = document.getElementById('chars');
+            const newTestBtn = document.getElementById('newTestBtn');
+            const toggleThemeBtn = document.getElementById('toggleThemeBtn');
+            const historyBtn = document.getElementById('historyBtn');
+            const themeToggle = document.getElementById('themeToggle');
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navbarLinks = document.getElementById('navbarLinks');
+            const body = document.body;
+            const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+            const resultModal = document.getElementById('resultModal');
+            const modalClose = document.getElementById('modalClose');
+            const modalNewTest = document.getElementById('modalNewTest');
+            const modalShare = document.getElementById('modalShare');
+            const modalWpm = document.getElementById('modalWpm');
+            const modalAccuracy = document.getElementById('modalAccuracy');
+            const modalTime = document.getElementById('modalTime');
+            const modalChars = document.getElementById('modalChars');
+
+            // State variables
+            let startTime, endTime, timerInterval;
+            let currentQuote = '';
+            let mistakes = 0;
+            let isTestActive = false;
+            let currentDifficulty = 'easy';
+            let testHistory = JSON.parse(localStorage.getItem('typingTestHistory')) || [];
+
+            // Sample quotes by difficulty
+            const quotes = {
+                easy: [
+                    "The quick brown fox jumps over the lazy dog. This sentence contains all the letters in the English alphabet.",
+                    "Practice makes perfect. The more you type, the better you will become at typing quickly and accurately.",
+                    "Typing is an essential skill in today's digital world. Everyone should learn to type properly.",
+                    "Keep your fingers on the home row keys: ASDF for the left hand and JKL; for the right hand.",
+                    "The average typing speed is about 40 words per minute. Professional typists can reach 65 to 75 WPM."
+                ],
+                medium: [
+                    "Programming is the art of telling another human what one wants the computer to do. The programmer, like the poet, works only slightly removed from pure thought-stuff.",
+                    "The best way to predict the future is to invent it. Computer science is no more about computers than astronomy is about telescopes.",
+                    "Simplicity is the ultimate sophistication. In software, the most beautiful code, the most beautiful functions, and the most beautiful programs are sometimes those that are the most simple.",
+                    "The only way to learn a new programming language is by writing programs in it. The more you code, the better you become at it.",
+                    "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it."
+                ],
+                hard: [
+                    "The Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform. It can follow analysis; but it has no power of anticipating any analytical relations or truths.",
+                    "Computer science education cannot make anybody an expert programmer any more than studying brushes and pigment can make somebody an expert painter. Programming is a craft, and like all crafts, it requires practice.",
+                    "The most disastrous thing that you can ever learn is your first programming language. The second one always takes much less time to learn than the first, because you've already learned how to think computationally.",
+                    "The most important property of a program is whether it accomplishes the intention of its user. The most important property of a programming language is whether it helps programmers achieve that goal.",
+                    "There are two ways of constructing a software design: One way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies."
+                ],
+                expert: [
+                    "In mathematics, you don't understand things. You just get used to them. The same can be said for programming paradigms and complex algorithms that initially seem impenetrable but eventually become second nature through persistent practice and application.",
+                    "The fundamental theorem of software engineering states that any problem can be solved by adding another layer of indirection, except for the problem of too many layers of indirection, which is a meta-problem that requires a different approach altogether.",
+                    "Abstraction is the process of reducing complexity by focusing on the essential qualities of something rather than its specific details, allowing us to manage complexity by separating concerns and building systems that are more maintainable and scalable.",
+                    "Polymorphism in object-oriented programming enables a single interface to represent different underlying forms, allowing for more flexible and reusable code through the principle of substitutability and the open-closed principle.",
+                    "The halting problem, which asks whether a program will finish running or continue to run forever, is undecidable in the general case, demonstrating fundamental limitations in what can be computed algorithmically."
+                ]
+            };
+
+            // Initialize the test
+            function initTest() {
+                // Reset state
+                clearInterval(timerInterval);
+                isTestActive = false;
+                mistakes = 0;
+                startTime = null;
+
+                // Get a random quote based on difficulty
+                const difficultyQuotes = quotes[currentDifficulty] || quotes.easy;
+                currentQuote = difficultyQuotes[Math.floor(Math.random() * difficultyQuotes.length)];
+
+                // Display the quote
+                quoteDisplay.innerHTML = '';
+                currentQuote.split('').forEach(char => {
+                    const charSpan = document.createElement('span');
+                    charSpan.innerText = char;
+                    quoteDisplay.appendChild(charSpan);
+                });
+
+                // Reset input and stats
+                quoteInput.value = '';
+                quoteInput.disabled = false;
+                quoteInput.focus();
+                wpmElement.textContent = '0';
+                accuracyElement.textContent = '0%';
+                timeElement.textContent = '0';
+                charsElement.textContent = '0';
+            }
+
+            // Start the test timer
+            function startTimer() {
+                startTime = new Date();
+                timerInterval = setInterval(updateTimer, 100);
+            }
+
+            // Update the timer display
+            function updateTimer() {
+                const currentTime = new Date();
+                const elapsedTime = (currentTime - startTime) / 1000;
+                timeElement.textContent = Math.floor(elapsedTime);
+
+                // Calculate WPM (5 characters = 1 word)
+                const typedChars = quoteInput.value.length;
+                const words = typedChars / 5;
+                const minutes = elapsedTime / 60;
+                const wpm = Math.round(words / minutes) || 0;
+                wpmElement.textContent = wpm;
+
+                // Update character count
+                charsElement.textContent = typedChars;
+
+                // Calculate accuracy
+                const accuracy = Math.max(0, Math.round(((typedChars - mistakes) / typedChars) * 100)) || 0;
+                accuracyElement.textContent = `${accuracy}%`;
+
+                // Check if test is complete
+                if (quoteInput.value.length === currentQuote.length) {
+                    endTest();
+                }
+            }
+
+            // End the test and show results
+            function endTest() {
+                clearInterval(timerInterval);
+                quoteInput.disabled = true;
+                isTestActive = false;
+                endTime = new Date();
+
+                // Calculate final stats
+                const elapsedTime = (endTime - startTime) / 1000;
+                const typedChars = quoteInput.value.length;
+                const words = typedChars / 5;
+                const minutes = elapsedTime / 60;
+                const wpm = Math.round(words / minutes) || 0;
+                const accuracy = Math.max(0, Math.round(((typedChars - mistakes) / typedChars) * 100)) || 0;
+
+                // Save to history
+                const testResult = {
+                    date: new Date().toISOString(),
+                    wpm,
+                    accuracy,
+                    time: Math.floor(elapsedTime),
+                    chars: typedChars,
+                    difficulty: currentDifficulty
+                };
+                testHistory.push(testResult);
+                localStorage.setItem('typingTestHistory', JSON.stringify(testHistory));
+
+                // Show modal with results
+                modalWpm.textContent = wpm;
+                modalAccuracy.textContent = `${accuracy}%`;
+                modalTime.textContent = `${Math.floor(elapsedTime)}s`;
+                modalChars.textContent = typedChars;
+                resultModal.classList.add('show');
+            }
+
+            // Highlight correct/incorrect characters
+            function highlightText() {
+                const quoteSpans = quoteDisplay.querySelectorAll('span');
+                const inputArray = quoteInput.value.split('');
+
+                // Reset mistakes count
+                mistakes = 0;
+
+                quoteSpans.forEach((span, index) => {
+                    const inputChar = inputArray[index];
+
+                    // Reset classes
+                    span.className = '';
+
+                    if (inputChar == null) {
+                        // Not typed yet
+                        if (index === inputArray.length) {
+                            span.classList.add('current');
+                        }
+                    } else if (inputChar === span.innerText) {
+                        // Correct character
+                        span.classList.add('correct');
+                    } else {
+                        // Incorrect character
+                        span.classList.add('incorrect');
+                        mistakes++;
+                    }
+                });
+            }
+
+            // Toggle dark mode
+            function toggleDarkMode() {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+
+                if (isDark) {
+                    toggleThemeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                } else {
+                    toggleThemeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+            }
+
+            // Set difficulty level
+            function setDifficulty(difficulty) {
+                currentDifficulty = difficulty;
+                difficultyBtns.forEach(btn => {
+                    if (btn.dataset.difficulty === difficulty) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                initTest();
+            }
+
+            // Check for saved theme preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                toggleThemeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            }
+
+            // Event Listeners
+            quoteInput.addEventListener('input', function () {
+                if (!isTestActive && quoteInput.value.length > 0) {
+                    isTestActive = true;
+                    startTimer();
+                }
+
+                highlightText();
+            });
+
+            newTestBtn.addEventListener('click', initTest);
+            modalNewTest.addEventListener('click', function () {
+                resultModal.classList.remove('show');
+                initTest();
+            });
+
+            toggleThemeBtn.addEventListener('click', toggleDarkMode);
+            themeToggle.addEventListener('click', toggleDarkMode);
+
+            modalClose.addEventListener('click', function () {
+                resultModal.classList.remove('show');
+            });
+
+            modalShare.addEventListener('click', function () {
+                // In a real app, this would share results to social media
+                alert('Share functionality would be implemented here!');
+            });
+
+            historyBtn.addEventListener('click', function () {
+                alert('Test history:\n' + testHistory.map(test =>
+                    `${new Date(test.date).toLocaleString()}: ${test.wpm} WPM (${test.accuracy}%)`
+                ).join('\n'));
+            });
+
+            difficultyBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    setDifficulty(this.dataset.difficulty);
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function () {
+                navbarLinks.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.className = navbarLinks.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.navbar-links a').forEach(link => {
+                link.addEventListener('click', function () {
+                    navbarLinks.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            // Scroll effect for navbar
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Close modal when clicking outside
+            resultModal.addEventListener('click', function (e) {
+                if (e.target === resultModal) {
+                    resultModal.classList.remove('show');
+                }
+            });
+
+            // Initialize the first test
+            initTest();
+        });
+    </script>
+
+
+
+</body>
+
+</html>

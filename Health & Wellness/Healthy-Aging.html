@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Aging | Science-Backed Longevity Strategies</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #6d8b74;
+            /* Sage green */
+            --secondary: #8fbc8f;
+            /* Light sage */
+            --accent: #d4b483;
+            /* Warm sand */
+            --light: #f8f9fa;
+            --dark: #3a4a3d;
+            /* Forest green */
+            --highlight: #e8c07d;
+            /* Golden */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7f5;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-logo i {
+            color: var(--primary);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 3rem;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Pillars of Aging Well */
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pillar-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .pillar-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pillar-card i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        /* Longevity Foods */
+        .foods-section {
+            background: linear-gradient(135deg, #e8f0e9, #f0f7f1);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .food-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .food-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .food-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        /* Anti-Aging Habits */
+        .habits-section {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .habit-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .habit-item {
+            background-color: #f8f9f8;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .habit-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Brain Health */
+        .brain-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .brain-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .brain-tip {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .brain-tip:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 1.5rem auto 0;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+            padding-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            max-width: 700px;
+            margin: 1rem auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro,
+            .foods-section,
+            .habits-section {
+                padding: 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-radius: 30px;
+                margin-bottom: 0.5rem;
+            }
+
+            .newsletter-btn {
+                border-radius: 30px;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-heartbeat"></i>Vitality Years
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Science-Backed Healthy Aging</h1>
+            <p class="subtitle">Evidence-based strategies to optimize longevity and vitality</p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>Aging Well: The Science of Longevity</h2>
+            <p>Healthy aging isn't about stopping the clock—it's about optimizing your physical, cognitive, and
+                emotional health at every stage of life. Grounded in the latest longevity research, these strategies can
+                help you maintain vitality, prevent age-related decline, and enhance your quality of life as you age.
+            </p>
+        </section>
+
+        <section class="pillars-container">
+            <div class="pillar-card">
+                <h3><i class="fas fa-apple-alt"></i> Nutrition</h3>
+                <p>Eating patterns that support cellular health and reduce inflammation are key to longevity.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Mediterranean diet principles</li>
+                    <li>• Time-restricted eating</li>
+                    <li>• Phytonutrient-rich foods</li>
+                    <li>• Optimal protein intake</li>
+                </ul>
+            </div>
+
+            <div class="pillar-card">
+                <h3><i class="fas fa-running"></i> Movement</h3>
+                <p>Regular physical activity maintains muscle mass, bone density, and metabolic health.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Strength training 2-3x/week</li>
+                    <li>• Aerobic exercise 150+ min/week</li>
+                    <li>• Balance & flexibility work</li>
+                    <li>• Daily non-exercise activity</li>
+                </ul>
+            </div>
+
+            <div class="pillar-card">
+                <h3><i class="fas fa-brain"></i> Cognitive Health</h3>
+                <p>Challenging your brain and protecting neural function prevents cognitive decline.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Lifelong learning</li>
+                    <li>• Social engagement</li>
+                    <li>• Stress management</li>
+                    <li>• Quality sleep</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="foods-section">
+            <h2>Longevity Superfoods</h2>
+            <p>These nutrient-dense foods are associated with longer healthspans in research:</p>
+
+            <div class="food-grid">
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Leafy Greens">
+                    <h4>Leafy Greens</h4>
+                    <p>Rich in folate, vitamin K, and antioxidants</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Berries">
+                    <h4>Berries</h4>
+                    <p>High in polyphenols and flavonoids</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Nuts">
+                    <h4>Nuts & Seeds</h4>
+                    <p>Healthy fats, fiber, and minerals</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1515543904379-9f9b7b5a8541?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Fatty Fish">
+                    <h4>Fatty Fish</h4>
+                    <p>Omega-3s for brain and heart health</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Olive Oil">
+                    <h4>Olive Oil</h4>
+                    <p>Monounsaturated fats and polyphenols</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Legumes">
+                    <h4>Legumes</h4>
+                    <p>Plant protein and resistant starch</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="habits-section">
+            <h2>Anti-Aging Daily Habits</h2>
+            <p>Small, consistent practices that research shows can slow biological aging:</p>
+
+            <div class="habit-list">
+                <div class="habit-item">
+                    <h4><i class="fas fa-sun"></i> Morning Sunlight</h4>
+                    <p>15-30 min morning light exposure helps regulate circadian rhythms and vitamin D production.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-glass-cheers"></i> Moderate Alcohol</h4>
+                    <p>Limiting to 1 drink/day (women) or 2/day (men) reduces aging-related risks.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-moon"></i> Sleep Quality</h4>
+                    <p>7-8 hours nightly with consistent bed/wake times supports cellular repair.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-smile"></i> Stress Management</h4>
+                    <p>Daily mindfulness or relaxation practices reduce inflammation.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-users"></i> Social Connection</h4>
+                    <p>Strong relationships are linked to longer, healthier lives.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-book"></i> Continuous Learning</h4>
+                    <p>Challenging your brain builds cognitive reserve against decline.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="brain-section">
+            <h2>Brain Health Strategies</h2>
+            <p>Protecting cognitive function is essential for maintaining independence and quality of life:</p>
+
+            <div class="brain-tips">
+                <div class="brain-tip">
+                    <h4>Exercise Regularly</h4>
+                    <p>Aerobic exercise increases BDNF, a protein that supports neuron growth.</p>
+                </div>
+
+                <div class="brain-tip">
+                    <h4>Mediterranean Diet</h4>
+                    <p>Associated with 30-35% lower risk of cognitive impairment.</p>
+                </div>
+
+                <div class="brain-tip">
+                    <h4>Sleep Well</h4>
+                    <p>Deep sleep clears brain toxins like beta-amyloid linked to Alzheimer's.</p>
+                </div>
+
+                <div class="brain-tip">
+                    <h4>Mental Challenges</h4>
+                    <p>Learn new skills to create new neural pathways and strengthen connections.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>Longevity Research Updates</h2>
+            <p>Subscribe to receive monthly science-based tips on healthy aging:</p>
+
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </section>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+    <script>
+        // Newsletter Form Submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            // In a real implementation, you would send this to your server
+            alert(`Thank you for subscribing with ${email}! You'll receive our next longevity update.`);
+            this.querySelector('input').value = '';
+        });
+
+        // Animate cards on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.pillar-card, .food-item, .habit-item, .brain-tip');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work-Life Balance | Inkflowlife</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f3460;
+            --secondary: #1a1a2e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --light: #f8f1f1;
+            --text: #16213e;
+            --text-light: #7f8c8d;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.8;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .navbar-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .navbar-logo i {
+            margin-right: 0.8rem;
+            color: var(--gold);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .navbar-logo:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .navbar-logo:hover i {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .navbar-links a i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .navbar-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .navbar-links a:hover i {
+            transform: scale(1.5) rotate(15deg);
+            color: var(--accent);
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.9), rgba(26, 26, 46, 0.9));
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+
+        .balance-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .balance-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .balance-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .balance-card:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .balance-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .balance-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-right: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .balance-card:hover .balance-icon {
+            transform: rotate(15deg) scale(1.2);
+            color: var(--gold);
+        }
+
+        .balance-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .balance-description {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.5) rotate(15deg);
+            color: var(--accent);
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--text);
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+            background: white;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+
+        .quote i {
+            position: absolute;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.1;
+        }
+
+        .quote i:first-child {
+            top: 10px;
+            left: 10px;
+        }
+
+        .quote i:last-child {
+            bottom: 10px;
+            right: 10px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem;
+            text-align: center;
+            margin: 4rem 0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: fadeInScale 0.8s ease-out 0.9s forwards;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form button:hover {
+            background: #d90429;
+            transform: scale(1.05);
+        }
+
+        .newsletter-form button i {
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .footer-links a i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-links a:hover i {
+            transform: scale(1.5) rotate(15deg);
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .navbar-links {
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .balance-card {
+                padding: 2rem;
+            }
+
+            .newsletter {
+                padding: 3rem 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 50px;
+                margin-bottom: 1rem;
+            }
+
+            .newsletter-form button {
+                border-radius: 50px;
+                padding: 1rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-icon {
+                font-size: 3rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .balance-title {
+                font-size: 1.5rem;
+            }
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Lifestyle & Travel.html" class="navbar-logo">
+            <i class="fas fa-balance-scale"></i>Inkflowlife
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="../signin.html"><i class="fas fa-user-circle"></i> Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">Work-Life Balance</h1>
+        <p class="hero-subtitle">Achieving harmony between professional success and personal fulfillment in the modern
+            world</p>
+        <div class="hero-icon">
+            <i class="fas fa-balance-scale-right"></i>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="section-title">
+            <i class="fas fa-heartbeat"></i>
+            <h2>Why Balance Matters</h2>
+        </div>
+
+        <!-- Importance Card -->
+        <div class="balance-card">
+            <div class="balance-header">
+                <div class="balance-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3 class="balance-title">The Value of Equilibrium</h3>
+            </div>
+            <p class="balance-description">
+                Maintaining proper boundaries between work and personal life affects every aspect of our wellbeing, from
+                physical health to career longevity. In our always-connected digital age, achieving this balance has
+                become both more challenging and more crucial than ever.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <p class="feature-text">Chronic overwork leads to sleep deprivation and increased risk of serious
+                        health conditions</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <p class="feature-text">Constant work pressure contributes to anxiety, depression, and burnout</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <p class="feature-text">Neglecting personal relationships leads to isolation and damaged connections
+                    </p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <p class="feature-text">Those who maintain boundaries often have more sustainable, successful
+                        careers</p>
+                </div>
+            </div>
+
+            <blockquote class="quote">
+                <i class="fas fa-quote-left"></i>
+                <i class="fas fa-quote-right"></i>
+                "You will never feel truly satisfied by work until you are satisfied by life." — Heather Schuck, The
+                Working Mom Manifesto
+            </blockquote>
+        </div>
+
+        <!-- Strategies Card -->
+        <div class="balance-card">
+            <div class="balance-header">
+                <div class="balance-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="balance-title">Practical Strategies</h3>
+            </div>
+            <p class="balance-description">
+                Implementing these practical approaches can help create healthier boundaries between professional and
+                personal life:
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-border-style"></i>
+                    </div>
+                    <div>
+                        <h4>Set Clear Boundaries</h4>
+                        <p class="feature-text">Establish firm rules about when work begins and ends, including no email
+                            after 7pm and work-free weekends</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div>
+                        <h4>Prioritize Ruthlessly</h4>
+                        <p class="feature-text">Use the Eisenhower Matrix to categorize tasks by urgency and importance
+                        </p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-slash"></i>
+                    </div>
+                    <div>
+                        <h4>Master Saying No</h4>
+                        <p class="feature-text">Practice polite but firm refusals for non-essential requests</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h4>Schedule Personal Time First</h4>
+                        <p class="feature-text">Block time for exercise, family meals, and hobbies before work fills
+                            your calendar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Card -->
+        <div class="balance-card">
+            <div class="balance-header">
+                <div class="balance-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="balance-title">Technology: Help or Hindrance?</h3>
+            </div>
+            <p class="balance-description">
+                While technology enables constant connectivity, we can harness it to protect our boundaries rather than
+                erode them:
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell-slash"></i>
+                    </div>
+                    <div>
+                        <h4>Notification Management</h4>
+                        <p class="feature-text">Turn off non-essential notifications outside work hours</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Calendar Blocking</h4>
+                        <p class="feature-text">Schedule focus time and breaks like you would meetings</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <h4>Time Tracking</h4>
+                        <p class="feature-text">Use apps to understand where your time actually goes</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="balance-description" style="margin-top: 2rem;">
+                Remember: Technology should serve you, not control you. Regular digital detoxes can help reset unhealthy
+                patterns.
+            </p>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <h2>Join Our Wellness Community</h2>
+            <p>Subscribe to receive exclusive content, productivity tips, and strategies for achieving better work-life
+                balance.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>True success includes professional achievement and personal fulfillment in equal measure.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../social.html"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="../social.html"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <p class="copyright">&copy; 2025 Inkflowlife. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Enhanced animations with Intersection Observer
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animate elements when they come into view
+            const animateOnScroll = function () {
+                const elements = document.querySelectorAll('.balance-card, .feature-item, .quote');
+
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+
+                    if (elementPosition < screenPosition) {
+                        element.style.animationPlayState = 'running';
+                    }
+                });
+            };
+
+            // Run once on load
+            animateOnScroll();
+
+            // Run on scroll
+            window.addEventListener('scroll', animateOnScroll);
+
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('button, .navbar-links a');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    const x = e.clientX - e.target.getBoundingClientRect().left;
+                    const y = e.clientY - e.target.getBoundingClientRect().top;
+
+                    const ripple = document.createElement('span');
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 1000);
+                });
+            });
+
+            // Floating animation for balance icons
+            const balanceIcons = document.querySelectorAll('.balance-icon');
+
+            balanceIcons.forEach((icon, index) => {
+                icon.style.animation = `float 3s ease-in-out ${index * 0.2}s infinite`;
+            });
+        });
+    </script>
+</body>
+
+</html>

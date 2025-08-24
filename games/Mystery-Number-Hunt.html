@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔢 Mystery Number Hunt</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --danger: #ff7675;
+            --success: #55efc4;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--light);
+            padding: 80px 0;
+            /* Space for fixed navbar and footer */
+        }
+
+        /* Navbar styles */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(51, 51, 51, 0.9);
+            padding: 15px 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #ffa500;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(51, 51, 51, 0.9);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: #ffa500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 20px 0;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .difficulty-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .easy {
+            background: var(--success);
+            color: var(--dark);
+        }
+
+        .medium {
+            background: #fdcb6e;
+            color: var(--dark);
+        }
+
+        .hard {
+            background: #e17055;
+            color: white;
+        }
+
+        .expert {
+            background: var(--danger);
+            color: white;
+        }
+
+        .game-area {
+            display: none;
+        }
+
+        .range-info {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .guess-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #5649d6;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            min-height: 2rem;
+        }
+
+        .attempts-left {
+            font-weight: bold;
+            color: var(--danger);
+        }
+
+        .history {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .powerups {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .powerup-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .powerup-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .powerup-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            gap: 10px;
+        }
+
+        .score-card {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            flex: 1;
+        }
+
+        .score-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .new-game-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: none;
+            width: 100%;
+        }
+
+        .new-game-btn:hover {
+            background: #e84393;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #2d3436;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .modal p,
+        .modal ul {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .modal ul {
+            padding-left: 1.5rem;
+        }
+
+        .modal li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 70px 0 60px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .game-container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .difficulty-btn {
+                min-width: 100px;
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .powerup-btn {
+                font-size: 0.8rem;
+                padding: 0.5rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <nav>
+        <ul>
+            <li>
+                <a href="../allGames.html">
+                    <i class="fas fa-gamepad"></i> Games
+                </a>
+            </li>
+            <li>
+                <a href="../category.html">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+            </li>
+            <li>
+                <a id="howToPlayBtn">
+                    <i class="fas fa-question-circle"></i> How to Play
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+
+
+
+
+    <div class="game-container">
+        <h1>🔢 Mystery Number Hunt</h1>
+
+        <div class="difficulty-btns">
+            <button class="difficulty-btn easy" data-difficulty="easy">Easy (1-50)</button>
+            <button class="difficulty-btn medium" data-difficulty="medium">Medium (1-100)</button>
+            <button class="difficulty-btn hard" data-difficulty="hard">Hard (1-200)</button>
+            <button class="difficulty-btn expert" data-difficulty="expert">Expert (1-500)</button>
+        </div>
+
+        <div class="game-area">
+            <p class="range-info">Guess a number between <span class="range-min">1</span> and <span
+                    class="range-max">50</span></p>
+            <input type="number" class="guess-input" placeholder="Enter your guess">
+            <button class="submit-btn">Submit Guess</button>
+            <p class="message"></p>
+            <p>Attempts left: <span class="attempts-left">10</span></p>
+
+            <div class="history">
+                <p>Previous guesses:</p>
+                <div class="history-list"></div>
+            </div>
+
+            <div class="powerups">
+                <button class="powerup-btn" id="extra-guess">+1 Guess</button>
+                <button class="powerup-btn" id="range-reveal">🔍 Narrow Range</button>
+                <button class="powerup-btn" id="fifty-fifty">50/50 Hint</button>
+            </div>
+
+            <div class="score-board">
+                <div class="score-card">
+                    <p>Score</p>
+                    <p class="score-value" id="score">0</p>
+                </div>
+                <div class="score-card">
+                    <p>High Score</p>
+                    <p class="score-value" id="high-score">0</p>
+                </div>
+            </div>
+
+            <button class="new-game-btn">🔄 New Game</button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <p>Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a></p>
+        <p>Test your guessing skills in this exciting number challenge!</p>
+    </footer>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div class="modal" id="howToPlayModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeHowToPlay">&times;</span>
+            <h2>How to Play Mystery Number Hunt</h2>
+            <p>Welcome to Mystery Number Hunt! Here's how to play:</p>
+
+            <h3>🎯 Game Objective</h3>
+            <p>Guess the secret number within the given range using the fewest attempts possible.</p>
+
+            <h3>🎮 Gameplay</h3>
+            <ul>
+                <li>Select a difficulty level to begin (Easy, Medium, Hard, Expert)</li>
+                <li>Enter your guess in the input field and submit it</li>
+                <li>You'll get feedback if your guess is too high or too low</li>
+                <li>Use your attempts wisely to find the number</li>
+            </ul>
+
+            <h3>⚡ Power-Ups</h3>
+            <ul>
+                <li><strong>+1 Guess</strong>: Get an extra attempt</li>
+                <li><strong>Narrow Range</strong>: Reduces the possible number range by 20%</li>
+                <li><strong>50/50 Hint</strong>: Eliminates half of the wrong numbers</li>
+            </ul>
+
+            <h3>🏆 Scoring</h3>
+            <ul>
+                <li>+100 points for correct guess</li>
+                <li>Bonus points for remaining attempts</li>
+                <li>-10 points for each wrong guess</li>
+                <li>Try to beat your high score!</li>
+            </ul>
+
+            <h3>💡 Tips</h3>
+            <ul>
+                <li>Start with a guess in the middle of the range</li>
+                <li>Use the feedback to eliminate large portions of numbers</li>
+                <li>Save power-ups for when you really need them</li>
+            </ul>
+
+            <p>Good luck and have fun!</p>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        // Game state
+        const game = {
+            targetNumber: 0,
+            attempts: 0,
+            maxAttempts: 10,
+            minRange: 1,
+            maxRange: 50,
+            difficulty: "easy",
+            score: 0,
+            highScore: localStorage.getItem("highScore") || 0,
+            gameActive: false,
+            powerups: {
+                extraGuess: 1,
+                rangeReveal: 1,
+                fiftyFifty: 1
+            }
+        };
+
+        // DOM elements
+        const elements = {
+            difficultyBtns: document.querySelectorAll(".difficulty-btn"),
+            gameArea: document.querySelector(".game-area"),
+            rangeMin: document.querySelector(".range-min"),
+            rangeMax: document.querySelector(".range-max"),
+            guessInput: document.querySelector(".guess-input"),
+            submitBtn: document.querySelector(".submit-btn"),
+            message: document.querySelector(".message"),
+            historyList: document.querySelector(".history-list"),
+            attemptsLeft: document.querySelector(".attempts-left"),
+            newGameBtn: document.querySelector(".new-game-btn"),
+            scoreDisplay: document.getElementById("score"),
+            highScoreDisplay: document.getElementById("high-score"),
+            extraGuessBtn: document.getElementById("extra-guess"),
+            rangeRevealBtn: document.getElementById("range-reveal"),
+            fiftyFiftyBtn: document.getElementById("fifty-fifty"),
+            howToPlayBtn: document.getElementById("howToPlayBtn"),
+            howToPlayModal: document.getElementById("howToPlayModal"),
+            closeHowToPlay: document.getElementById("closeHowToPlay")
+        };
+
+        // Difficulty settings
+        const difficultySettings = {
+            easy: { min: 1, max: 50, attempts: 10 },
+            medium: { min: 1, max: 100, attempts: 7 },
+            hard: { min: 1, max: 200, attempts: 5 },
+            expert: { min: 1, max: 500, attempts: 3 }
+        };
+
+        // Initialize game
+        function init() {
+            updateHighScoreDisplay();
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Difficulty buttons
+            elements.difficultyBtns.forEach(btn => {
+                btn.addEventListener("click", () => setDifficulty(btn.dataset.difficulty));
+            });
+
+            // Submit guess
+            elements.submitBtn.addEventListener("click", checkGuess);
+            elements.guessInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") checkGuess();
+            });
+
+            // New game button
+            elements.newGameBtn.addEventListener("click", startNewGame);
+
+            // Power-ups
+            elements.extraGuessBtn.addEventListener("click", useExtraGuess);
+            elements.rangeRevealBtn.addEventListener("click", useRangeReveal);
+            elements.fiftyFiftyBtn.addEventListener("click", useFiftyFifty);
+
+            // How to Play modal
+            elements.howToPlayBtn.addEventListener("click", () => {
+                elements.howToPlayModal.style.display = "flex";
+            });
+
+            elements.closeHowToPlay.addEventListener("click", () => {
+                elements.howToPlayModal.style.display = "none";
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener("click", (e) => {
+                if (e.target === elements.howToPlayModal) {
+                    elements.howToPlayModal.style.display = "none";
+                }
+            });
+        }
+
+        // Set difficulty level
+        function setDifficulty(level) {
+            game.difficulty = level;
+            game.maxRange = difficultySettings[level].max;
+            game.maxAttempts = difficultySettings[level].attempts;
+
+            // Update UI
+            elements.difficultyBtns.forEach(btn => {
+                btn.classList.remove("active");
+                if (btn.dataset.difficulty === level) btn.classList.add("active");
+            });
+
+            elements.rangeMax.textContent = game.maxRange;
+
+            // Start new game with selected difficulty
+            startNewGame();
+        }
+
+        // Start a new game
+        function startNewGame() {
+            game.targetNumber = Math.floor(Math.random() * game.maxRange) + 1;
+            game.attempts = 0;
+            game.gameActive = true;
+            game.score = 0;
+            game.minRange = 1;
+            game.maxRange = difficultySettings[game.difficulty].max;
+            game.powerups = {
+                extraGuess: 1,
+                rangeReveal: 1,
+                fiftyFifty: 1
+            };
+
+            // Reset UI
+            elements.guessInput.value = "";
+            elements.message.textContent = "";
+            elements.historyList.innerHTML = "<p>Previous guesses:</p>";
+            elements.attemptsLeft.textContent = game.maxAttempts;
+            elements.newGameBtn.style.display = "none";
+            elements.gameArea.style.display = "block";
+            elements.scoreDisplay.textContent = game.score;
+            elements.rangeMin.textContent = game.minRange;
+            elements.rangeMax.textContent = game.maxRange;
+
+            // Enable power-ups
+            elements.extraGuessBtn.disabled = false;
+            elements.rangeRevealBtn.disabled = false;
+            elements.fiftyFiftyBtn.disabled = false;
+
+            elements.guessInput.focus();
+
+            console.log("Target number:", game.targetNumber); // For debugging
+        }
+
+        // Check the player's guess
+        function checkGuess() {
+            if (!game.gameActive) return;
+
+            const guess = parseInt(elements.guessInput.value);
+
+            // Validate input
+            if (isNaN(guess)) {
+                showMessage("Please enter a valid number!", "error");
+                return;
+            }
+
+            if (guess < game.minRange || guess > game.maxRange) {
+                showMessage(`Please enter a number between ${game.minRange} and ${game.maxRange}!`, "error");
+                return;
+            }
+
+            game.attempts++;
+            elements.attemptsLeft.textContent = game.maxAttempts - game.attempts;
+
+            // Add to history
+            const historyItem = document.createElement("div");
+            historyItem.className = "history-item";
+
+            // Check if guess is correct
+            if (guess === game.targetNumber) {
+                // Player wins
+                const pointsEarned = 100 + (game.maxAttempts - game.attempts) * 10;
+                game.score += pointsEarned;
+                updateScore();
+
+                showMessage(
+                    `🎉 Correct! You found the number in ${game.attempts} ${game.attempts === 1 ? "try" : "tries"}! (+${pointsEarned} pts)`,
+                    "success"
+                );
+
+                historyItem.textContent = `✅ ${guess} (Correct!)`;
+                endGame();
+            } else {
+                // Wrong guess
+                game.score = Math.max(0, game.score - 10);
+                updateScore();
+
+                const hint = guess < game.targetNumber ? "Too low!" : "Too high!";
+                showMessage(hint, "error");
+                historyItem.textContent = `❌ ${guess} (${hint})`;
+
+                // Check if out of attempts
+                if (game.attempts >= game.maxAttempts) {
+                    showMessage(`Game Over! The number was ${game.targetNumber}.`, "error");
+                    endGame();
+                }
+            }
+
+            elements.historyList.appendChild(historyItem);
+            elements.guessInput.value = "";
+            elements.guessInput.focus();
+        }
+
+        // Show message with style
+        function showMessage(text, type) {
+            elements.message.textContent = text;
+            elements.message.style.color = type === "error" ? "#ff7675" : "#55efc4";
+        }
+
+        // End the game
+        function endGame() {
+            game.gameActive = false;
+            elements.newGameBtn.style.display = "block";
+            updateHighScore();
+        }
+
+        // Update score display
+        function updateScore() {
+            elements.scoreDisplay.textContent = game.score;
+        }
+
+        // Update high score
+        function updateHighScore() {
+            if (game.score > game.highScore) {
+                game.highScore = game.score;
+                localStorage.setItem("highScore", game.highScore);
+                updateHighScoreDisplay();
+            }
+        }
+
+        // Update high score display
+        function updateHighScoreDisplay() {
+            elements.highScoreDisplay.textContent = game.highScore;
+        }
+
+        // Power-up: Extra Guess
+        function useExtraGuess() {
+            if (game.powerups.extraGuess > 0 && game.gameActive) {
+                game.maxAttempts++;
+                elements.attemptsLeft.textContent = game.maxAttempts - game.attempts;
+                game.powerups.extraGuess--;
+                elements.extraGuessBtn.disabled = true;
+                showMessage("+1 guess added!", "success");
+            }
+        }
+
+        // Power-up: Range Reveal
+        function useRangeReveal() {
+            if (game.powerups.rangeReveal > 0 && game.gameActive) {
+                const range = Math.floor(game.maxRange * 0.2); // Narrow by 20%
+                game.minRange = Math.max(1, game.targetNumber - range);
+                game.maxRange = Math.min(difficultySettings[game.difficulty].max, game.targetNumber + range);
+
+                elements.rangeMin.textContent = game.minRange;
+                elements.rangeMax.textContent = game.maxRange;
+
+                game.powerups.rangeReveal--;
+                elements.rangeRevealBtn.disabled = true;
+                showMessage(`Range narrowed to ${game.minRange}-${game.maxRange}`, "success");
+            }
+        }
+
+        // Power-up: 50/50 Hint
+        function useFiftyFifty() {
+            if (game.powerups.fiftyFifty > 0 && game.gameActive) {
+                // Eliminate half of the remaining wrong numbers
+                const wrongNumbers = [];
+                for (let i = game.minRange; i <= game.maxRange; i++) {
+                    if (i !== game.targetNumber) wrongNumbers.push(i);
+                }
+
+                // Randomly remove half
+                for (let i = 0; i < Math.floor(wrongNumbers.length / 2); i++) {
+                    const randomIndex = Math.floor(Math.random() * wrongNumbers.length);
+                    wrongNumbers.splice(randomIndex, 1);
+                }
+
+                // Show hint
+                showMessage(`The number is NOT one of these: ${wrongNumbers.slice(0, 5).join(", ")}${wrongNumbers.length > 5 ? "..." : ""}`, "success");
+
+                game.powerups.fiftyFifty--;
+                elements.fiftyFiftyBtn.disabled = true;
+            }
+        }
+
+        // Start the game when page loads
+        window.addEventListener("DOMContentLoaded", init);
+    </script>
+
+
+
+
+</body>
+
+</html>

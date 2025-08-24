@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology & AI Learning</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/technology.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+
+
+
+    <header class="header">
+        <!-- first-nav -->
+        <div class="daraz-navbar">
+            <div class="top-nav">
+                <div class="container">
+                    <div class="top-nav-left">
+                        <!-- Main Navigation Items -->
+                        <a href="./index.html" id="content"><i class="fas fa-quran"></i> Home</a>
+                        <a href="./category.html" id="content"><i class="fas fa-list"></i> Categories</a>
+                        <a href="./services.html" id="content"><i class="fas fa-concierge-bell"></i> Services</a>
+                        <a href="./blog.html" id="content"><i class="fas fa-blog"></i> Blog</a>
+                    </div>
+
+                    <div>
+                        <a href="./technology.html" id="content"><i class="fas fa-microchip"></i> Technology</a>
+                    </div>
+
+                    <div class="top-nav-right">
+                        <a href="./signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                        <a href="./signin.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                        <a href="./support.html"><i class="fas fa-headset"></i> Help</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- navbar for mobile -->
+        <div class="buttons d-none">
+            <div class="btns">
+                <ul class="inner-buttons">
+                    <!-- Home Dropdown -->
+                    <li class="outer-buttons first has-dropdown">
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <!-- Categories Dropdown -->
+                    <li class="outer-buttons first">
+                        <a href="stories.html">
+                            <i class="fas fa-th-large"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+
+                    <!-- More Dropdown -->
+                    <li class="outer-buttons first has-dropdown">
+                        <a href="#">
+                            <i class="fas fa-ellipsis-h"></i>
+                            <span>More</span>
+                        </a>
+                        <ul class="dropdown-menus">
+                            <li><a href="./blog.html"><i class="fas fa-blog"></i><span>Blog</span></a></li>
+                            <li><a href="services.html"><i class="fas fa-concierge-bell"></i><span>Services</span></a>
+                            </li>
+                            <li><a href="./support.html"><i class="fas fa-headset"></i> <span>Help</span></a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Sign Up -->
+                    <li class="outer-buttons first">
+                        <a href="signup.html">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </li>
+
+                    <!-- Sign In -->
+                    <li class="outer-buttons first">
+                        <a href="signin.html">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="search">
+            <!-- Search button -->
+            <button class="search-btn" id="searchBtn"></button>
+            <!-- Search container -->
+            <div class="search-container" id="searchContainer">
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+
+    <!-- Dark Mode Toggle -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+        <span class="theme-toggle-label">Dark Mode</span>
+    </div>
+
+
+
+
+
+
+    <main class="main">
+        <!-- Technology Section -->
+        <section id="technology" class="category-section">
+            <h2 class="category-title">Technology <i class="fas fa-microchip"></i></h2>
+            <div class="tech-list">
+                <!-- AI & Machine Learning -->
+                <a href="./technology/AI-Machine-Learning.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-robot"></i> AI & Machine Learning</h3>
+                        <p class="tech-desc">Transforming industries with intelligent automation. Powering predictive
+                            analytics and smart decision-making.</p>
+                    </div>
+                </a>
+
+                <!-- Cybersecurity Trends -->
+                <a href="./technology/Cybersecurity-Trends.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-shield-alt"></i> Cybersecurity Trends</h3>
+                        <p class="tech-desc">Essential protection against evolving threats. Cutting-edge encryption and
+                            data security solutions.</p>
+                    </div>
+                </a>
+
+                <!-- Latest Gadgets -->
+                <a href="./technology/Latest-Gadgets.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-mobile-alt"></i> Latest Gadgets</h3>
+                        <p class="tech-desc">Innovative tech from wearables to smart homes. Discover devices enhancing
+                            daily productivity.</p>
+                    </div>
+                </a>
+
+                <!-- Software Development -->
+                <a href="./technology/Software-Development.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-code"></i> Software Development</h3>
+                        <p class="tech-desc">Building the digital future with modern tools. Explore languages and
+                            frameworks shaping technology.</p>
+                    </div>
+                </a>
+
+                <!-- Cloud Computing -->
+                <a href="./technology/Cloud-Computing.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-cloud"></i> Cloud Computing</h3>
+                        <p class="tech-desc">Revolutionizing data storage and processing. Scalable solutions for modern
+                            business needs.</p>
+                    </div>
+                </a>
+
+                <!-- Blockchain Technology -->
+                <a href="./technology/Blockchain-Technology.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-link"></i> Blockchain Technology</h3>
+                        <p class="tech-desc">Decentralized solutions transforming finance. Secure digital identity
+                            verification systems.</p>
+                    </div>
+                </a>
+
+                <!-- Internet of Things (IoT) -->
+                <a href="./technology/Internet-Things.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-wifi"></i> Internet of Things</h3>
+                        <p class="tech-desc">Connecting everyday devices to the internet. Smart homes and industrial
+                            automation solutions.</p>
+                    </div>
+                </a>
+
+                <!-- Augmented Reality (AR) -->
+                <a href="./technology/Augmented-Reality.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-vr-cardboard"></i> Augmented Reality</h3>
+                        <p class="tech-desc">Enhancing reality with digital overlays. Gaming, education, and retail
+                            applications.</p>
+                    </div>
+                </a>
+
+                <!-- Virtual Reality (VR) -->
+                <a href="./technology/Virtual-Reality.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-vr-cardboard"></i> Virtual Reality</h3>
+                        <p class="tech-desc">Fully immersive digital environments. Training, tourism, and therapeutic
+                            uses.</p>
+                    </div>
+                </a>
+
+                <!-- 5G Technology -->
+                <a href="./technology/5G-Technology.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-bolt"></i> 5G Technology</h3>
+                        <p class="tech-desc">Faster speeds and lower latency. Enabling IoT expansion and autonomous
+                            networks.</p>
+                    </div>
+                </a>
+
+                <!-- Quantum Computing -->
+                <a href="./technology/Quantum-Computing.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-atom"></i> Quantum Computing</h3>
+                        <p class="tech-desc">Solving complex problems exponentially faster. Advancing drug discovery and
+                            research.</p>
+                    </div>
+                </a>
+
+                <!-- Robotics -->
+                <a href="./technology/Robotics.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-robot"></i> Robotics</h3>
+                        <p class="tech-desc">Combining AI with mechanical engineering. Surgical robots and automation
+                            solutions.</p>
+                    </div>
+                </a>
+
+                <!-- Big Data -->
+                <a href="./technology/Big-Data.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-database"></i> Big Data</h3>
+                        <p class="tech-desc">Extracting insights from massive datasets. Predictive modeling and
+                            visualization.</p>
+                    </div>
+                </a>
+
+                <!-- Edge Computing -->
+                <a href="./technology/Edge-Computing.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-network-wired"></i> Edge Computing</h3>
+                        <p class="tech-desc">Processing data closer to its source. Enabling real-time analytics.</p>
+                    </div>
+                </a>
+
+                <!-- Digital Twins -->
+                <a href="./technology/Digital-Twins.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-clone"></i> Digital Twins</h3>
+                        <p class="tech-desc">Virtual replicas of physical systems. Simulation and monitoring tools.</p>
+                    </div>
+                </a>
+
+                <!-- Metaverse Technologies -->
+                <a href="./technology/Metaverse-Technologies.html" class="tech-link">
+                    <div class="tech-item">
+                        <h3 class="tech-title"><i class="fas fa-globe"></i> Metaverse</h3>
+                        <p class="tech-desc">Blending VR, AR and social platforms. Virtual workspaces and economies.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-feather"></i>
+                        <span>inkflowlife</span>
+                    </div>
+                    <p class="footer-about-text">
+                        Your premier destination for insightful content on technology, health, finance, and
+                        lifestyle.
+                        We strive to deliver quality information to enrich your daily life.
+                    </p>
+                    <div class="footer-social">
+                        <a href="social.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="social.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="social.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="social.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="social.html" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Links Columns -->
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-title">Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                            <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                            <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                            <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-title">Categories</h4>
+                        <ul>
+                            <li>
+                                <a href="technology.html"><i class="fas fa-laptop-code"></i> Technology</a>
+                            </li>
+
+                            <li>
+                                <a href="Health & Wellness.html"><i class="fas fa-heartbeat"></i>
+                                    Health & Wellness
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="Finance & Investing.html"><i class="fas fa-chart-line"></i>
+                                    Finance & Investing
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="Digital Marketing .html"><i class="fas fa-bullhorn"></i>
+                                    Digital Marketing
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="Lifestyle & Travel.html"><i class="fas fa-globe"></i>
+                                    Lifestyle & Travel
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4 class="footer-title">Legal</h4>
+                        <ul>
+                            <li>
+                                <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                            </li>
+                            <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of
+                                    Service</a></li>
+                            <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                            </li>
+                            <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; <span id="year"></span> inkflowlife. All rights reserved.
+                </div>
+                <div class="footer-legal-links">
+                    <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a> |
+                    <a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+    
+
+    <script>
+        // Search functionality
+        const searchBtn = document.getElementById('searchBtn');
+        const searchContainer = document.getElementById('searchContainer');
+
+        // Toggle search bar visibility
+        searchBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            searchContainer.classList.toggle('active');
+            if (searchContainer.classList.contains('active')) {
+                searchContainer.querySelector('input').focus();
+            }
+        });
+
+        // Close search when clicking anywhere else
+        document.addEventListener('click', function (e) {
+            if (!searchContainer.contains(e.target) && e.target !== searchBtn) {
+                searchContainer.classList.remove('active');
+            }
+        });
+
+        // Prevent search container clicks from closing it
+        searchContainer.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeLabel = document.querySelector('.theme-toggle-label');
+
+        // Check for saved user preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            body.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeLabel.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // Update label text based on current mode
+        if (body.classList.contains('dark-mode')) {
+            themeLabel.textContent = 'Light Mode';
+        }
+
+        // Add animation to tech items
+        const techItems = document.querySelectorAll('.tech-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        techItems.forEach((item, index) => {
+            item.style.opacity = 0;
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = `all 0.4s ease ${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Back to top button visibility
+        const backToTopButton = document.querySelector('.fabs');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+
+</html>

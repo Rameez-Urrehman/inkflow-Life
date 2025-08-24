@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Planning Guide | Maximize Your Savings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Mobile-first approach */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 1rem;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .navbar-links {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background-color: white;
+            flex-direction: column;
+            padding: 1rem;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-150%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            display: flex;
+            gap: 0;
+        }
+
+        .navbar-links.active {
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggler {
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Calculator Section */
+        .section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Results */
+        .results {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        /* Strategies */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .strategy-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .strategy-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tips */
+        .tip-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tip-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1rem 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+                padding: 0;
+            }
+
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .navbar-links {
+                position: static;
+                flex-direction: row;
+                background: none;
+                box-shadow: none;
+                transform: none;
+                padding: 0;
+                gap: 1.5rem;
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 0;
+                border: none;
+            }
+
+            .navbar-toggler {
+                display: none;
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .strategies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calculator-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 992px) {
+            .container {
+                max-width: 960px;
+            }
+
+            .hero {
+                padding: 5rem 0;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .strategies-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1140px;
+            }
+        }
+
+        /* Special cases for very small phones */
+        @media (max-width: 400px) {
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+
+        a{
+            text-decoration: none;
+            list-style-type: none;
+            color: black;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <nav class="navbar">
+        <a href="../Finance & Investing.html" class="navbar-logo">
+            <i class="fas fa-calculator logo-icon"></i>TaxSavvy
+        </a>
+        <button class="navbar-toggler" id="navbarToggler">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-links" id="navbarLinks">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Smart Tax Planning for Maximum Savings</h1>
+                <p class="hero-subtitle">Discover personalized strategies to reduce your tax burden</p>
+                <a href="#calculator" class="hero-cta">Calculate Your Savings</a>
+            </div>
+        </section>
+
+
+
+
+        <!-- Calculator Section -->
+        <section class="section" id="calculator">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tax Savings Calculator</h2>
+                    <p>Estimate your potential tax savings based on your income</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label for="filing-status">Filing Status</label>
+                        <select id="filing-status" class="form-control">
+                            <option value="single">Single</option>
+                            <option value="married-joint">Married Filing Jointly</option>
+                            <option value="married-separate">Married Filing Separately</option>
+                            <option value="head-household">Head of Household</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annual-income">Annual Income</label>
+                        <input type="number" id="annual-income" class="form-control" placeholder="e.g., $75,000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" class="form-control">
+                            <option value="CA">California</option>
+                            <option value="TX">Texas</option>
+                            <option value="NY">New York</option>
+                            <option value="FL">Florida</option>
+                            <option value="IL">Illinois</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="standard-deduction">Standard Deduction</label>
+                        <input type="number" id="standard-deduction" class="form-control" placeholder="e.g., $12,950">
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="calculateTaxSavings()">Calculate Savings</button>
+                        <button class="btn btn-outline" onclick="resetCalculator()">Reset Form</button>
+                    </div>
+
+                    <div class="results" id="results">
+                        <h3>Your Tax Savings Projection</h3>
+                        <div class="result-item">
+                            <span>Estimated Tax Liability:</span>
+                            <span id="tax-liability">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Potential Tax Savings:</span>
+                            <span class="positive" id="tax-savings">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Effective Tax Rate:</span>
+                            <span id="effective-rate">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- Strategies Section -->
+        <section class="section" style="background-color: #f5f7ff;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tax Reduction Strategies</h2>
+                    <p>Explore approaches to reduce your tax burden</p>
+                </div>
+
+                <div class="strategies-grid">
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3>Retirement Contributions</h3>
+                        <p>Maximize 401(k), IRA contributions to reduce taxable income while building your nest egg.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Homeowner Benefits</h3>
+                        <p>Leverage mortgage interest deductions and property tax write-offs.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Education Savings</h3>
+                        <p>Use 529 plans and education credits to save on taxes while investing in education.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Health Savings</h3>
+                        <p>HSAs offer triple tax advantages for qualified medical expenses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- Tips Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Tax Planning Tips</h2>
+                    <p>Actionable advice to reduce your tax liability</p>
+                </div>
+
+                <div class="card">
+                    <div class="tip-item">
+                        <div>
+                            <h4>Contribute to retirement accounts</h4>
+                            <p>Reduce taxable income while saving for the future with 401(k), IRA, and other retirement
+                                plans.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div>
+                            <h4>Harvest tax losses</h4>
+                            <p>Offset capital gains with strategic investment losses to minimize your tax burden.</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-item">
+                        <div>
+                            <h4>Maximize HSA contributions</h4>
+                            <p>Get triple tax benefits for medical expenses - deductible contributions, tax-free growth.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- FAQ Section -->
+        <section class="section" style="background-color: #f5f7ff;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Get answers to common tax planning questions</p>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>When should I start tax planning?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The best time to start tax planning is at the beginning of the year. Tax planning is most
+                            effective when implemented throughout the year rather than waiting until December.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What's the difference between tax credits and deductions?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tax deductions reduce your taxable income, while tax credits directly reduce your tax
+                            liability
+                            dollar-for-dollar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>TaxSavvy</h3>
+                    <p>Helping individuals optimize their tax strategies since 2015.</p>
+                </div>
+
+                <div class="footer-column">
+                    <ul class="footer-links">
+                        <li> <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a></li>
+                        <li><a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a></li>
+                        <li>  <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 TaxSavvy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <script>
+        // Mobile menu toggle
+        const navbarToggler = document.getElementById('navbarToggler');
+        const navbarLinks = document.getElementById('navbarLinks');
+
+        navbarToggler.addEventListener('click', function () {
+            navbarLinks.classList.toggle('active');
+            navbarToggler.innerHTML = navbarLinks.classList.contains('active') ?
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Tax calculator
+        function calculateTaxSavings() {
+            // Get input values
+            const filingStatus = document.getElementById('filing-status').value;
+            const annualIncome = parseFloat(document.getElementById('annual-income').value) || 75000;
+            const standardDeduction = parseFloat(document.getElementById('standard-deduction').value) || 12950;
+
+            // Simplified tax calculation
+            let taxLiability = 0;
+            if (filingStatus === 'single') {
+                if (annualIncome <= 10275) taxLiability = annualIncome * 0.10;
+                else if (annualIncome <= 41775) taxLiability = 1027.50 + (annualIncome - 10275) * 0.12;
+                else if (annualIncome <= 89075) taxLiability = 4807.50 + (annualIncome - 41775) * 0.22;
+                else if (annualIncome <= 170050) taxLiability = 15213.50 + (annualIncome - 89075) * 0.24;
+                else if (annualIncome <= 215950) taxLiability = 34647.50 + (annualIncome - 170050) * 0.32;
+                else if (annualIncome <= 539900) taxLiability = 49335.50 + (annualIncome - 215950) * 0.35;
+                else taxLiability = 162718 + (annualIncome - 539900) * 0.37;
+            }
+
+            // Apply standard deduction
+            taxLiability = Math.max(0, taxLiability - standardDeduction * 0.22); // Simplified
+
+            // Calculate potential savings
+            const taxWithoutStrategies = annualIncome * 0.22; // Average rate
+            const taxSavings = taxWithoutStrategies - taxLiability;
+
+            // Effective tax rate
+            const effectiveRate = (taxLiability / annualIncome * 100).toFixed(1);
+
+            // Display results
+            document.getElementById('tax-liability').textContent = '$' + taxLiability.toFixed(0);
+            document.getElementById('tax-savings').textContent = '$' + taxSavings.toFixed(0);
+            document.getElementById('effective-rate').textContent = effectiveRate + '%';
+
+            // Show results
+            document.getElementById('results').classList.add('show');
+
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('results').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }, 300);
+        }
+
+        function resetCalculator() {
+            // Clear all input fields
+            const inputs = document.querySelectorAll('input[type="number"], select');
+            inputs.forEach(input => {
+                if (input.id !== 'filing-status' && input.id !== 'state') {
+                    input.value = '';
+                }
+            });
+
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+        }
+    </script>
+
+
+
+
+</body>
+
+</html>

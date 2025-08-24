@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Inkflow Life</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/category.css">
+</head>
+
+<body>
+    <div class="side-wrapper">
+
+
+
+
+        <header class="header">
+
+            <!-- first-nav -->
+            <div class="daraz-navbar">
+
+                <div class="top-nav">
+                    <div class="container">
+
+                        <div class="top-nav-left">
+
+                            <!-- Main Navigation Items -->
+                            <a href="./index.html" id="content"><i class="fas fa-home"></i>
+                                Home
+                            </a>
+
+                            <a href="services.html" id="content"><i class="fas fa-concierge-bell"></i> Services</a>
+                            <a href="blog.html" id="content"><i class="fas fa-blog"></i> Blog </a>
+                        </div>
+
+
+                        <div>
+                            <a href="#"> <i class="fas fa-th-large"></i>Inkflowlife Categories</a>
+                        </div>
+
+                        <div class="top-nav-right">
+                            <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                            <a href="signin.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="support.html"><i class="fas fa-headset"></i> Help</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- navbar for mobile -->
+            <div class="buttons d-none">
+                <div class="btns">
+                    <ul class="inner-buttons">
+                        <!-- Home Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="index.html">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+
+                        <!-- About Dropdown -->
+                        <li class="outer-buttons first ">
+                            <a href="./blog.html">
+                                <i class="fas fa-blog"></i>
+                                <span>Blog</span>
+                            </a>
+
+                        </li>
+
+                        <!-- Services Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="#">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>More</span>
+                            </a>
+                            <ul class="dropdown-menus">
+                                <li><a href="./Quran.html"><i class="fas fa-quran"></i><span>Quran Pak</span></a></li>
+                                <li><a href="services.html"><i
+                                            class="fas fa-concierge-bell"></i><span>Services</span></a></li>
+
+                                <li><a href="./support.html"><i class="fas fa-headset"></i> <span>Help</span></a></li>
+                        </li>
+                    </ul>
+                    </li>
+
+                    <!-- Gallery Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signup.html">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </li>
+
+                    <!-- Contact Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signin.html">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="search">
+
+                <!-- Search button -->
+                <button class="search-btn" id="searchBtn"></button>
+
+                <!-- Search container -->
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search...">
+                </div>
+
+            </div>
+
+
+        </header><!-- /.header -->
+
+
+
+
+
+        <!-- Dark Mode Toggle -->
+        <div class="theme-toggle-container">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+            <span class="theme-toggle-label" id="themeLabel">Dark Mode</span>
+        </div>
+
+
+
+
+
+        <main class="main">
+
+            <!-- Categories Section -->
+            <section id="categories" class="category-section">
+                <h2 class="category-title">All Categories <i class="fas fa-list"></i></h2>
+                <div class="categories-list">
+
+                    <!-- Quran Pak -->
+                    <a href="./Quran.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-quran"></i> Quran Pak</h3>
+                            <p class="category-desc">The Quran is the central religious text of Islam, believed by
+                                Muslims to be a revelation from God. It is widely regarded as the finest work in
+                                classical Arabic literature.</p>
+                        </div>
+                    </a>
+
+                    <!-- Quran & Hadith -->
+                    <a href="./quotes.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-book"></i> Quran & Hadith</h3>
+                            <p class="category-desc">Hadith are collections of the sayings and actions of Prophet
+                                Muhammad (PBUH), which along with the Quran form the basis for Islamic law and theology.
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Islamic Stories -->
+                    <a href="./stories.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-book-reader"></i> Islamic Stories</h3>
+                            <p class="category-desc">Collection of stories from Islamic history, prophets' lives, and
+                                moral tales that provide guidance and inspiration for Muslims of all ages.</p>
+                        </div>
+                    </a>
+
+                    <!-- Services -->
+                    <a href="./services.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-concierge-bell"></i> Services</h3>
+                            <p class="category-desc">We offer various services including Islamic counseling, Quran
+                                teaching, and digital services to help you grow spiritually and professionally.</p>
+                        </div>
+                    </a>
+
+                    <!-- Games -->
+                    <a href="./allGames.html" class="category-link" id="content">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-gamepad"></i> Games</h3>
+                            <p class="category-desc">Explore the latest game reviews, industry news, gameplay tips, and
+                                discussions about video game culture and development.</p>
+                        </div>
+                    </a>
+
+                    <!-- Technology -->
+                    <a href="./technology.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-laptop"></i> Technology</h3>
+                            <p class="category-desc">Stay updated with the latest in technology, from gadgets to
+                                software, and how they're changing our world and daily lives.</p>
+                        </div>
+                    </a>
+
+                    <!-- Health & Wellness -->
+                    <a href="./Health & Wellness.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-heartbeat"></i> Health & Wellness</h3>
+                            <p class="category-desc">Discover tips and advice for maintaining physical and mental
+                                health, nutrition, and overall well-being from both modern and Islamic perspectives.</p>
+                        </div>
+                    </a>
+
+                    <!-- Finance & Investing -->
+                    <a href="./Finance & Investing.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-chart-line"></i> Finance & Investing</h3>
+                            <p class="category-desc">Learn about Islamic finance principles, investment strategies, and
+                                how to manage your money in halal ways while growing your wealth.</p>
+                        </div>
+                    </a>
+
+                    <!-- Digital Marketing -->
+                    <a href="./Digital Marketing .html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-bullhorn"></i> Digital Marketing</h3>
+                            <p class="category-desc">Explore digital marketing techniques, social media strategies, and
+                                online branding that align with Islamic business ethics.</p>
+                        </div>
+                    </a>
+
+                    <!-- Lifestyle & Travel -->
+                    <a href="./Lifestyle & Travel.html" class="category-link">
+                        <div class="category-item">
+                            <h3 class="category-name"><i class="fas fa-globe"></i> Lifestyle & Travel</h3>
+                            <p class="category-desc">Discover Muslim-friendly travel destinations, lifestyle tips, and
+                                cultural insights that enrich your life experiences.</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+        </main>
+
+
+
+
+
+        <footer class="footer">
+            <div class="footer-container">
+                <!-- Main Footer Content -->
+                <div class="footer-main">
+                    <!-- About Section -->
+                    <div class="footer-about">
+                        <div class="footer-logo">
+                            <i class="fas fa-feather"></i>
+                            <span>inkflowlife</span>
+                        </div>
+                        <p class="footer-about-text">
+                            Your premier destination for insightful content on technology, health, finance, and
+                            lifestyle.
+                            We strive to deliver quality information to enrich your daily life.
+                        </p>
+                        <div class="footer-social">
+                            <a href="social.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Footer Links Columns -->
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4 class="footer-title">Quick Links</h4>
+                            <ul>
+                                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                                <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                                <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                                <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                                <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Categories</h4>
+                            <ul>
+                                <li>
+                                    <a href="technology.html"><i class="fas fa-laptop-code"></i> Technology</a>
+                                </li>
+
+                                <li>
+                                    <a href="Health & Wellness.html"><i class="fas fa-heartbeat"></i>
+                                        Health & Wellness
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Finance & Investing.html"><i class="fas fa-chart-line"></i>
+                                        Finance & Investing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Digital Marketing .html"><i class="fas fa-bullhorn"></i>
+                                        Digital Marketing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Lifestyle & Travel.html"><i class="fas fa-globe"></i>
+                                        Lifestyle & Travel
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Legal</h4>
+                            <ul>
+                                <li>
+                                    <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                                </li>
+                                <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of
+                                        Service</a></li>
+                                <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                                </li>
+                                <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        &copy; <span id="year"></span> inkflowlife. All rights reserved.
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a> |
+                        <a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+
+
+
+        <!-- Back to Top Button -->
+        <a href="#" class="fabs">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+
+
+
+    </div>
+
+
+    <script>
+        // Search functionality
+        const searchBtn = document.getElementById('searchBtn');
+        const searchContainer = document.getElementById('searchContainer');
+
+        // Toggle search bar visibility
+        searchBtn.addEventListener('click', function (e) {
+            e.stopPropagation(); // Prevent event from bubbling up to document
+            searchContainer.classList.toggle('active');
+
+            // Focus on input when shown
+            if (searchContainer.classList.contains('active')) {
+                searchContainer.querySelector('input').focus();
+            }
+        });
+
+        // Close search when clicking anywhere else
+        document.addEventListener('click', function (e) {
+            if (!searchContainer.contains(e.target) && e.target !== searchBtn) {
+                searchContainer.classList.remove('active');
+            }
+        });
+
+        // Prevent search container clicks from closing it
+        searchContainer.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const themeLabel = document.querySelector('.theme-toggle-label');
+
+        // Check for saved user preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            body.classList.add('dark-mode');
+            themeLabel.textContent = 'Light Mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeLabel.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // Add animation to category items when they come into view
+        const categoryItems = document.querySelectorAll('.category-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        categoryItems.forEach((item, index) => {
+            item.style.opacity = 0;
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = `all 0.4s ease ${index * 0.1}s`;
+            observer.observe(item);
+        });
+
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

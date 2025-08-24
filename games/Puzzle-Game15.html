@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional 15 Puzzle Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --tile-color: #2980b9;
+            --empty-tile-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #16213e;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .puzzle-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1/1;
+            margin: 0 auto;
+            background-color: var(--empty-tile-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            width: 100%;
+            height: 100%;
+            gap: 2px;
+        }
+
+        .tile {
+            background-color: var(--tile-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            user-select: none;
+        }
+
+        .tile:hover {
+            background-color: #3498db;
+            transform: scale(0.98);
+        }
+
+        .tile.empty {
+            background-color: transparent;
+            cursor: default;
+            visibility: hidden;
+        }
+
+        .tile.correct {
+            background-color: #2ecc71;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .difficulty-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .difficulty-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .difficulty-btn.active {
+            background-color: var(--accent-color);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* How to Play section */
+        .how-to-play {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .how-to-play h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .how-to-play ol {
+            padding-left: 1.5rem;
+        }
+
+        .how-to-play li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #16213e;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e94560;
+        }
+
+        .copyright {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .tile {
+                font-size: 1.5rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animation for tile movement */
+        @keyframes slideIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .tile-move {
+            animation: slideIn 0.2s ease-out;
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo">
+                <i class="fas fa-puzzle-piece"></i> 15 Puzzle
+            </a>
+            <div class="nav-links">
+                <a class="nav-link" href="../category.html">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="#" id="howToPlayBtn">
+                    <i class="fas fa-question-circle"></i> How to Play
+                </a>
+                <a href="#" id="aboutBtn">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>15 Puzzle Game</h1>
+    </header>
+
+
+
+
+
+    <div class="game-container">
+        <div class="controls">
+            <button class="btn" id="newGameBtn">New Game</button>
+            <button class="btn" id="shuffleBtn">Shuffle</button>
+            <button class="btn" id="solveBtn" disabled>Show Solution</button>
+        </div>
+
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+        </div>
+
+        <div class="game-info">
+            <div>Moves: <span id="moveCount">0</span></div>
+            <div>Time: <span id="timeDisplay">00:00</span></div>
+        </div>
+
+        <div class="puzzle-container">
+            <div class="puzzle-board" id="puzzleBoard"></div>
+        </div>
+
+        <!-- How to Play section -->
+        <div class="how-to-play" id="howToPlaySection">
+            <h2>How to Play</h2>
+            <ol>
+                <li>The goal is to arrange the tiles in numerical order from 1 to 15, with the empty space in the
+                    bottom-right corner</li>
+                <li>Click on any tile adjacent to the empty space to move it</li>
+                <li>You can also use arrow keys to move tiles (the empty space will move in the opposite direction)</li>
+                <li>Try to solve the puzzle in as few moves as possible!</li>
+            </ol>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Win Modal -->
+    <div class="modal" id="winModal">
+        <div class="modal-content">
+            <h2>Congratulations!</h2>
+            <p>You solved the puzzle!</p>
+            <p>Moves: <span id="finalMoves">0</span></p>
+            <p>Time: <span id="finalTime">00:00</span></p>
+            <button class="btn" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <h2>About 15 Puzzle</h2>
+            <p>The 15 Puzzle, also called the Sliding Puzzle, is a classic puzzle game invented in the late 19th
+                century.</p>
+            <p>It consists of a 4×4 grid with 15 numbered tiles and one empty space.</p>
+            <p>The objective is to arrange the tiles in numerical order by sliding them into the empty space.</p>
+            <p>Did you know? Not all initial configurations are solvable!</p>
+            <button class="btn" id="closeAboutBtn">Close</button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p class="copyright">Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a>
+            </p>
+            <p class="copyright">Test your problem-solving skills with this classic sliding puzzle challenge!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game state
+        let board = [];
+        let emptyPos = { row: 3, col: 3 };
+        let moveCount = 0;
+        let timer = 0;
+        let timerInterval = null;
+        let isGameWon = false;
+        let difficulty = "easy";
+        const solvedBoard = [
+            [1, 2, 3, 4],
+            [5, 6, 7, 8],
+            [9, 10, 11, 12],
+            [13, 14, 15, 0]
+        ];
+
+        // DOM elements
+        const puzzleBoard = document.getElementById("puzzleBoard");
+        const newGameBtn = document.getElementById("newGameBtn");
+        const shuffleBtn = document.getElementById("shuffleBtn");
+        const solveBtn = document.getElementById("solveBtn");
+        const moveCountDisplay = document.getElementById("moveCount");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const winModal = document.getElementById("winModal");
+        const playAgainBtn = document.getElementById("playAgainBtn");
+        const finalMoves = document.getElementById("finalMoves");
+        const finalTime = document.getElementById("finalTime");
+        const howToPlayBtn = document.getElementById("howToPlayBtn");
+        const howToPlaySection = document.getElementById("howToPlaySection");
+        const aboutBtn = document.getElementById("aboutBtn");
+        const aboutModal = document.getElementById("aboutModal");
+        const closeAboutBtn = document.getElementById("closeAboutBtn");
+        const difficultyBtns = document.querySelectorAll(".difficulty-btn");
+
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            moveCount = 0;
+            timer = 0;
+            isGameWon = false;
+            moveCountDisplay.textContent = "0";
+            timeDisplay.textContent = "00:00";
+
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            // Create initial solved board
+            board = JSON.parse(JSON.stringify(solvedBoard));
+            emptyPos = { row: 3, col: 3 };
+
+            // Render the board
+            renderBoard();
+
+            // Enable/disable buttons
+            solveBtn.disabled = false;
+
+            // Hide win modal if shown
+            winModal.classList.remove("active");
+        }
+
+        // Shuffle the board
+        function shuffleBoard() {
+            // Reset game state
+            moveCount = 0;
+            timer = 0;
+            isGameWon = false;
+            moveCountDisplay.textContent = "0";
+            timeDisplay.textContent = "00:00";
+
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+
+            // Create a solvable shuffled board
+            do {
+                // Start with solved board
+                board = JSON.parse(JSON.stringify(solvedBoard));
+                emptyPos = { row: 3, col: 3 };
+
+                // Number of shuffles based on difficulty
+                let shuffles;
+                switch (difficulty) {
+                    case "easy":
+                        shuffles = 20;
+                        break;
+                    case "medium":
+                        shuffles = 50;
+                        break;
+                    case "hard":
+                        shuffles = 100;
+                        break;
+                    default:
+                        shuffles = 20;
+                }
+
+                // Perform random moves to shuffle
+                for (let i = 0; i < shuffles; i++) {
+                    const possibleMoves = getPossibleMoves();
+                    const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                    moveTile(randomMove.row, randomMove.col, false);
+                }
+            } while (isSolved() || isTooEasy()); // Ensure we don't end up with a solved or too easy board
+
+            // Render the board
+            renderBoard();
+
+            // Start timer
+            timerInterval = setInterval(updateTimer, 1000);
+
+            // Enable/disable buttons
+            solveBtn.disabled = false;
+        }
+
+        // Check if the board is too easy (already nearly solved)
+        function isTooEasy() {
+            let correctCount = 0;
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 4; col++) {
+                    if (board[row][col] === solvedBoard[row][col]) {
+                        correctCount++;
+                    }
+                }
+            }
+            return correctCount > 12; // More than 12 tiles already in correct position
+        }
+
+        // Render the board
+        function renderBoard() {
+            puzzleBoard.innerHTML = "";
+
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 4; col++) {
+                    const value = board[row][col];
+                    const tile = document.createElement("div");
+                    tile.className = "tile";
+
+                    if (value === 0) {
+                        tile.classList.add("empty");
+                        tile.textContent = "";
+                    } else {
+                        tile.textContent = value;
+
+                        // Check if tile is in correct position
+                        if (value === solvedBoard[row][col]) {
+                            tile.classList.add("correct");
+                        }
+
+                        // Add click event
+                        tile.addEventListener("click", () => handleTileClick(row, col));
+                    }
+
+                    puzzleBoard.appendChild(tile);
+                }
+            }
+        }
+
+        // Handle tile click
+        function handleTileClick(row, col) {
+            if (isGameWon) return;
+
+            // Start timer on first move
+            if (moveCount === 0 && !timerInterval) {
+                timerInterval = setInterval(updateTimer, 1000);
+            }
+
+            // Check if tile is adjacent to empty space
+            if (isAdjacentToEmpty(row, col)) {
+                moveTile(row, col);
+            }
+        }
+
+        // Move a tile to the empty space
+        function moveTile(row, col, countMove = true) {
+            // Swap tile with empty space
+            board[emptyPos.row][emptyPos.col] = board[row][col];
+            board[row][col] = 0;
+
+            // Update empty position
+            emptyPos = { row, col };
+
+            // Update move count
+            if (countMove) {
+                moveCount++;
+                moveCountDisplay.textContent = moveCount;
+            }
+
+            // Re-render board
+            renderBoard();
+
+            // Check if puzzle is solved (only after a player move)
+            if (countMove && isSolved()) {
+                endGame();
+            }
+        }
+
+        // Check if a tile is adjacent to the empty space
+        function isAdjacentToEmpty(row, col) {
+            return (
+                (Math.abs(row - emptyPos.row) === 1 && col === emptyPos.col) ||
+                (Math.abs(col - emptyPos.col) === 1 && row === emptyPos.row)
+            );
+        }
+
+        // Get all possible moves (for shuffling)
+        function getPossibleMoves() {
+            const moves = [];
+            const { row, col } = emptyPos;
+
+            if (row > 0) moves.push({ row: row - 1, col });
+            if (row < 3) moves.push({ row: row + 1, col });
+            if (col > 0) moves.push({ row, col: col - 1 });
+            if (col < 3) moves.push({ row, col: col + 1 });
+
+            return moves;
+        }
+
+        // Check if the puzzle is solved
+        function isSolved() {
+            for (let row = 0; row < 4; row++) {
+                for (let col = 0; col < 4; col++) {
+                    if (board[row][col] !== solvedBoard[row][col]) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        // Update the timer display
+        function updateTimer() {
+            timer++;
+            const minutes = Math.floor(timer / 60).toString().padStart(2, "0");
+            const seconds = (timer % 60).toString().padStart(2, "0");
+            timeDisplay.textContent = `${minutes}:${seconds}`;
+        }
+
+        // End the game (win)
+        function endGame() {
+            isGameWon = true;
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            // Update final stats
+            finalMoves.textContent = moveCount;
+            finalTime.textContent = timeDisplay.textContent;
+
+            // Show win modal
+            winModal.classList.add("active");
+
+            // Create confetti effect
+            createConfetti();
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4CAF50', '#8BC34A', '#CDDC39', '#FFEB3B', '#FFC107', '#FF9800', '#FF5722'];
+
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+                const animationDuration = Math.random() * 3 + 2;
+                confetti.style.animation = `fall ${animationDuration}s linear forwards`;
+
+                document.body.appendChild(confetti);
+
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, animationDuration * 1000);
+            }
+
+            // Add fall animation dynamically
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Show the solution (solve the puzzle)
+        function showSolution() {
+            if (isGameWon) return;
+
+            // Disable solve button
+            solveBtn.disabled = true;
+
+            // Stop timer
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            // Reset board to solved state
+            board = JSON.parse(JSON.stringify(solvedBoard));
+            emptyPos = { row: 3, col: 3 };
+
+            // Render solved board
+            renderBoard();
+        }
+
+        // Event listeners
+        newGameBtn.addEventListener("click", initGame);
+        shuffleBtn.addEventListener("click", shuffleBoard);
+        solveBtn.addEventListener("click", showSolution);
+        playAgainBtn.addEventListener("click", shuffleBoard);
+        howToPlayBtn.addEventListener("click", () => {
+            howToPlaySection.scrollIntoView({ behavior: 'smooth' });
+        });
+        aboutBtn.addEventListener("click", () => {
+            aboutModal.classList.add("active");
+        });
+        closeAboutBtn.addEventListener("click", () => {
+            aboutModal.classList.remove("active");
+        });
+
+        // Difficulty selection
+        difficultyBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                difficultyBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                difficulty = btn.dataset.difficulty;
+                shuffleBoard();
+            });
+        });
+
+        // Keyboard controls
+        document.addEventListener("keydown", (e) => {
+            if (isGameWon) return;
+
+            let moveRow = emptyPos.row;
+            let moveCol = emptyPos.col;
+
+            switch (e.key) {
+                case "ArrowUp":
+                    if (emptyPos.row < 3) moveRow = emptyPos.row + 1;
+                    break;
+                case "ArrowDown":
+                    if (emptyPos.row > 0) moveRow = emptyPos.row - 1;
+                    break;
+                case "ArrowLeft":
+                    if (emptyPos.col < 3) moveCol = emptyPos.col + 1;
+                    break;
+                case "ArrowRight":
+                    if (emptyPos.col > 0) moveCol = emptyPos.col - 1;
+                    break;
+                default:
+                    return;
+            }
+
+            if ((moveRow !== emptyPos.row || moveCol !== emptyPos.col) &&
+                moveRow >= 0 && moveRow <= 3 &&
+                moveCol >= 0 && moveCol <= 3) {
+                moveTile(moveRow, moveCol);
+            }
+        });
+
+        // Initialize the game
+        initGame();
+    </script>
+
+
+
+
+</body>
+
+</html>

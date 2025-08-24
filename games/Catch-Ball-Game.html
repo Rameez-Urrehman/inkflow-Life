@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Catch the Ball Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow: hidden;
+            overflow-y: auto;
+            touch-action: none;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #16213e;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-area {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            border: 3px solid var(--primary-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #f8f9fa;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            touch-action: none;
+        }
+
+        .catcher {
+            position: absolute;
+            width: 100px;
+            height: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: transform 0.05s ease-out;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            will-change: transform;
+        }
+
+        .ball {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            will-change: transform;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-display,
+        .level-display,
+        .lives-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .controls {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* Difficulty Selection */
+        .difficulty-selection {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .difficulty-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .difficulty-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .difficulty-btn.active {
+            background-color: var(--accent-color);
+        }
+
+        footer {
+            background: #16213e;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e94560;
+        }
+
+        .copyright {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .game-area {
+                height: 400px;
+            }
+
+            .game-info {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo">
+                <i class="fas fa-basketball-ball"></i> Catch the Ball
+            </a>
+            <div class="nav-links">
+                <a href="../category.html" id="homeBtn">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+                <a href="#" id="howToPlayBtn">
+                    <i class="fas fa-question-circle"></i> How to Play
+                </a>
+                <a href="#" id="difficultyBtn">
+                    <i class="fas fa-sliders-h"></i> Difficulty
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <h1>Catch the Ball Game</h1>
+    </header>
+
+
+
+
+
+    <div class="game-container">
+        <!-- Difficulty Selection -->
+        <div class="difficulty-selection" id="difficultySelection">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+            <button class="difficulty-btn" data-difficulty="expert">Expert</button>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="catcher" id="catcher"></div>
+            <div class="ball" id="ball" style="display: none;"></div>
+        </div>
+
+        <div class="game-info">
+            <div class="score-display">Score: <span id="currentScore">0</span></div>
+            <div class="level-display">Level: <span id="currentLevel">1</span></div>
+            <div class="lives-display">Lives: <span id="currentLives">3</span></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="startBtn">Start Game</button>
+            <button class="btn" id="pauseBtn" disabled>Pause</button>
+            <button class="btn" id="newGameBtn">New Game</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div class="modal" id="howToPlayModal">
+        <div class="modal-content">
+            <h2>How to Play Catch the Ball</h2>
+            <p>Use your mouse or keyboard to move the catcher and catch falling balls!</p>
+            <ul style="text-align: left; margin: 1rem 2rem;">
+                <li>Move the catcher left and right to catch the balls</li>
+                <li>Each caught ball increases your score</li>
+                <li>Missing a ball costs you a life</li>
+                <li>The game gets faster as you progress through levels</li>
+                <li>Complete each level by reaching the target score</li>
+                <li>Game ends when you lose all your lives</li>
+            </ul>
+            <p><strong>Controls:</strong></p>
+            <ul style="text-align: left; margin: 1rem 2rem;">
+                <li>Mouse: Move mouse left/right</li>
+                <li>Keyboard: Left/Right arrow keys or A/D keys</li>
+                <li>Touch: Swipe left/right on mobile</li>
+            </ul>
+            <button class="btn" id="closeHowToPlay">Got it!</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Game Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2 id="resultTitle">Game Over</h2>
+            <p id="resultMessage"></p>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Level Reached: <span id="finalLevel">1</span></p>
+            <button class="btn" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Level Up Modal -->
+    <div class="modal" id="levelUpModal">
+        <div class="modal-content">
+            <h2>Level Complete!</h2>
+            <p>Congratulations! You've reached level <span id="newLevel">2</span>!</p>
+            <p>Get ready for faster balls!</p>
+            <button class="btn" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p class="copyright">Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a>
+            </p>
+            <p class="copyright">Test your reflexes in this exciting catching challenge!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game state
+        let score = 0;
+        let level = 1;
+        let lives = 3;
+        let gameRunning = false;
+        let gamePaused = false;
+        let difficulty = "medium";
+        let ballSpeed = 3;
+        let catcherSpeed = 8;
+        let levelTarget = 20;
+        let animationId;
+        let balls = [];
+        let lastBallTime = 0;
+        let ballInterval = 1500;
+
+        // Catcher movement variables
+        let catcherVelocity = 0;
+        let catcherPosition = 0;
+        let targetPosition = 0;
+        const friction = 0.9;
+        const acceleration = 0.5;
+        const maxSpeed = 15;
+
+        // Input state
+        let leftKeyPressed = false;
+        let rightKeyPressed = false;
+        let touchX = null;
+        let touchId = null;
+
+        // Difficulty settings
+        const difficultySettings = {
+            easy: {
+                ballSpeed: 2,
+                catcherSpeed: 6,
+                levelTarget: 15,
+                ballInterval: 2000,
+                lives: 5
+            },
+            medium: {
+                ballSpeed: 3,
+                catcherSpeed: 8,
+                levelTarget: 20,
+                ballInterval: 1500,
+                lives: 3
+            },
+            hard: {
+                ballSpeed: 4,
+                catcherSpeed: 10,
+                levelTarget: 25,
+                ballInterval: 1000,
+                lives: 2
+            },
+            expert: {
+                ballSpeed: 5,
+                catcherSpeed: 12,
+                levelTarget: 30,
+                ballInterval: 800,
+                lives: 1
+            }
+        };
+
+        // DOM elements
+        const gameArea = document.getElementById("gameArea");
+        const catcher = document.getElementById("catcher");
+        const ball = document.getElementById("ball");
+        const currentScore = document.getElementById("currentScore");
+        const currentLevel = document.getElementById("currentLevel");
+        const currentLives = document.getElementById("currentLives");
+        const startBtn = document.getElementById("startBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const newGameBtn = document.getElementById("newGameBtn");
+        const resultModal = document.getElementById("resultModal");
+        const resultTitle = document.getElementById("resultTitle");
+        const resultMessage = document.getElementById("resultMessage");
+        const finalScore = document.getElementById("finalScore");
+        const finalLevel = document.getElementById("finalLevel");
+        const playAgainBtn = document.getElementById("playAgainBtn");
+        const howToPlayModal = document.getElementById("howToPlayModal");
+        const closeHowToPlay = document.getElementById("closeHowToPlay");
+        const howToPlayBtn = document.getElementById("howToPlayBtn");
+        const difficultyBtn = document.getElementById("difficultyBtn");
+        const difficultySelection = document.getElementById("difficultySelection");
+        const levelUpModal = document.getElementById("levelUpModal");
+        const newLevel = document.getElementById("newLevel");
+        const continueBtn = document.getElementById("continueBtn");
+
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            score = 0;
+            level = 1;
+            lives = difficultySettings[difficulty].lives;
+            gameRunning = false;
+            gamePaused = false;
+            balls = [];
+
+            // Reset catcher movement
+            catcherVelocity = 0;
+            catcherPosition = gameArea.offsetWidth / 2 - catcher.offsetWidth / 2;
+            targetPosition = catcherPosition;
+
+            // Set difficulty-based values
+            ballSpeed = difficultySettings[difficulty].ballSpeed;
+            catcherSpeed = difficultySettings[difficulty].catcherSpeed;
+            levelTarget = difficultySettings[difficulty].levelTarget;
+            ballInterval = difficultySettings[difficulty].ballInterval;
+
+            // Update UI
+            updateScore();
+            updateLevel();
+            updateLives();
+
+            // Clear any existing balls
+            document.querySelectorAll('.ball').forEach(el => {
+                if (el.id !== 'ball') el.remove();
+            });
+
+            // Reset catcher position
+            catcher.style.left = `${catcherPosition}px`;
+
+            // Enable/disable buttons
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+
+            // Hide modals
+            resultModal.classList.remove("active");
+            levelUpModal.classList.remove("active");
+        }
+
+        function startGame() {
+            if (gameRunning) return;
+
+            gameRunning = true;
+            gamePaused = false;
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            lastBallTime = Date.now();
+
+            // Start game loop
+            gameLoop();
+        }
+
+        function pauseGame() {
+            if (!gameRunning) return;
+
+            if (gamePaused) {
+                // Resume game
+                gamePaused = false;
+                pauseBtn.textContent = "Pause";
+                gameLoop();
+            } else {
+                // Pause game
+                gamePaused = true;
+                pauseBtn.textContent = "Resume";
+                cancelAnimationFrame(animationId);
+            }
+        }
+
+        function endGame() {
+            gameRunning = false;
+            cancelAnimationFrame(animationId);
+
+            // Show result modal
+            resultTitle.textContent = lives > 0 ? "You Win!" : "Game Over";
+            resultMessage.textContent = lives > 0
+                ? "Congratulations! You completed all levels!"
+                : "Better luck next time!";
+            finalScore.textContent = score;
+            finalLevel.textContent = level;
+            resultModal.classList.add("active");
+
+            // Enable start button
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+
+        function gameLoop() {
+            if (gamePaused) return;
+
+            const now = Date.now();
+
+            // Create new balls at intervals
+            if (now - lastBallTime > ballInterval) {
+                createBall();
+                lastBallTime = now;
+            }
+
+            // Move catcher based on input
+            moveCatcher();
+
+            // Move all balls
+            moveBalls();
+
+            // Check for collisions
+            checkCollisions();
+
+            // Continue the game loop
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        function moveCatcher() {
+            // Calculate target position based on input
+            if (leftKeyPressed) {
+                targetPosition -= catcherSpeed;
+            }
+            if (rightKeyPressed) {
+                targetPosition += catcherSpeed;
+            }
+            if (touchX !== null) {
+                targetPosition = touchX - catcher.offsetWidth / 2;
+            }
+
+            // Apply boundaries
+            targetPosition = Math.max(0, Math.min(targetPosition, gameArea.offsetWidth - catcher.offsetWidth));
+
+            // Smooth movement with velocity
+            const direction = targetPosition - catcherPosition;
+            catcherVelocity = direction * acceleration;
+
+            // Apply friction
+            catcherVelocity *= friction;
+
+            // Limit maximum speed
+            if (Math.abs(catcherVelocity) > maxSpeed) {
+                catcherVelocity = maxSpeed * Math.sign(catcherVelocity);
+            }
+
+            // Update position
+            catcherPosition += catcherVelocity;
+
+            // Apply boundaries again (just in case)
+            catcherPosition = Math.max(0, Math.min(catcherPosition, gameArea.offsetWidth - catcher.offsetWidth));
+
+            // Update DOM
+            catcher.style.left = `${catcherPosition}px`;
+        }
+
+        function createBall() {
+            if (!gameRunning) return;
+
+            const ballElement = document.createElement("div");
+            ballElement.className = "ball";
+
+            // Random position at top
+            const maxLeft = gameArea.offsetWidth - 30;
+            const left = Math.floor(Math.random() * maxLeft);
+
+            ballElement.style.left = `${left}px`;
+            ballElement.style.top = "0px";
+            ballElement.style.backgroundColor = getRandomColor();
+
+            gameArea.appendChild(ballElement);
+
+            // Add to balls array
+            balls.push({
+                element: ballElement,
+                x: left,
+                y: 0,
+                speed: ballSpeed,
+                caught: false
+            });
+        }
+
+        function moveBalls() {
+            const gameAreaRect = gameArea.getBoundingClientRect();
+
+            for (let i = 0; i < balls.length; i++) {
+                const ball = balls[i];
+
+                if (ball.caught) continue;
+
+                // Move ball down
+                ball.y += ball.speed;
+                ball.element.style.top = `${ball.y}px`;
+
+                // Check if ball missed
+                if (ball.y + 30 > gameAreaRect.height) {
+                    // Ball missed - remove life
+                    balls.splice(i, 1);
+                    ball.element.remove();
+                    i--;
+
+                    lives--;
+                    updateLives();
+
+                    if (lives <= 0) {
+                        endGame();
+                        return;
+                    }
+                }
+            }
+        }
+
+        function checkCollisions() {
+            const catcherRect = catcher.getBoundingClientRect();
+            const gameAreaRect = gameArea.getBoundingClientRect();
+
+            for (let i = 0; i < balls.length; i++) {
+                const ball = balls[i];
+
+                if (ball.caught) continue;
+
+                const ballRect = ball.element.getBoundingClientRect();
+
+                // Check collision with catcher
+                if (
+                    ballRect.bottom >= catcherRect.top &&
+                    ballRect.top <= catcherRect.bottom &&
+                    ballRect.right >= catcherRect.left &&
+                    ballRect.left <= catcherRect.right
+                ) {
+                    // Ball caught!
+                    ball.caught = true;
+                    balls.splice(i, 1);
+                    ball.element.remove();
+                    i--;
+
+                    // Increase score
+                    score += level; // Higher levels give more points
+                    updateScore();
+
+                    // Check level completion
+                    if (score >= levelTarget * level) {
+                        levelUp();
+                    }
+                }
+            }
+        }
+
+        function levelUp() {
+            // Pause game
+            gameRunning = false;
+            gamePaused = false;
+            cancelAnimationFrame(animationId);
+
+            // Increase level
+            level++;
+
+            // Increase difficulty
+            ballSpeed += 0.5;
+            ballInterval = Math.max(500, ballInterval - 200);
+
+            // Show level up modal
+            newLevel.textContent = level;
+            levelUpModal.classList.add("active");
+        }
+
+        function continueGame() {
+            levelUpModal.classList.remove("active");
+
+            // Update level display
+            updateLevel();
+
+            // Continue game
+            gameRunning = true;
+            lastBallTime = Date.now();
+            gameLoop();
+        }
+
+        function updateScore() {
+            currentScore.textContent = score;
+        }
+
+        function updateLevel() {
+            currentLevel.textContent = level;
+        }
+
+        function updateLives() {
+            currentLives.textContent = lives;
+        }
+
+        function getRandomColor() {
+            const colors = [
+                "#e74c3c", // red
+                "#3498db", // blue
+                "#2ecc71", // green
+                "#f1c40f", // yellow
+                "#9b59b6", // purple
+                "#1abc9c", // teal
+                "#e67e22"  // orange
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function setDifficulty(newDifficulty) {
+            difficulty = newDifficulty;
+
+            // Highlight selected difficulty button
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.difficulty === difficulty) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Initialize game with new difficulty
+            initGame();
+        }
+
+        // Event listeners
+        startBtn.addEventListener("click", startGame);
+        pauseBtn.addEventListener("click", pauseGame);
+        newGameBtn.addEventListener("click", initGame);
+        playAgainBtn.addEventListener("click", initGame);
+        continueBtn.addEventListener("click", continueGame);
+        howToPlayBtn.addEventListener("click", () => {
+            howToPlayModal.classList.add("active");
+        });
+        closeHowToPlay.addEventListener("click", () => {
+            howToPlayModal.classList.remove("active");
+        });
+        difficultyBtn.addEventListener("click", () => {
+            difficultySelection.style.display = difficultySelection.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        // Difficulty selection buttons
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setDifficulty(btn.dataset.difficulty);
+                difficultySelection.style.display = 'none';
+            });
+        });
+
+        // Keyboard controls
+        document.addEventListener("keydown", (e) => {
+            if (!gameRunning || gamePaused) return;
+
+            switch (e.key) {
+                case "ArrowLeft":
+                case "a":
+                case "A":
+                    leftKeyPressed = true;
+                    break;
+                case "ArrowRight":
+                case "d":
+                case "D":
+                    rightKeyPressed = true;
+                    break;
+            }
+        });
+
+        document.addEventListener("keyup", (e) => {
+            switch (e.key) {
+                case "ArrowLeft":
+                case "a":
+                case "A":
+                    leftKeyPressed = false;
+                    break;
+                case "ArrowRight":
+                case "d":
+                case "D":
+                    rightKeyPressed = false;
+                    break;
+            }
+        });
+
+        // Mouse movement controls
+        gameArea.addEventListener("mousemove", (e) => {
+            if (!gameRunning || gamePaused) return;
+
+            const gameAreaRect = gameArea.getBoundingClientRect();
+            touchX = e.clientX - gameAreaRect.left;
+        });
+
+        gameArea.addEventListener("mouseleave", () => {
+            touchX = null;
+        });
+
+        // Touch controls for mobile
+        gameArea.addEventListener("touchstart", (e) => {
+            if (!gameRunning || gamePaused) return;
+            e.preventDefault();
+
+            if (touchId === null) {
+                const touch = e.touches[0];
+                touchId = touch.identifier;
+                const gameAreaRect = gameArea.getBoundingClientRect();
+                touchX = touch.clientX - gameAreaRect.left;
+            }
+        });
+
+        gameArea.addEventListener("touchmove", (e) => {
+            if (!gameRunning || gamePaused) return;
+            e.preventDefault();
+
+            for (let i = 0; i < e.touches.length; i++) {
+                if (e.touches[i].identifier === touchId) {
+                    const gameAreaRect = gameArea.getBoundingClientRect();
+                    touchX = e.touches[i].clientX - gameAreaRect.left;
+                    break;
+                }
+            }
+        });
+
+        gameArea.addEventListener("touchend", (e) => {
+            if (!gameRunning || gamePaused) return;
+            e.preventDefault();
+
+            for (let i = 0; i < e.changedTouches.length; i++) {
+                if (e.changedTouches[i].identifier === touchId) {
+                    touchX = null;
+                    touchId = null;
+                    break;
+                }
+            }
+        });
+
+        // Initialize with medium difficulty
+        setDifficulty("medium");
+    </script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Computing Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6c63ff;
+            --secondary: #4a42e8;
+            --accent: #f72585;
+            --dark: #1e1e2c;
+            --light: #f8f9fa;
+            --hardware: #f59e0b;
+            --software: #10b981;
+            --crypto: #8b5cf6;
+            --ai: #3b82f6;
+            --quantum-blue: #00b4d8;
+            --quantum-purple: #9d4edd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links i {
+            margin-right: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile menu toggle */
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--quantum-blue) 0%, var(--quantum-purple) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .quantum-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .quantum-visualization {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--quantum-blue), var(--quantum-purple));
+            border-radius: 8px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .qubit {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .entanglement {
+            position: absolute;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.3);
+            transform-origin: left center;
+            animation: glow 2s infinite alternate;
+        }
+
+        /* Stats section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card.hardware {
+            border-top-color: var(--hardware);
+        }
+
+        .stat-card.software {
+            border-top-color: var(--software);
+        }
+
+        .stat-card.crypto {
+            border-top-color: var(--crypto);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stat-card.hardware .stat-icon {
+            color: var(--hardware);
+        }
+
+        .stat-card.software .stat-icon {
+            color: var(--software);
+        }
+
+        .stat-card.crypto .stat-icon {
+            color: var(--crypto);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .stat-card.hardware .stat-value {
+            color: var(--hardware);
+        }
+
+        .stat-card.software .stat-value {
+            color: var(--software);
+        }
+
+        .stat-card.crypto .stat-value {
+            color: var(--crypto);
+        }
+
+        /* Company logos */
+        .company-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .company-logo {
+            height: 40px;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .company-logo:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Highlight section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--quantum-blue) 0%, var(--quantum-purple) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) translateX(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.3;
+            }
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p:first-child {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer p:last-child {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--quantum-blue), var(--quantum-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-blue));
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(0, 180, 216, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            /* Mobile navbar */
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: left 0.3s ease;
+            }
+
+            .navbar-links.active {
+                left: 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <div class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="quantum-particles" id="particles"></div>
+        <div class="header-content">
+            <h1><i class="fas fa-atom"></i> Quantum Computing 2024</h1>
+            <p class="subtitle">Exploring the quantum technologies shaping our future and transforming industries worldwide</p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section id="intro">
+            <h2>The Quantum Revolution</h2>
+            <p>Quantum Computing represents a paradigm shift in computation, leveraging the principles of quantum mechanics to solve problems intractable for classical computers. From cryptography to drug discovery, quantum technologies are opening new frontiers in science and industry.</p>
+            <p>Unlike classical bits that are either 0 or 1, quantum bits (qubits) can exist in superposition states, enabling exponential parallelism. When combined with quantum entanglement and interference, this creates unprecedented computational power.</p>
+
+            <div class="quantum-visualization" id="quantumScene">
+                <!-- Quantum visualization will be added here with JavaScript -->
+            </div>
+        </section>
+
+        <section id="market">
+            <h2><i class="fas fa-chart-line"></i> Quantum Market Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card hardware">
+                    <div class="stat-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="stat-value" id="marketSize">0</div>
+                    <p>Market Size (2024)</p>
+                </div>
+
+                <div class="stat-card software">
+                    <div class="stat-icon"><i class="fas fa-code"></i></div>
+                    <div class="stat-value" id="qubitGrowth">0</div>
+                    <p>Qubit Growth</p>
+                </div>
+
+                <div class="stat-card crypto">
+                    <div class="stat-icon"><i class="fas fa-lock"></i></div>
+                    <div class="stat-value" id="quantumVolume">0</div>
+                    <p>Quantum Volume</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-flask"></i></div>
+                    <div class="stat-value" id="researchPapers">0</div>
+                    <p>Research Papers</p>
+                </div>
+            </div>
+
+            <div class="company-logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/1200px-IBM_logo.svg.png"
+                    alt="IBM" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Google_logo_%282020%29.svg/1200px-Google_logo_%282020%29.svg.png"
+                    alt="Google" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/D-Wave_Systems_Logo.svg/1200px-D-Wave_Systems_Logo.svg.png"
+                    alt="D-Wave" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rigetti_Computing_logo.svg/1200px-Rigetti_Computing_logo.svg.png"
+                    alt="Rigetti" class="company-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/IonQ_logo.svg/1200px-IonQ_logo.svg.png"
+                    alt="IonQ" class="company-logo">
+            </div>
+        </section>
+
+        <section id="applications">
+            <h2><i class="fas fa-microscope"></i> Quantum Applications</h2>
+            <p>Quantum computing is being applied across diverse industries, creating new possibilities and efficiencies:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-pills"></i></div>
+                    <h3>Drug Discovery</h3>
+                    <p>Quantum simulation of molecular structures is accelerating pharmaceutical research by modeling complex quantum systems that classical computers cannot handle.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Cryptography</h3>
+                    <p>Quantum computers threaten current encryption while enabling quantum key distribution (QKD) for ultra-secure communication.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Financial Modeling</h3>
+                    <p>Quantum algorithms optimize portfolios, price derivatives, and manage risk through faster Monte Carlo simulations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2><i class="fas fa-history"></i> Quantum Evolution Timeline</h2>
+            <p>The development of quantum computing has been marked by significant milestones. Here's how the technology has progressed:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1980s</div>
+                        <p>Richard Feynman proposes quantum computers to simulate quantum systems, and David Deutsch develops the quantum Turing machine concept.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1994</div>
+                        <p>Peter Shor develops his quantum algorithm for integer factorization, showing quantum computers could break RSA encryption.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1998</div>
+                        <p>First 2-qubit and 3-qubit NMR quantum computers demonstrated, marking the first physical implementations.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2011</div>
+                        <p>D-Wave announces the first commercial quantum annealer, sparking debate about quantum supremacy claims.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2019</div>
+                        <p>Google claims quantum supremacy with its 53-qubit Sycamore processor performing a calculation in 200 seconds that would take a supercomputer 10,000 years.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020s</div>
+                        <p>Companies achieve quantum advantage for specific problems, while error correction and fault tolerance become primary research focuses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="highlight-section">
+            <div class="highlight-content">
+                <h2 class="highlight-title">The Future of Quantum Computing</h2>
+                <p class="highlight-subtitle">How quantum technologies will transform industries from pharmaceuticals to finance in the coming decade</p>
+            </div>
+        </div>
+
+        <section id="future">
+            <h2><i class="fas fa-crystal-ball"></i> Emerging Quantum Trends</h2>
+            <p>As we look to the future, several key trends are shaping the evolution of quantum technologies:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Quantum Supremacy</h3>
+                    <p>The ongoing race to demonstrate quantum computers solving practical problems beyond classical capabilities.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Quantum Machine Learning</h3>
+                    <p>Hybrid quantum-classical algorithms that may revolutionize pattern recognition and optimization.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Quantum Internet</h3>
+                    <p>Development of quantum networks enabling secure communication through quantum entanglement.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges">
+            <h2><i class="fas fa-exclamation-triangle"></i> Quantum Challenges</h2>
+            <p>While quantum computing offers tremendous potential, several challenges must be addressed:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Error Correction</h3>
+                    <p>Developing fault-tolerant quantum computation requires overcoming decoherence and quantum noise.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Ethical Considerations</h3>
+                    <p>Addressing the potential for breaking current encryption and the societal impacts of quantum technologies.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-temperature-low"></i></div>
+                    <h3>Technical Limitations</h3>
+                    <p>Maintaining qubit coherence and scaling systems while operating at near-absolute zero temperatures.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+
+    <script>
+        // Create floating particles in header
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                // Random animation duration and delay
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create quantum visualization
+        function createQuantumVisualization() {
+            const container = document.getElementById('quantumScene');
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+
+            // Create qubits
+            const qubitCount = 5;
+            for (let i = 0; i < qubitCount; i++) {
+                const qubit = document.createElement('div');
+                qubit.classList.add('qubit');
+                qubit.style.left = `${(i + 1) * (width / (qubitCount + 1))}px`;
+                qubit.style.top = `${height / 2}px`;
+                qubit.style.animationDelay = `${i * 0.5}s`;
+                container.appendChild(qubit);
+                
+                // Create entanglement connections
+                if (i > 0) {
+                    const connection = document.createElement('div');
+                    connection.classList.add('entanglement');
+                    connection.style.left = `${(i) * (width / (qubitCount + 1)) + 15}px`;
+                    connection.style.top = `${height / 2 + 15}px`;
+                    connection.style.width = `${width / (qubitCount + 1) - 30}px`;
+                    connection.style.animationDelay = `${i * 0.3}s`;
+                    container.appendChild(connection);
+                }
+            }
+        }
+
+        // Animate statistics counting up
+        function animateStats() {
+            const marketSize = document.getElementById('marketSize');
+            const qubitGrowth = document.getElementById('qubitGrowth');
+            const quantumVolume = document.getElementById('quantumVolume');
+            const researchPapers = document.getElementById('researchPapers');
+
+            animateValue(marketSize, 0, 8.6, 2000); // $8.6 billion
+            animateValue(qubitGrowth, 0, 72, 2000); // 72% CAGR
+            animateValue(quantumVolume, 0, 1024, 2000); // 1024
+            animateValue(researchPapers, 0, 12500, 2000); // 12,500 papers
+        }
+
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                
+                if (element === document.getElementById('qubitGrowth')) {
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = value + "%";
+                } else if (element === document.getElementById('quantumVolume')) {
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = value.toLocaleString();
+                } else if (element === document.getElementById('researchPapers')) {
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.innerHTML = value.toLocaleString();
+                } else {
+                    const value = (progress * (end - start) + start).toFixed(1);
+                    element.innerHTML = "$" + value + "B";
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Scroll animation for sections
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('section');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Animate timeline items sequentially
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobile-menu');
+            const menu = document.getElementById('nav-links');
+
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+                // Change icon from bars to X when active
+                const icon = toggle.querySelector('i');
+                if (menu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking on a link
+            const navLinks = menu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                    const icon = toggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createQuantumVisualization();
+            animateStats();
+            animateOnScroll();
+            setupMobileMenu();
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

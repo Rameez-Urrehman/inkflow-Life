@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Technology Trends 2024</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --primary-dark: #3a0ca3;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --dark: #212529;
+            --darker: #16181b;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --crypto: #ff9e00;
+            --defi: #38b000;
+            --nft: #7209b7;
+            --web3: #4361ee;
+            --body-bg: #f8f9fa;
+            --section-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4895ef;
+            --primary-light: #4cc9f0;
+            --primary-dark: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --dark: #e9ecef;
+            --darker: #f8f9fa;
+            --light: #212529;
+            --gray: #adb5bd;
+            --body-bg: #16181b;
+            --section-bg: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--body-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--section-bg);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover i {
+            transform: rotate(15deg);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+        }
+
+        .navbar-toggler {
+            border: none;
+            background: transparent;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .navbar-toggler:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(30deg);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styling */
+        .section {
+            background-color: var(--section-bg);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            animation: slideUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-btn {
+            animation: slideUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        /* Market Data Section */
+        .market-data {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 992px) {
+            .market-data {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .market-data {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .data-item {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .data-item:hover {
+            transform: translateY(-5px);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .data-item.crypto {
+            border-left-color: var(--crypto);
+            background: rgba(255, 158, 0, 0.05);
+        }
+
+        .data-item.crypto:hover {
+            background: rgba(255, 158, 0, 0.1);
+        }
+
+        .data-item.defi {
+            border-left-color: var(--defi);
+            background: rgba(56, 176, 0, 0.05);
+        }
+
+        .data-item.defi:hover {
+            background: rgba(56, 176, 0, 0.1);
+        }
+
+        .data-item.nft {
+            border-left-color: var(--nft);
+            background: rgba(114, 9, 183, 0.05);
+        }
+
+        .data-item.nft:hover {
+            background: rgba(114, 9, 183, 0.1);
+        }
+
+        .data-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .data-item.crypto .data-icon {
+            color: var(--crypto);
+        }
+
+        .data-item.defi .data-icon {
+            color: var(--defi);
+        }
+
+        .data-item.nft .data-icon {
+            color: var(--nft);
+        }
+
+        .data-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .data-item.crypto .data-value {
+            color: var(--crypto);
+        }
+
+        .data-item.defi .data-value {
+            color: var(--defi);
+        }
+
+        .data-item.nft .data-value {
+            color: var(--nft);
+        }
+
+        .data-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Blockchain Ecosystem */
+        .ecosystem {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover .tech-icon {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .tech-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            border: none;
+            background: var(--section-bg);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .filter-btn.crypto {
+            background: var(--crypto);
+            color: white;
+        }
+
+        .filter-btn.defi {
+            background: var(--defi);
+            color: white;
+        }
+
+        .filter-btn.nft {
+            background: var(--nft);
+            color: white;
+        }
+
+        .filter-btn.web3 {
+            background: var(--web3);
+            color: white;
+        }
+
+        /* Trends List */
+        .trends-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .trend-item {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: var(--section-bg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+
+        .trend-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-item[data-category="crypto"] {
+            border-left-color: var(--crypto);
+        }
+
+        .trend-item[data-category="defi"] {
+            border-left-color: var(--defi);
+        }
+
+        .trend-item[data-category="nft"] {
+            border-left-color: var(--nft);
+        }
+
+        .trend-item[data-category="web3"] {
+            border-left-color: var(--web3);
+        }
+
+        .trend-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trend-icon {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            background: var(--primary);
+        }
+
+        .trend-item[data-category="crypto"] .trend-icon {
+            background: var(--crypto);
+        }
+
+        .trend-item[data-category="defi"] .trend-icon {
+            background: var(--defi);
+        }
+
+        .trend-item[data-category="nft"] .trend-icon {
+            background: var(--nft);
+        }
+
+        .trend-item[data-category="web3"] .trend-icon {
+            background: var(--web3);
+        }
+
+        .trend-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .trend-category {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+        }
+
+        .trend-text {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            padding-left: 65px;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 1rem 0;
+            padding-left: 65px;
+        }
+
+        .trend-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+        }
+
+        .trend-stat i {
+            color: var(--primary);
+        }
+
+        .trend-item[data-category="crypto"] .trend-stat i {
+            color: var(--crypto);
+        }
+
+        .trend-item[data-category="defi"] .trend-stat i {
+            color: var(--defi);
+        }
+
+        .trend-item[data-category="nft"] .trend-stat i {
+            color: var(--nft);
+        }
+
+        .trend-item[data-category="web3"] .trend-stat i {
+            color: var(--web3);
+        }
+
+        .trend-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0 0;
+            padding-left: 65px;
+        }
+
+        .feature-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .trend-item[data-category="crypto"] .feature-tag {
+            background: rgba(255, 158, 0, 0.1);
+            color: var(--crypto);
+        }
+
+        .trend-item[data-category="defi"] .feature-tag {
+            background: rgba(56, 176, 0, 0.1);
+            color: var(--defi);
+        }
+
+        .trend-item[data-category="nft"] .feature-tag {
+            background: rgba(114, 9, 183, 0.1);
+            color: var(--nft);
+        }
+
+        .trend-item[data-category="web3"] .feature-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--web3);
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--darker);
+            color: var(--light);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-link {
+            color: var(--gray);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .social-link:hover {
+            color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-collapse {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background-color: var(--section-bg);
+                padding: 1rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+
+            .navbar-collapse.show {
+                transform: translateY(0);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                padding: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .trend-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .trend-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .trend-text,
+            .trend-stats,
+            .trend-features {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .highlight-section {
+                padding: 2rem 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .trend-item {
+                padding: 1.5rem;
+            }
+
+            .trend-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../technology.html">
+                <i class="fas fa-fire"></i>inkflowlife
+            </a>
+            <button class="navbar-toggler" type="button" id="navbarToggler" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../category.html"><i class="fas fa-list"></i> Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../support.html"><i class="fas fa-headset"></i> Help</a>
+                    </li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero mb-5">
+            <div class="container">
+                <h1>Blockchain Technology Trends 2024</h1>
+                <p>Discover the decentralized innovations shaping the future of finance, identity, and digital
+                    ecosystems</p>
+                <button class="btn btn-light btn-lg px-4 hero-btn"><i class="fas fa-play me-2"></i> Watch
+                    Overview</button>
+            </div>
+        </section>
+
+        <!-- Market Data Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Blockchain Market Data</h2>
+            <div class="market-data">
+                <div class="data-item crypto">
+                    <div class="data-icon"><i class="fab fa-bitcoin"></i></div>
+                    <div class="data-value" id="marketCap">$1.5T</div>
+                    <div class="data-label">Total Crypto Market Cap</div>
+                </div>
+                <div class="data-item defi">
+                    <div class="data-icon"><i class="fas fa-coins"></i></div>
+                    <div class="data-value" id="defiGrowth">65%</div>
+                    <div class="data-label">DeFi Annual Growth</div>
+                </div>
+                <div class="data-item nft">
+                    <div class="data-icon"><i class="fas fa-image"></i></div>
+                    <div class="data-value" id="nftVolume">$24B</div>
+                    <div class="data-label">NFT Market Volume</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-icon"><i class="fas fa-users"></i></div>
+                    <div class="data-value" id="activeUsers">5M</div>
+                    <div class="data-label">Daily Active Users</div>
+                </div>
+            </div>
+
+            <h3 class="section-title mt-5"><i class="fas fa-project-diagram"></i> Blockchain Ecosystem</h3>
+            <div class="ecosystem">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-ethereum"></i>
+                    </div>
+                    <div class="tech-label">Ethereum</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="tech-label">Chainlink</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-bitcoin"></i>
+                    </div>
+                    <div class="tech-label">Bitcoin</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="tech-label">Stablecoins</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="tech-label">Polygon</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="tech-label">Lightning</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-layer-group"></i> All Trends
+            </button>
+            <button class="filter-btn crypto" data-filter="crypto">
+                <i class="fab fa-bitcoin"></i> Crypto
+            </button>
+            <button class="filter-btn defi" data-filter="defi">
+                <i class="fas fa-coins"></i> DeFi
+            </button>
+            <button class="filter-btn nft" data-filter="nft">
+                <i class="fas fa-image"></i> NFTs
+            </button>
+            <button class="filter-btn web3" data-filter="web3">
+                <i class="fas fa-globe"></i> Web3
+            </button>
+        </div>
+
+        <!-- Trends Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Top Blockchain Trends</h2>
+            <div class="trends-list">
+                <!-- Trend 1 -->
+                <div class="trend-item" data-category="crypto">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fab fa-ethereum"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Ethereum 2.0 Evolution</h3>
+                            <div class="trend-category">Crypto</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Continued upgrades post-Merge improving scalability and sustainability through
+                        sharding, ZK-Rollups, and the transition to Proof of Stake consensus mechanism.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-bolt"></i>
+                            <span>99% less energy</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>100K TPS</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Sharding</span>
+                        <span class="feature-tag">ZK-Rollups</span>
+                        <span class="feature-tag">PoS</span>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="trend-item" data-category="defi">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">DeFi 2.0 Innovations</h3>
+                            <div class="trend-category">DeFi</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Next-generation protocols addressing liquidity and sustainability challenges
+                        with innovative models like liquidity-as-a-service, protocol-owned liquidity, and improved
+                        oracle solutions.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-lock"></i>
+                            <span>$50B TVL</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>New models</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Oracles</span>
+                        <span class="feature-tag">LSDs</span>
+                        <span class="feature-tag">Perpetuals</span>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="trend-item" data-category="nft">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">NFT Utility Expansion</h3>
+                            <div class="trend-category">NFTs</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Moving beyond collectibles to real-world applications including event tickets,
+                        identity verification, membership passes, and tokenized real-world assets with Soulbound Tokens
+                        (SBTs).</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Event tickets</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-id-card"></i>
+                            <span>Identity</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">SBTs</span>
+                        <span class="feature-tag">Tokenization</span>
+                        <span class="feature-tag">Loyalty</span>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="trend-item" data-category="web3">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Web3 Adoption</h3>
+                            <div class="trend-category">Web3</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Decentralized applications gaining mainstream traction across industries
+                        including gaming, finance, social media, and enterprise solutions through improved UX and
+                        infrastructure.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Gaming</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Finance</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">dApps</span>
+                        <span class="feature-tag">DAOs</span>
+                        <span class="feature-tag">Identity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlight Section -->
+        <section class="highlight-section">
+            <div class="highlight-content">
+                <h2 class="highlight-title">The Future of Blockchain</h2>
+                <p class="highlight-subtitle">How decentralized technologies are transforming finance, identity, and
+                    digital ownership</p>
+                <button class="btn btn-outline-light me-2"><i class="fas fa-book me-2"></i> Read Report</button>
+                <button class="btn btn-light"><i class="fas fa-video me-2"></i> Watch Video</button>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> Blockchain Security</h2>
+            <div class="trends-list">
+                <!-- Trend 5 -->
+                <div class="trend-item" data-category="crypto">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Zero-Knowledge Proofs</h3>
+                            <div class="trend-category">Crypto</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Enhancing privacy and scalability through advanced cryptography with
+                        zk-SNARKs, zk-Rollups, and zkEVMs enabling private transactions and computations while
+                        maintaining blockchain security.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-user-secret"></i>
+                            <span>Privacy</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-rocket"></i>
+                            <span>Scalability</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">zk-SNARKs</span>
+                        <span class="feature-tag">zk-Rollups</span>
+                        <span class="feature-tag">zkEVMs</span>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="trend-item" data-category="web3">
+                    <div class="trend-header">
+                        <div class="trend-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <h3 class="trend-title">Account Abstraction</h3>
+                            <div class="trend-category">Web3</div>
+                        </div>
+                    </div>
+                    <p class="trend-text">Improving user experience with smart contract wallets and social recovery
+                        through ERC-4337, eliminating seed phrases and enabling features like gas sponsorship and batch
+                        transactions.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-wallet"></i>
+                            <span>Smart wallets</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-key"></i>
+                            <span>No seed phrases</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">ERC-4337</span>
+                        <span class="feature-tag">Social recovery</span>
+                        <span class="feature-tag">Gas sponsorship</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html" class="footer-link"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html" class="footer-link"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html" class="footer-link"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <div class="social-links">
+                <a href="../social.html" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="../social.html" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+    <script>
+        // Navbar Toggler
+        const navbarToggler = document.getElementById('navbarToggler');
+        const navbarCollapse = document.getElementById('navbarCollapse');
+
+        navbarToggler.addEventListener('click', () => {
+            navbarCollapse.classList.toggle('show');
+            navbarToggler.innerHTML = navbarCollapse.classList.contains('show')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close navbar when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarCollapse.classList.remove('show');
+                navbarToggler.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference or use preferred color scheme
+        if (localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.setAttribute('data-theme', 'dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+
+            themeIcon.classList.toggle('fa-moon');
+            themeIcon.classList.toggle('fa-sun');
+        });
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const trendItems = document.querySelectorAll('.trend-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                trendItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        item.classList.add('animate__animated', 'animate__fadeIn');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add animation to items on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.trend-item, .data-item, .tech-item').forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

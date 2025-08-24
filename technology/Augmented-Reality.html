@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Augmented Reality Trends 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-light: #c4b5fd;
+            --accent: #f72585;
+            --dark: #1e1e2c;
+            --dark-light: #334155;
+            --light: #f8f9fa;
+            --gray: #e2e8f0;
+            --enterprise: #3b82f6;
+            --consumer: #ec4899;
+            --retail: #10b981;
+            --education: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-logo i {
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--dark);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--dark-light);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .enterprise .stat-icon {
+            color: var(--enterprise);
+        }
+
+        .consumer .stat-icon {
+            color: var(--consumer);
+        }
+
+        .retail .stat-icon {
+            color: var(--retail);
+        }
+
+        .education .stat-icon {
+            color: var(--education);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .enterprise .stat-value {
+            color: var(--enterprise);
+        }
+
+        .consumer .stat-value {
+            color: var(--consumer);
+        }
+
+        .retail .stat-value {
+            color: var(--retail);
+        }
+
+        .education .stat-value {
+            color: var(--education);
+        }
+
+        /* Platform Logos */
+        .platform-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .platform-logo {
+            font-size: 2.5rem;
+            color: var(--dark-light);
+            transition: all 0.3s ease;
+        }
+
+        .platform-logo:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Trends List */
+        .trends-list {
+            margin: 3rem 0;
+        }
+
+        .trend-item {
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .trend-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .trend-item.enterprise {
+            border-left-color: var(--enterprise);
+        }
+
+        .trend-item.consumer {
+            border-left-color: var(--consumer);
+        }
+
+        .trend-item.retail {
+            border-left-color: var(--retail);
+        }
+
+        .trend-item.education {
+            border-left-color: var(--education);
+        }
+
+        .trend-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .trend-icon {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .enterprise .trend-icon {
+            color: var(--enterprise);
+        }
+
+        .consumer .trend-icon {
+            color: var(--consumer);
+        }
+
+        .retail .trend-icon {
+            color: var(--retail);
+        }
+
+        .education .trend-icon {
+            color: var(--education);
+        }
+
+        .trend-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+            background: var(--gray);
+            color: var(--dark);
+        }
+
+        .enterprise .trend-badge {
+            background: var(--enterprise);
+            color: white;
+        }
+
+        .consumer .trend-badge {
+            background: var(--consumer);
+            color: white;
+        }
+
+        .retail .trend-badge {
+            background: var(--retail);
+            color: white;
+        }
+
+        .education .trend-badge {
+            background: var(--education);
+            color: white;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .trend-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .trend-stat i {
+            color: var(--primary);
+        }
+
+        .trend-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-tag {
+            background: var(--gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section h2 {
+            margin-top: 0;
+        }
+
+        /* Highlight Section */
+        .highlight-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .highlight-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .highlight-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlight-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-subtitle {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                z-index: 999;
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .trend-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .highlight-title {
+                font-size: 1.5rem;
+            }
+
+            .platform-logos {
+                gap: 1.5rem;
+            }
+
+            .platform-logo {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <button class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <main>
+        <div class="container">
+            <header>
+                <h1><i class="fas fa-glasses"></i> Augmented Reality Trends 2024</h1>
+                <p>Blending digital content with the physical world to create transformative experiences</p>
+            </header>
+
+            <section>
+                <h2><i class="fas fa-chart-line"></i> AR Market Overview</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-value" id="marketSize">0</div>
+                        <p>Market Size (Billions)</p>
+                    </div>
+
+                    <div class="stat-item enterprise">
+                        <div class="stat-icon"><i class="fas fa-industry"></i></div>
+                        <div class="stat-value" id="enterpriseAdoption">0</div>
+                        <p>Enterprise Adoption Rate</p>
+                    </div>
+
+                    <div class="stat-item consumer">
+                        <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="stat-value" id="mobileAR">0</div>
+                        <p>Mobile AR Users (Millions)</p>
+                    </div>
+
+                    <div class="stat-item retail">
+                        <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="stat-value" id="retailGrowth">0</div>
+                        <p>Retail Growth Rate</p>
+                    </div>
+                </div>
+
+                <div class="platform-logos">
+                    <i class="fab fa-apple platform-logo" title="ARKit"></i>
+                    <i class="fab fa-google platform-logo" title="ARCore"></i>
+                    <i class="fab fa-meta platform-logo" title="Meta Quest"></i>
+                    <i class="fab fa-microsoft platform-logo" title="Microsoft HoloLens"></i>
+                    <i class="fab fa-snapchat platform-logo" title="Snapchat"></i>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-lightbulb"></i> What is Augmented Reality?</h2>
+                <p>Augmented Reality (AR) is a technology that superimposes computer-generated images, sounds, and other
+                    sensory enhancements onto our real-world environment in real time. Unlike Virtual Reality (VR) which
+                    creates a completely artificial environment, AR uses the existing environment and overlays new
+                    information on top of it.</p>
+
+                <h3 style="margin-top: 1.5rem;">Key Characteristics of AR:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Combines real and virtual worlds in real time</li>
+                    <li>Interactive in real time</li>
+                    <li>Registered in 3D space</li>
+                    <li>Enhances all senses, not just vision</li>
+                </ul>
+
+                <p>The AR market has been growing exponentially, driven by advancements in mobile technology, computer
+                    vision, and spatial computing. By 2024, AR is expected to become a mainstream technology across
+                    multiple industries.</p>
+            </section>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-trend-up"></i> Key AR Trends for 2024</h2>
+
+                <!-- Trend 1 -->
+                <div class="trend-item enterprise" data-category="enterprise">
+                    <div class="trend-header">
+                        <i class="fas fa-industry trend-icon"></i>
+                        <h3>Industrial AR Applications</h3>
+                        <span class="trend-badge">Enterprise</span>
+                    </div>
+                    <p>AR is revolutionizing industrial operations by providing hands-free access to information, remote
+                        expert assistance, and interactive training simulations. Companies are adopting AR for
+                        maintenance, assembly, and quality control processes.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-wrench"></i>
+                            <span>30% faster operations</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Remote expert collaboration</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Training</span>
+                        <span class="feature-tag">Maintenance</span>
+                        <span class="feature-tag">Real-time data</span>
+                    </div>
+                </div>
+
+                <!-- Trend 2 -->
+                <div class="trend-item consumer" data-category="consumer">
+                    <div class="trend-header">
+                        <i class="fas fa-mobile-alt trend-icon"></i>
+                        <h3>Mobile AR Evolution</h3>
+                        <span class="trend-badge">Consumer</span>
+                    </div>
+                    <p>Smartphone-based AR continues to improve with better tracking, more realistic rendering, and new
+                        capabilities like depth sensing through LiDAR. Mobile AR is becoming ubiquitous for shopping,
+                        navigation, and entertainment applications.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-mobile"></i>
+                            <span>1.5B AR-capable devices</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-bolt"></i>
+                            <span>LiDAR support expanding</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">ARKit</span>
+                        <span class="feature-tag">ARCore</span>
+                        <span class="feature-tag">WebAR</span>
+                    </div>
+                </div>
+
+                <!-- Trend 3 -->
+                <div class="trend-item retail" data-category="retail">
+                    <div class="trend-header">
+                        <i class="fas fa-shopping-bag trend-icon"></i>
+                        <h3>AR Commerce Revolution</h3>
+                        <span class="trend-badge">Retail</span>
+                    </div>
+                    <p>Retailers are leveraging AR to enhance the shopping experience with virtual try-ons, 3D product
+                        visualization, and in-store navigation. This technology is reducing returns and increasing
+                        conversion rates across e-commerce platforms.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-tshirt"></i>
+                            <span>25% reduction in returns</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-home"></i>
+                            <span>94% higher conversion</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Virtual try-on</span>
+                        <span class="feature-tag">3D product preview</span>
+                        <span class="feature-tag">In-store navigation</span>
+                    </div>
+                </div>
+
+                <!-- Trend 4 -->
+                <div class="trend-item education" data-category="education">
+                    <div class="trend-header">
+                        <i class="fas fa-graduation-cap trend-icon"></i>
+                        <h3>Immersive Learning Experiences</h3>
+                        <span class="trend-badge">Education</span>
+                    </div>
+                    <p>AR is transforming education by making abstract concepts tangible and interactive. From anatomy
+                        visualization to historical recreations, AR enhances engagement and retention across all
+                        educational levels.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-atom"></i>
+                            <span>Complex 3D models</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-book"></i>
+                            <span>40% higher engagement</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">STEM education</span>
+                        <span class="feature-tag">Historical recreations</span>
+                        <span class="feature-tag">Medical training</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-cogs"></i> AR Technology Stack</h2>
+                <p>The modern AR technology stack consists of several key components that work together to create
+                    seamless augmented experiences:</p>
+
+                <h3 style="margin-top: 1.5rem;">Core AR Technologies:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li><strong>Computer Vision:</strong> Enables devices to understand and interpret the physical
+                        environment</li>
+                    <li><strong>SLAM (Simultaneous Localization and Mapping):</strong> Allows devices to map
+                        environments while tracking their position within them</li>
+                    <li><strong>Depth Sensing:</strong> Using technologies like LiDAR to understand spatial
+                        relationships</li>
+                    <li><strong>3D Rendering Engines:</strong> For realistic rendering of virtual objects in physical
+                        spaces</li>
+                    <li><strong>Cloud AR:</strong> Offloading processing to cloud servers for more complex experiences
+                    </li>
+                </ul>
+
+                <p>These technologies are increasingly being integrated into development platforms that make AR creation
+                    accessible to more developers and businesses.</p>
+            </section>
+
+            <div class="highlight-section">
+                <div class="highlight-content">
+                    <h2 class="highlight-title">The Future of Augmented Reality</h2>
+                    <p class="highlight-subtitle">How AR is transforming industries and consumer experiences through
+                        immersive technology</p>
+                </div>
+            </div>
+
+            <section class="trends-list">
+                <h2><i class="fas fa-eye"></i> Emerging AR Technologies</h2>
+
+                <!-- Trend 5 -->
+                <div class="trend-item enterprise" data-category="enterprise">
+                    <div class="trend-header">
+                        <i class="fas fa-glasses trend-icon"></i>
+                        <h3>Smart Glasses Adoption</h3>
+                        <span class="trend-badge">Enterprise</span>
+                    </div>
+                    <p>Enterprise-grade AR glasses are gaining traction in field service, logistics, and manufacturing.
+                        Newer models offer improved comfort, battery life, and display quality, making them practical
+                        for all-day use.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-glasses"></i>
+                            <span>Hands-free operation</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-boxes"></i>
+                            <span>25% faster warehouse picking</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Hololens 2</span>
+                        <span class="feature-tag">Magic Leap 2</span>
+                        <span class="feature-tag">RealWear</span>
+                    </div>
+                </div>
+
+                <!-- Trend 6 -->
+                <div class="trend-item consumer" data-category="consumer">
+                    <div class="trend-header">
+                        <i class="fas fa-users trend-icon"></i>
+                        <h3>Social AR Experiences</h3>
+                        <span class="trend-badge">Consumer</span>
+                    </div>
+                    <p>Social platforms are expanding their AR capabilities with interactive filters, multiplayer games,
+                        and shared experiences. These features are driving user engagement and creating new forms of
+                        digital expression.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-camera-retro"></i>
+                            <span>2B+ AR filters created</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-users"></i>
+                            <span>Multiplayer AR gaming</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Snapchat</span>
+                        <span class="feature-tag">Instagram</span>
+                        <span class="feature-tag">TikTok</span>
+                    </div>
+                </div>
+
+                <!-- Trend 7 -->
+                <div class="trend-item enterprise" data-category="enterprise">
+                    <div class="trend-header">
+                        <i class="fas fa-cloud trend-icon"></i>
+                        <h3>AR Cloud Development</h3>
+                        <span class="trend-badge">Enterprise</span>
+                    </div>
+                    <p>The AR Cloud is a persistent, shared digital layer over the physical world that enables
+                        location-based AR experiences at scale. This technology is crucial for persistent content and
+                        multi-user experiences.</p>
+                    <div class="trend-stats">
+                        <div class="trend-stat">
+                            <i class="fas fa-cloud"></i>
+                            <span>World-scale AR</span>
+                        </div>
+                        <div class="trend-stat">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Persistent location anchors</span>
+                        </div>
+                    </div>
+                    <div class="trend-features">
+                        <span class="feature-tag">Niantic</span>
+                        <span class="feature-tag">6D.ai</span>
+                        <span class="feature-tag">Shared experiences</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-chart-pie"></i> AR Market Segmentation</h2>
+                <p>The AR market can be segmented into several key verticals, each with unique applications and growth
+                    potential:</p>
+
+                <h3 style="margin-top: 1.5rem;">Key Market Segments:</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li><strong>Enterprise:</strong> Training, remote assistance, and field service applications</li>
+                    <li><strong>Retail & E-commerce:</strong> Virtual try-on, product visualization, and in-store
+                        navigation</li>
+                    <li><strong>Healthcare:</strong> Surgical planning, medical training, and patient education</li>
+                    <li><strong>Education:</strong> Interactive learning experiences and STEM education</li>
+                    <li><strong>Gaming & Entertainment:</strong> Location-based games and immersive experiences</li>
+                    <li><strong>Marketing & Advertising:</strong> Interactive campaigns and product demonstrations</li>
+                </ul>
+
+                <p>Each segment is experiencing rapid growth as businesses recognize AR's potential to enhance
+                    operations, improve customer experiences, and create new revenue streams.</p>
+            </section>
+        </div>
+    </main>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+            </div>
+            <div class="social-links" style="margin-top: 1.5rem;">
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-facebook-f"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-twitter"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-linkedin-in"></i></a>
+                <a href="../social.html" style="color: white; margin: 0 0.5rem;"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2025 AR Trends Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Back to top button
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('active');
+            } else {
+                backToTopBtn.classList.remove('active');
+            }
+        });
+
+        // Counter animation
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (id === 'marketSize' ? '' : '%');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Start counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue('marketSize', 0, 120, 2000);
+                    animateValue('enterpriseAdoption', 0, 65, 2000);
+                    animateValue('mobileAR', 0, 1800, 2000);
+                    animateValue('retailGrowth', 0, 45, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-container'));
+    </script>
+
+
+
+</body>
+
+</html>

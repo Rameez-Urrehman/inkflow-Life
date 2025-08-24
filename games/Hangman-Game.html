@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Hangman Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #16213e;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .hangman-display {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hangman-figure {
+            font-family: monospace;
+            white-space: pre;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            min-height: 200px;
+            margin: 1rem 0;
+        }
+
+        .word-display {
+            font-size: 2.5rem;
+            letter-spacing: 0.5rem;
+            margin: 2rem 0;
+            text-align: center;
+            min-height: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            max-width: 500px;
+        }
+
+        .key {
+            width: 2.5rem;
+            height: 2.5rem;
+            font-size: 1.2rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .key:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .key:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .key.correct {
+            background-color: #2ecc71;
+        }
+
+        .key.incorrect {
+            background-color: var(--accent-color);
+        }
+
+        .game-info {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .status {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .category {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* Category Selection */
+        .category-selection {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            background-color: var(--accent-color);
+        }
+
+        /* Hints Section */
+        .hint-section {
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .hint-btn {
+            padding: 0.5rem 1rem;
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+
+        .hint-text {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 0.5rem;
+        }
+
+        /* Score Display */
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background: #16213e;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e94560;
+        }
+
+        .copyright {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hangman-display,
+            .game-info {
+                min-width: 100%;
+            }
+
+            .word-display {
+                font-size: 1.8rem;
+                letter-spacing: 0.3rem;
+            }
+
+            .key {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo">
+                <i class="fas fa-ghost"></i> Hangman
+            </a>
+            <div class="nav-links">
+                <a href="#" id="howToPlayBtn">
+                    <i class="fas fa-question-circle"></i> How to Play
+                </a>
+                <a href="../category.html" id="categoriesBtn">
+                    <i class="fas fa-list"></i> Categories
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>Hangman Game</h1>
+    </header>
+
+
+
+
+
+    <div class="game-container">
+        <!-- Category Selection -->
+        <div class="category-selection" id="categorySelection">
+            <button class="category-btn" data-category="Animals">Animals</button>
+            <button class="category-btn" data-category="Countries">Countries</button>
+            <button class="category-btn" data-category="Sports">Sports</button>
+            <button class="category-btn" data-category="Fruits">Fruits</button>
+            <button class="category-btn" data-category="Movies">Movies</button>
+            <button class="category-btn" data-category="Technology">Technology</button>
+            <button class="category-btn" data-category="Music">Music</button>
+            <button class="category-btn" data-category="Science">Science</button>
+        </div>
+
+        <!-- Score Display -->
+        <div class="score-display">
+            Score: <span id="currentScore">0</span>
+        </div>
+
+        <div class="game-area">
+            <div class="hangman-display">
+                <div class="hangman-figure" id="hangmanFigure"></div>
+                <div class="word-display" id="wordDisplay"></div>
+
+                <!-- Hints Section -->
+                <div class="hint-section">
+                    <button class="hint-btn" id="hintBtn">Get Hint (Cost: 30 points)</button>
+                    <p class="hint-text" id="hintText"></p>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="status" id="gameStatus">Select a category to begin!</div>
+                <div class="category" id="wordCategory"></div>
+                <div class="keyboard" id="keyboard"></div>
+                <button class="btn" id="newGameBtn">New Game</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div class="modal" id="howToPlayModal">
+        <div class="modal-content">
+            <h2>How to Play Hangman</h2>
+            <p>Guess the hidden word by selecting letters one at a time.</p>
+            <ul style="text-align: left; margin: 1rem 2rem;">
+                <li>Each correct letter reveals its position in the word</li>
+                <li>Each incorrect guess adds to the hangman figure</li>
+                <li>You have 6 wrong guesses before game over</li>
+                <li>Earn 10 points for each correct letter</li>
+                <li>Complete a word to earn 100 bonus points</li>
+                <li>Use hints (costs 30 points) to get clues</li>
+            </ul>
+            <button class="btn" id="closeHowToPlay">Got it!</button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Game Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2 id="resultTitle">Game Over</h2>
+            <p id="resultMessage">The word was: <span id="correctWord"></span></p>
+            <p>Score: <span id="finalScore">0</span></p>
+            <button class="btn" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <!-- <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">About Us</a>
+            </div> -->
+            <p class="copyright">Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a>
+            </p>
+            <p class="copyright">Test your vocabulary skills in this classic word-guessing challenge!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Enhanced game data with 8 categories, more words, and 4 hints each
+        const wordsByCategory = {
+            "Animals": [
+                { word: "ELEPHANT", hints: ["Largest land animal", "Has a trunk", "Big ears", "Herbivore"] },
+                { word: "GIRAFFE", hints: ["Tallest animal", "Long neck", "Spotted pattern", "Herbivore"] },
+                { word: "KANGAROO", hints: ["Marsupial", "Hops on hind legs", "Has a pouch", "Native to Australia"] },
+                { word: "CHEETAH", hints: ["Fastest land animal", "Spotted coat", "Built for speed", "Cat family"] },
+                { word: "RHINOCEROS", hints: ["Thick skin", "One or two horns", "Herbivore", "Endangered species"] },
+                { word: "HIPPOPOTAMUS", hints: ["Large semi-aquatic", "Thick skin", "Herbivore", "Aggressive temperament"] },
+                { word: "CROCODILE", hints: ["Large reptile", "Lives in water", "Powerful jaw", "Ancient species"] },
+                { word: "PENGUIN", hints: ["Flightless bird", "Lives in Antarctica", "Black and white", "Swims well"] }
+            ],
+            "Countries": [
+                { word: "CANADA", hints: ["Northern neighbor of USA", "Maple leaf flag", "Known for hockey", "Official languages: English and French"] },
+                { word: "JAPAN", hints: ["Land of the rising sun", "Capital is Tokyo", "Known for sushi", "Currency is yen"] },
+                { word: "BRAZIL", hints: ["Largest country in South America", "Speaks Portuguese", "Amazon rainforest", "Famous for carnival"] },
+                { word: "AUSTRALIA", hints: ["Island continent", "Home to kangaroos", "Great Barrier Reef", "Former British colony"] },
+                { word: "GERMANY", hints: ["Central Europe", "Capital is Berlin", "Famous for beer", "Manufacturing powerhouse"] },
+                { word: "MEXICO", hints: ["Spanish-speaking", "Day of the Dead", "Ancient Aztec civilization", "Border with USA"] },
+                { word: "INDIA", hints: ["Second most populous", "Taj Mahal", "Bollywood", "Spicy cuisine"] },
+                { word: "EGYPT", hints: ["Ancient pyramids", "Nile River", "Hieroglyphs", "Desert climate"] }
+            ],
+            "Sports": [
+                { word: "BASKETBALL", hints: ["Played with orange ball", "5 players per team", "Michael Jordan famous player", "NBA is professional league"] },
+                { word: "SWIMMING", hints: ["Olympic sport", "Done in pools or open water", "Different strokes like freestyle", "Michael Phelps famous athlete"] },
+                { word: "TENNIS", hints: ["Played with racket", "Wimbledon is famous tournament", "Scoring goes 15-30-40-game", "Surface types: grass, clay, hard"] },
+                { word: "SOCCER", hints: ["Most popular global sport", "Played with round ball", "11 players per team", "World Cup tournament"] },
+                { word: "BASEBALL", hints: ["American pastime", "Uses bat and ball", "9 innings", "Home runs score points"] },
+                { word: "CRICKET", hints: ["Popular in Commonwealth", "Uses flat bat", "Long matches", "Wickets and runs"] },
+                { word: "GOLF", hints: ["Played on courses", "Uses clubs", "Low score wins", "Tiger Woods famous player"] },
+                { word: "BOXING", hints: ["Combat sport", "Uses gloves", "Ring canvas", "Muhammad Ali famous boxer"] }
+            ],
+            "Fruits": [
+                { word: "PINEAPPLE", hints: ["Tropical fruit", "Spiky skin", "Sweet and tangy", "Symbol of hospitality"] },
+                { word: "WATERMELON", hints: ["Large and juicy", "Green rind, red flesh", "Contains seeds", "92% water"] },
+                { word: "STRAWBERRY", hints: ["Red with small seeds on outside", "Not actually a berry", "Heart-shaped", "Often paired with chocolate"] },
+                { word: "MANGO", hints: ["Tropical fruit", "Sweet and juicy", "National fruit of India", "Comes in many varieties"] },
+                { word: "BLUEBERRY", hints: ["Small and round", "Rich in antioxidants", "Grows on bushes", "Often used in muffins"] },
+                { word: "POMEGRANATE", hints: ["Red fruit with seeds", "Symbol of fertility", "Juicy arils", "Ancient fruit"] },
+                { word: "KIWI", hints: ["Brown fuzzy skin", "Green flesh with black seeds", "Native to China", "High in vitamin C"] },
+                { word: "PEACH", hints: ["Fuzzy skin", "Sweet stone fruit", "Pinkish-orange", "Georgia state fruit"] }
+            ],
+            "Movies": [
+                { word: "INCEPTION", hints: ["Christopher Nolan film", "Dream within a dream", "Leonardo DiCaprio stars", "Spinning top ending"] },
+                { word: "TITANIC", hints: ["1997 blockbuster", "Ship disaster", "Leonardo DiCaprio and Kate Winslet", "My Heart Will Go On"] },
+                { word: "AVATAR", hints: ["James Cameron film", "Blue aliens", "Pandora setting", "Highest grossing film"] },
+                { word: "JURASSICPARK", hints: ["Dinosaur theme park", "Steven Spielberg", "Jeff Goldblum stars", "Life finds a way"] },
+                { word: "STARWARS", hints: ["Space opera", "May the Force be with you", "Lightsabers", "Darth Vader"] },
+                { word: "MATRIX", hints: ["Red pill or blue pill", "Keanu Reeves", "Virtual reality", "Bullet time effects"] },
+                { word: "FROZEN", hints: ["Disney animated", "Let It Go song", "Elsa and Anna", "Snow queen"] },
+                { word: "TOYKORY", hints: ["Pixar animated", "Woody and Buzz", "Andy's toys", "First fully computer-animated feature"] }
+            ],
+            "Technology": [
+                { word: "SMARTPHONE", hints: ["Mobile device", "Touch screen", "Apps ecosystem", "Pocket computer"] },
+                { word: "LAPTOP", hints: ["Portable computer", "Foldable design", "Keyboard included", "Alternative to desktop"] },
+                { word: "DRONE", hints: ["Unmanned aerial vehicle", "Remote controlled", "Used for photography", "Quadcopter design"] },
+                { word: "ROBOT", hints: ["Programmable machine", "Can perform tasks", "Used in manufacturing", "AI-powered"] },
+                { word: "VIRTUALREALITY", hints: ["Immersive technology", "Uses headset", "3D environment", "Gaming applications"] },
+                { word: "BLOCKCHAIN", hints: ["Cryptocurrency technology", "Decentralized ledger", "Immutable records", "Bitcoin foundation"] },
+                { word: "SMARTWATCH", hints: ["Wearable device", "Tracks fitness", "Receives notifications", "Pairs with phone"] },
+                { word: "DRONES", hints: ["Unmanned aircraft", "Remote controlled", "Aerial photography", "Quadcopter design"] }
+            ],
+            "Music": [
+                { word: "GUITAR", hints: ["String instrument", "Acoustic or electric", "6 strings typically", "Played by strumming"] },
+                { word: "PIANO", hints: ["Keyboard instrument", "88 keys", "Grand and upright types", "Played by Mozart"] },
+                { word: "VIOLIN", hints: ["String instrument", "Played with bow", "Smallest in violin family", "Used in orchestras"] },
+                { word: "DRUMS", hints: ["Percussion instrument", "Beat keeper", "Drum set", "Played with sticks"] },
+                { word: "TRUMPET", hints: ["Brass instrument", "Three valves", "Jazz instrument", "Played by Louis Armstrong"] },
+                { word: "HARMONICA", hints: ["Mouth organ", "Blues instrument", "Pocket-sized", "Played by breathing"] },
+                { word: "SAXOPHONE", hints: ["Woodwind instrument", "Brass body", "Jazz favorite", "Invented by Adolphe Sax"] },
+                { word: "FLUTE", hints: ["Woodwind instrument", "Played sideways", "High-pitched", "Orchestral instrument"] }
+            ],
+            "Science": [
+                { word: "PHYSICS", hints: ["Study of matter", "Laws of motion", "Einstein's field", "Quantum theory"] },
+                { word: "CHEMISTRY", hints: ["Study of substances", "Periodic table", "Chemical reactions", "Lab experiments"] },
+                { word: "BIOLOGY", hints: ["Study of life", "Cells and organisms", "Evolution theory", "DNA research"] },
+                { word: "ASTRONOMY", hints: ["Study of space", "Stars and planets", "Telescopes used", "Galaxy exploration"] },
+                { word: "GEOLOGY", hints: ["Study of Earth", "Rocks and minerals", "Plate tectonics", "Volcanoes and earthquakes"] },
+                { word: "METEOROLOGY", hints: ["Study of weather", "Atmospheric science", "Forecasting", "Climate patterns"] },
+                { word: "BOTANY", hints: ["Study of plants", "Plant biology", "Photosynthesis", "Plant classification"] },
+                { word: "ZOOLOGY", hints: ["Study of animals", "Animal behavior", "Classification", "Habitats"] }
+            ]
+        };
+
+        // Game state
+        let selectedWord = "";
+        let selectedCategory = "";
+        let selectedHints = [];
+        let currentHintIndex = 0;
+        let guessedLetters = [];
+        let wrongGuesses = 0;
+        let score = 0;
+        const maxWrongGuesses = 6;
+        const letterPoints = 10;
+        const wordBonus = 100;
+        const hintCost = 30; // Reduced from 50 to 30 points
+
+        // DOM elements
+        const wordDisplay = document.getElementById("wordDisplay");
+        const hangmanFigure = document.getElementById("hangmanFigure");
+        const gameStatus = document.getElementById("gameStatus");
+        const wordCategory = document.getElementById("wordCategory");
+        const keyboard = document.getElementById("keyboard");
+        const newGameBtn = document.getElementById("newGameBtn");
+        const resultModal = document.getElementById("resultModal");
+        const resultTitle = document.getElementById("resultTitle");
+        const resultMessage = document.getElementById("resultMessage");
+        const correctWord = document.getElementById("correctWord");
+        const finalScore = document.getElementById("finalScore");
+        const playAgainBtn = document.getElementById("playAgainBtn");
+        const howToPlayModal = document.getElementById("howToPlayModal");
+        const closeHowToPlay = document.getElementById("closeHowToPlay");
+        const howToPlayBtn = document.getElementById("howToPlayBtn");
+        const categoriesBtn = document.getElementById("categoriesBtn");
+        const categorySelection = document.getElementById("categorySelection");
+        const currentScore = document.getElementById("currentScore");
+        const hintBtn = document.getElementById("hintBtn");
+        const hintText = document.getElementById("hintText");
+
+        // Hangman figures for each wrong guess
+        const hangmanFigures = [
+            `
+               +---+
+               |   |
+                   |
+                   |
+                   |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+                   |
+                   |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+               |   |
+                   |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+              /|   |
+                   |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+              /|\\  |
+                   |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+              /|\\  |
+              /    |
+                   |
+            =========
+            `,
+            `
+               +---+
+               |   |
+               O   |
+              /|\\  |
+              / \\  |
+                   |
+            =========
+            `
+        ];
+
+        // Initialize the game
+        function initGame() {
+            // Reset game state
+            guessedLetters = [];
+            wrongGuesses = 0;
+            currentHintIndex = 0;
+            hintText.textContent = "";
+
+            // Select random word from selected category
+            const wordList = wordsByCategory[selectedCategory];
+            const wordData = wordList[Math.floor(Math.random() * wordList.length)];
+            selectedWord = wordData.word;
+            selectedHints = wordData.hints;
+
+            // Update UI
+            updateWordDisplay();
+            updateHangmanFigure();
+            updateGameStatus();
+            updateScore();
+            wordCategory.textContent = `Category: ${selectedCategory}`;
+
+            // Create keyboard
+            createKeyboard();
+
+            // Hide modal if shown
+            resultModal.classList.remove("active");
+
+            // Enable hint button if enough points
+            hintBtn.disabled = score < hintCost;
+        }
+
+        // Update the displayed word with guessed letters
+        function updateWordDisplay() {
+            const display = selectedWord
+                .split("")
+                .map(letter => guessedLetters.includes(letter) ? letter : "_")
+                .join(" ");
+
+            wordDisplay.textContent = display;
+
+            // Check if player won
+            if (!display.includes("_")) {
+                score += wordBonus; // Add word completion bonus
+                updateScore();
+                endGame(true);
+            }
+        }
+
+        // Update the hangman figure based on wrong guesses
+        function updateHangmanFigure() {
+            hangmanFigure.textContent = hangmanFigures[wrongGuesses];
+
+            // Check if player lost
+            if (wrongGuesses >= maxWrongGuesses) {
+                endGame(false);
+            }
+        }
+
+        // Update game status message
+        function updateGameStatus() {
+            const remainingGuesses = maxWrongGuesses - wrongGuesses;
+            gameStatus.textContent = `Wrong guesses left: ${remainingGuesses}`;
+        }
+
+        // Update score display
+        function updateScore() {
+            currentScore.textContent = score;
+            hintBtn.disabled = score < hintCost;
+        }
+
+        // Create the on-screen keyboard
+        function createKeyboard() {
+            keyboard.innerHTML = "";
+
+            for (let i = 65; i <= 90; i++) {
+                const letter = String.fromCharCode(i);
+                const button = document.createElement("button");
+                button.textContent = letter;
+                button.className = "key";
+                button.id = `key-${letter}`;
+                button.addEventListener("click", () => handleGuess(letter));
+
+                // Disable already guessed letters
+                if (guessedLetters.includes(letter)) {
+                    button.disabled = true;
+                    button.classList.add(selectedWord.includes(letter) ? "correct" : "incorrect");
+                }
+
+                keyboard.appendChild(button);
+            }
+        }
+
+        // Handle a letter guess
+        function handleGuess(letter) {
+            if (guessedLetters.includes(letter)) return;
+
+            guessedLetters.push(letter);
+            const keyElement = document.getElementById(`key-${letter}`);
+            keyElement.disabled = true;
+
+            if (!selectedWord.includes(letter)) {
+                wrongGuesses++;
+                keyElement.classList.add("incorrect");
+            } else {
+                keyElement.classList.add("correct");
+                score += letterPoints;
+                updateScore();
+            }
+
+            updateWordDisplay();
+            updateHangmanFigure();
+            updateGameStatus();
+        }
+
+        // Show a hint
+        function showHint() {
+            if (currentHintIndex < selectedHints.length && score >= hintCost) {
+                score -= hintCost;
+                updateScore();
+                hintText.textContent = `Hint ${currentHintIndex + 1}: ${selectedHints[currentHintIndex]}`;
+                currentHintIndex++;
+                hintBtn.disabled = score < hintCost || currentHintIndex >= selectedHints.length;
+            }
+        }
+
+        // End the game (win or lose)
+        function endGame(isWin) {
+            if (isWin) {
+                resultTitle.textContent = "You Won!";
+                resultMessage.textContent = "Congratulations! The word was:";
+            } else {
+                resultTitle.textContent = "Game Over";
+                resultMessage.textContent = "The word was:";
+            }
+
+            correctWord.textContent = selectedWord;
+            finalScore.textContent = score;
+            resultModal.classList.add("active");
+        }
+
+        // Select category
+        function selectCategory(category) {
+            selectedCategory = category;
+
+            // Highlight selected category button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Initialize game with selected category
+            initGame();
+        }
+
+        // Event listeners
+        newGameBtn.addEventListener("click", initGame);
+        playAgainBtn.addEventListener("click", initGame);
+        hintBtn.addEventListener("click", showHint);
+        howToPlayBtn.addEventListener("click", () => {
+            howToPlayModal.classList.add("active");
+        });
+        closeHowToPlay.addEventListener("click", () => {
+            howToPlayModal.classList.remove("active");
+        });
+        categoriesBtn.addEventListener("click", () => {
+            categorySelection.style.display = categorySelection.style.display === 'none' ? 'flex' : 'none';
+        });
+
+        // Category selection buttons
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectCategory(btn.dataset.category);
+                categorySelection.style.display = 'none';
+            });
+        });
+
+        // Keyboard support
+        document.addEventListener("keydown", (e) => {
+            if (e.keyCode >= 65 && e.keyCode <= 90) {
+                const letter = e.key.toUpperCase();
+                if (!guessedLetters.includes(letter)) {
+                    handleGuess(letter);
+                }
+            }
+        });
+
+        // Initialize with first category
+        selectCategory("Animals");
+    </script>
+
+
+
+
+</body>
+
+</html>

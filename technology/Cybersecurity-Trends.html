@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity: Protecting the Digital Frontier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #1a5276;
+            --accent: #e74c3c;
+            --dark: #0a1128;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links i {
+            margin-right: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile menu toggle */
+        .navbar-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .security-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .security-visualization {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shield {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            background-color: var(--accent);
+            border-radius: 50% 50% 0 0;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .shield::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 30px;
+            height: 30px;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .shield::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .connection {
+            position: absolute;
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.3);
+            transform-origin: left center;
+            animation: glow 2s infinite alternate;
+        }
+
+        .threat {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #f1c40f;
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+
+        /* Threat Types Grid */
+        .threat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .threat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .threat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .threat-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .threat-card h3 i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p:first-child {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer p:last-child {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-1000px) translateX(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-5px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                padding-right: 0;
+                padding-left: 2rem;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            /* Mobile navbar */
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                transition: left 0.3s ease;
+            }
+
+            .navbar-links.active {
+                left: 0;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../technology.html" class="navbar-logo">
+            <i class="fas fa-fire"></i>inkflowlife
+        </a>
+        <div class="navbar-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="navbar-links" id="nav-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="security-particles" id="particles"></div>
+        <div class="header-content">
+            <h1>Cybersecurity</h1>
+            <p class="subtitle">Protecting the digital frontier in an age of evolving threats and sophisticated attacks
+            </p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section id="intro">
+            <h2>The Cybersecurity Landscape</h2>
+            <p>In our increasingly digital world, cybersecurity has become a critical concern for individuals,
+                businesses, and governments alike. With cyber threats growing in both sophistication and frequency,
+                understanding and implementing robust security measures is no longer optional—it's essential.</p>
+            <p>Cybersecurity encompasses the technologies, processes, and practices designed to protect networks,
+                devices, programs, and data from attack, damage, or unauthorized access.</p>
+
+            <div class="security-visualization" id="securityViz"></div>
+        </section>
+
+        <section id="threats">
+            <h2>Common Cyber Threats</h2>
+            <p>Cyber threats come in many forms, each with its own methods of attack and potential damage. Here are some
+                of the most prevalent threats in today's digital landscape:</p>
+
+            <div class="threat-grid">
+                <div class="threat-card">
+                    <h3><i class="fas fa-lock"></i> Malware</h3>
+                    <p>Malicious software including viruses, worms, trojans, ransomware, and spyware designed to damage
+                        systems or steal data.</p>
+                </div>
+
+                <div class="threat-card">
+                    <h3><i class="fas fa-phishing"></i> Phishing</h3>
+                    <p>Fraudulent attempts to obtain sensitive information by disguising as a trustworthy entity in
+                        electronic communications.</p>
+                </div>
+
+                <div class="threat-card">
+                    <h3><i class="fas fa-user-secret"></i> Man-in-the-Middle</h3>
+                    <p>Attackers secretly intercept and relay messages between two parties who believe they are
+                        communicating directly.</p>
+                </div>
+
+                <div class="threat-card">
+                    <h3><i class="fas fa-database"></i> SQL Injection</h3>
+                    <p>Insertion of malicious code into a server using SQL, forcing it to reveal information it normally
+                        wouldn't.</p>
+                </div>
+
+                <div class="threat-card">
+                    <h3><i class="fas fa-power-off"></i> Denial-of-Service</h3>
+                    <p>Flooding systems, servers, or networks with traffic to exhaust resources and bandwidth.</p>
+                </div>
+
+                <div class="threat-card">
+                    <h3><i class="fas fa-key"></i> Zero-Day Exploits</h3>
+                    <p>Attacks that occur on the same day a weakness is discovered in software, before a fix becomes
+                        available.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="protection">
+            <h2>Essential Protection Strategies</h2>
+            <p>Protecting against cyber threats requires a multi-layered approach. Here are fundamental strategies
+                everyone should implement:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3>Strong Authentication</h3>
+                    <p>Implement multi-factor authentication (MFA) and enforce strong password policies. Consider
+                        biometric authentication where possible.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>Regular Updates</h3>
+                    <p>Keep all systems, software, and applications updated with the latest security patches to protect
+                        against known vulnerabilities.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Data Encryption</h3>
+                    <p>Encrypt sensitive data both at rest and in transit to protect it even if intercepted by
+                        unauthorized parties.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>Cybersecurity Evolution</h2>
+            <p>The field of cybersecurity has evolved dramatically over the decades in response to changing technologies
+                and threats:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1970s</div>
+                        <p>The birth of cybersecurity with the creation of the first computer viruses and the
+                            development of early antivirus software.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1988</div>
+                        <p>The Morris Worm, one of the first worms distributed via the internet, infected about 10% of
+                            internet-connected computers.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1990s</div>
+                        <p>The rise of commercial antivirus solutions and firewalls as businesses began connecting to
+                            the internet en masse.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2000s</div>
+                        <p>Sophisticated cybercrime emerges with organized groups conducting financial fraud and
+                            identity theft on a large scale.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2010s</div>
+                        <p>Nation-state cyber attacks become prevalent, targeting critical infrastructure and conducting
+                            cyber espionage.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020s</div>
+                        <p>AI-powered cybersecurity tools emerge to combat increasingly sophisticated attacks, while
+                            ransomware becomes a global epidemic.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future">
+            <h2>The Future of Cybersecurity</h2>
+            <p>As technology continues to advance, cybersecurity must evolve to meet new challenges. Here are key trends
+                shaping the future of digital protection:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Advanced AI systems will be used to detect and respond to threats in real-time, learning from
+                        each attack to improve future defenses.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🔗</div>
+                    <h3>Zero Trust Architecture</h3>
+                    <p>The "never trust, always verify" approach will replace traditional perimeter-based security
+                        models.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">☁️</div>
+                    <h3>Cloud Security</h3>
+                    <p>As more services move to the cloud, new security frameworks will emerge to protect distributed
+                        systems and data.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>The world is a book, and those who do not travel read only one page.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Stock Market Insights. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+    <script>
+        // Create floating particles in header
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+
+                // Random animation duration and delay
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create security visualization
+        function createSecurityVisualization() {
+            const container = document.getElementById('securityViz');
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+
+            // Create protective shields
+            const shieldCount = 8;
+            for (let i = 0; i < shieldCount; i++) {
+                const shield = document.createElement('div');
+                shield.classList.add('shield');
+
+                // Position shields around the container
+                const angle = (i / shieldCount) * Math.PI * 2;
+                const radius = Math.min(width, height) * 0.35;
+                const xPos = (width / 2) + Math.cos(angle) * radius - 30;
+                const yPos = (height / 2) + Math.sin(angle) * radius - 35;
+
+                shield.style.left = `${xPos}px`;
+                shield.style.top = `${yPos}px`;
+
+                // Random animation delay
+                shield.style.animationDelay = `${Math.random() * 2}s`;
+
+                container.appendChild(shield);
+
+                // Create connections to center
+                const centerX = width / 2 - 30;
+                const centerY = height / 2 - 35;
+
+                const angleToCenter = Math.atan2(centerY - yPos, centerX - xPos);
+                const length = Math.sqrt(Math.pow(centerX - xPos, 2) + Math.pow(centerY - yPos, 2));
+
+                const conn = document.createElement('div');
+                conn.classList.add('connection');
+                conn.style.width = `${length}px`;
+                conn.style.left = `${xPos + 30}px`;
+                conn.style.top = `${yPos + 35}px`;
+                conn.style.transform = `rotate(${angleToCenter}rad)`;
+
+                container.appendChild(conn);
+            }
+
+            // Create central shield
+            const mainShield = document.createElement('div');
+            mainShield.classList.add('shield');
+            mainShield.style.left = `${width / 2 - 30}px`;
+            mainShield.style.top = `${height / 2 - 35}px`;
+            mainShield.style.transform = 'scale(1.5)';
+            container.appendChild(mainShield);
+
+            // Create threats
+            const threatCount = 15;
+            for (let i = 0; i < threatCount; i++) {
+                const threat = document.createElement('div');
+                threat.classList.add('threat');
+
+                // Position threats randomly
+                threat.style.left = `${Math.random() * width}px`;
+                threat.style.top = `${Math.random() * height}px`;
+
+                // Random animation properties
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 5;
+                threat.style.animationDuration = `${duration}s`;
+                threat.style.animationDelay = `${delay}s`;
+
+                // Make some threats shake
+                if (Math.random() > 0.7) {
+                    threat.style.animation = `float ${duration}s infinite linear, shake 0.5s infinite`;
+                }
+
+                container.appendChild(threat);
+            }
+        }
+
+        // Scroll animation for sections
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('section');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Animate timeline items sequentially
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 200);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            const toggle = document.getElementById('mobile-menu');
+            const menu = document.getElementById('nav-links');
+
+            toggle.addEventListener('click', () => {
+                menu.classList.toggle('active');
+                // Change icon from bars to X when active
+                const icon = toggle.querySelector('i');
+                if (menu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Close menu when clicking on a link
+            const navLinks = menu.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                    const icon = toggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createSecurityVisualization();
+            animateOnScroll();
+            setupMobileMenu();
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

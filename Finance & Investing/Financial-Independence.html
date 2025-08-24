@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Independence Guide | Achieve FIRE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --primary-dark: #3f37c9;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --dark: #1b263b;
+            --light: #f8f9fa;
+            --gray: #adb5bd;
+            --light-gray: #e9ecef;
+            --dark-gray: #495057;
+            --success: #4cc9f0;
+            --warning: #f72585;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-logo i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-logo:hover {
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .navbar-logo:hover i {
+            color: var(--primary-dark);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-links i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .navbar-toggler {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .navbar-toggler:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* FIRE Calculator */
+        .fire-calculator {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin: 4rem auto;
+            transition: all 0.4s ease;
+        }
+
+        .fire-calculator:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator-title {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .calculator-title i {
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            background-color: white;
+        }
+
+        .calculator-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-calculate {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-calculate:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-reset {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .btn-reset:hover {
+            background-color: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        /* Results Section */
+        .results-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--accent);
+            transition: all 0.4s ease;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .results-container.show {
+            opacity: 1;
+            height: auto;
+            padding: 1.5rem;
+        }
+
+        .results-title {
+            color: var(--dark);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .results-title i {
+            margin-right: 0.8rem;
+            color: var(--primary);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .result-value {
+            font-weight: 600;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        .negative {
+            color: var(--warning);
+        }
+
+        /* FIRE Strategies */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .strategy-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: all 0.4s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .strategy-card:hover::before {
+            height: 10px;
+        }
+
+        .strategy-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .strategy-card:hover .strategy-icon {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+
+        .strategy-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .strategy-description {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin: 4rem 0;
+            transition: all 0.4s ease;
+        }
+
+        .chart-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            height: 400px;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .tips-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .tip-item {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            transition: all 0.4s ease;
+        }
+
+        .tip-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            background-color: white;
+        }
+
+        .tip-item:hover::before {
+            width: 6px;
+        }
+
+        .tip-item strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Expert Tip */
+        .expert-tip {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .expert-tip::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .expert-tip::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .expert-tip-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .expert-tip i {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .expert-tip p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .expert-tip em {
+            font-style: normal;
+            font-weight: 600;
+            display: block;
+            text-align: right;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            font-weight: 700;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .strategies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease, opacity 0.3s ease;
+                opacity: 0;
+                z-index: 999;
+                gap: 1.5rem;
+                height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+
+            .navbar-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .navbar-links a {
+                padding: 0.8rem;
+                font-size: 1.1rem;
+                width: 100%;
+                border-bottom: 1px solid var(--light-gray);
+            }
+
+            .navbar-links a:hover::after {
+                display: none;
+            }
+
+            .navbar-toggler {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 6rem 0 3rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .strategies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Finance & Investing.html" class="navbar-logo">
+            <i class="fas fa-fire"></i> FIREPath
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+        <button class="navbar-toggler">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Financial Independence Roadmap</h1>
+            <p>Discover how to achieve financial freedom and retire early with data-driven strategies and tools</p>
+
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-primary">Calculate Your FI Number</a>
+                <a href="#strategies" class="btn btn-outline">Explore Strategies</a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- FIRE Calculator -->
+            <section class="fire-calculator" id="calculator">
+                <div class="section-title">
+                    <h2>FIRE Calculator</h2>
+                </div>
+
+                <p>Calculate how soon you can achieve financial independence based on your savings rate and expenses.
+                </p>
+
+                <div class="calculator-grid">
+                    <div>
+                        <h3 class="calculator-title"><i class="fas fa-wallet"></i> Current Finances</h3>
+
+                        <div class="form-group">
+                            <label for="annual-income">Annual Income ($)</label>
+                            <input type="number" id="annual-income" placeholder="e.g., 75000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="annual-expenses">Annual Expenses ($)</label>
+                            <input type="number" id="annual-expenses" placeholder="e.g., 40000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="current-savings">Current Savings ($)</label>
+                            <input type="number" id="current-savings" placeholder="e.g., 100000">
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="calculator-title"><i class="fas fa-chart-line"></i> Investment Parameters</h3>
+
+                        <div class="form-group">
+                            <label for="investment-return">Expected Annual Return (%)</label>
+                            <input type="number" id="investment-return" placeholder="e.g., 7">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="withdrawal-rate">Safe Withdrawal Rate (%)</label>
+                            <input type="number" id="withdrawal-rate" placeholder="e.g., 4">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="current-age">Current Age</label>
+                            <input type="number" id="current-age" placeholder="e.g., 30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-actions">
+                    <button class="btn btn-calculate" onclick="calculateFIRE()">Calculate</button>
+                    <button class="btn btn-reset" onclick="resetCalculator()">Reset</button>
+                </div>
+
+                <div class="results-container" id="results">
+                    <h3 class="results-title"><i class="fas fa-chart-bar"></i> Your FIRE Projection</h3>
+
+                    <div class="result-item">
+                        <span class="result-label">Years to Financial Independence:</span>
+                        <span class="result-value" id="years-to-fi">0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Target FIRE Number:</span>
+                        <span class="result-value" id="fire-number">$0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Projected Retirement Age:</span>
+                        <span class="result-value" id="retirement-age">0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Annual Savings Amount:</span>
+                        <span class="result-value" id="annual-savings">$0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Savings Rate:</span>
+                        <span class="result-value" id="calculated-savings-rate">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FIRE Strategies -->
+            <section id="strategies">
+                <div class="section-title">
+                    <h2>FIRE Strategies Compared</h2>
+                </div>
+
+                <p>Different approaches to achieving financial independence:</p>
+
+                <div class="strategies-grid">
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3 class="strategy-title">LeanFIRE</h3>
+                        <p class="strategy-description">Extreme frugality targeting $20K-$40K annual expenses. Focuses
+                            on minimalism and geoarbitrage.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="strategy-title">Regular FIRE</h3>
+                        <p class="strategy-description">Standard approach with $40K-$80K annual expenses. Balances
+                            saving and quality of life.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="strategy-title">FatFIRE</h3>
+                        <p class="strategy-description">High-income earners targeting $100K+ annual expenses. Maintains
+                            luxury lifestyle in retirement.</p>
+                    </div>
+
+                    <div class="strategy-card">
+                        <div class="strategy-icon">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <h3 class="strategy-title">BaristaFIRE</h3>
+                        <p class="strategy-description">Partial retirement with side income covering some expenses.
+                            Provides flexibility and benefits.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expert Tip -->
+            <div class="expert-tip">
+                <div class="expert-tip-content">
+                    <i class="fas fa-quote-left"></i>
+                    <p>The 4% Rule is a good starting point, but for early retirement consider a 3-3.5% withdrawal rate.
+                        Your FI number is simply your annual expenses multiplied by 25 (for 4%) or 33 (for 3%).</p>
+                    <em>- Sarah Johnson, Financial Independence Coach</em>
+                </div>
+            </div>
+
+            <!-- Income Streams -->
+            <section class="chart-section">
+                <div class="section-title">
+                    <h2>Income Streams for Financial Independence</h2>
+                </div>
+
+                <p>Diversify your income to achieve and maintain financial independence:</p>
+
+                <div class="chart-container">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+            </section>
+
+            <!-- FIRE Tips -->
+            <section class="tips-section">
+                <div class="section-title">
+                    <h2>10 Essential FIRE Tips</h2>
+                </div>
+
+                <p>Actionable advice to accelerate your journey to financial independence:</p>
+
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <p><strong>Track every dollar</strong> – Know exactly where your money goes using budgeting
+                            apps.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Maximize tax-advantaged accounts</strong> – 401(k), IRA, HSA can save thousands
+                            annually.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Increase income streams</strong> – Side hustles can dramatically shorten your FIRE
+                            timeline.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Optimize housing costs</strong> – Typically the largest expense (house hacking
+                            helps).</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Invest in low-cost index funds</strong> – Outperforms 80% of actively managed funds.
+                        </p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Calculate your FI number</strong> – Annual expenses × 25 (for 4% rule).</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Automate savings</strong> – "Pay yourself first" before discretionary spending.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Develop valuable skills</strong> – Higher earning potential accelerates FIRE.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Practice mindful spending</strong> – Align purchases with values, not impulses.</p>
+                    </div>
+
+                    <div class="tip-item">
+                        <p><strong>Build a community</strong> – Connect with other FIRE seekers for motivation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Savings Rate Chart -->
+            <section class="chart-section">
+                <div class="section-title">
+                    <h2>Savings Rate vs. Years to FI</h2>
+                </div>
+
+                <p>How your savings rate dramatically impacts your time to financial independence:</p>
+
+                <div class="chart-container">
+                    <canvas id="savingsChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FIREPath</h3>
+                    <p>Providing tools and resources to help you achieve financial independence and retire early.</p>
+                </div>
+
+                <div class="footer-column">
+                    <ul class="footer-links">
+                        <li>  <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a></li>
+                        <li>  <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a></li>
+                        <li> <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 FIREPath. All rights reserved. Data provided for educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+    <script>
+        // Mobile Navigation Toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarLinks = document.querySelector('.navbar-links');
+
+            navbarToggler.addEventListener('click', () => {
+                navbarLinks.classList.toggle('active');
+                navbarToggler.innerHTML = navbarLinks.classList.contains('active') ?
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.navbar-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbarLinks.classList.remove('active');
+                    navbarToggler.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+
+            // Initialize calculator results as hidden
+            document.getElementById('results').style.height = '0';
+            document.getElementById('results').style.padding = '0';
+
+            // Create charts
+            createIncomeChart();
+            createSavingsChart();
+
+            // Animate elements on scroll
+            animateOnScroll();
+
+            // Back to top button visibility
+            window.addEventListener('scroll', function () {
+                const backToTopButton = document.querySelector('.fabs');
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+        });
+
+        // Calculate FIRE projections
+        function calculateFIRE() {
+            // Get input values
+            const annualIncome = parseFloat(document.getElementById('annual-income').value) || 0;
+            const annualExpenses = parseFloat(document.getElementById('annual-expenses').value) || 0;
+            const currentSavings = parseFloat(document.getElementById('current-savings').value) || 0;
+            const investmentReturn = parseFloat(document.getElementById('investment-return').value) || 0;
+            const withdrawalRate = parseFloat(document.getElementById('withdrawal-rate').value) || 0;
+            const currentAge = parseFloat(document.getElementById('current-age').value) || 0;
+
+            // Calculations
+            const savingsRate = ((annualIncome - annualExpenses) / annualIncome) * 100;
+            const annualSavings = annualIncome - annualExpenses;
+            const fireNumber = annualExpenses * (100 / withdrawalRate);
+
+            // Years to FI (simplified calculation)
+            let yearsToFI = 0;
+            let portfolio = currentSavings;
+
+            while (portfolio < fireNumber) {
+                portfolio += annualSavings;
+                portfolio *= (1 + (investmentReturn / 100));
+                yearsToFI++;
+
+                // Prevent infinite loop
+                if (yearsToFI > 60) break;
+            }
+
+            const retirementAge = currentAge + yearsToFI;
+
+            // Format currency
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+
+            // Display results with animation
+            const results = document.getElementById('results');
+            results.classList.add('show');
+
+            document.getElementById('years-to-fi').textContent = yearsToFI;
+            document.getElementById('fire-number').textContent = formatter.format(fireNumber);
+            document.getElementById('retirement-age').textContent = retirementAge;
+            document.getElementById('annual-savings').textContent = formatter.format(annualSavings);
+            document.getElementById('calculated-savings-rate').textContent = savingsRate.toFixed(1) + '%';
+
+            // Scroll to results
+            results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetCalculator() {
+            // Clear all input fields
+            document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
+
+            // Hide results
+            document.getElementById('results').classList.remove('show');
+        }
+
+        // Create income streams chart
+        function createIncomeChart() {
+            const ctx = document.getElementById('incomeChart').getContext('2d');
+
+            // Sample data for different income streams
+            const incomeSources = ['Dividends', 'Rentals', 'Business', 'Royalties', 'Interest'];
+            const amounts = [12000, 24000, 18000, 8000, 5000]; // Annual amounts
+            const colors = [
+                'rgba(67, 97, 238, 0.7)',
+                'rgba(72, 149, 239, 0.7)',
+                'rgba(76, 201, 240, 0.7)',
+                'rgba(247, 37, 133, 0.7)',
+                'rgba(155, 89, 182, 0.7)'
+            ];
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: incomeSources,
+                    datasets: [{
+                        label: 'Annual Passive Income ($)',
+                        data: amounts,
+                        backgroundColor: colors,
+                        borderColor: colors.map(color => color.replace('0.7', '1')),
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Annual Passive Income Streams',
+                            font: {
+                                size: 16,
+                                weight: '600'
+                            },
+                            padding: {
+                                bottom: 20
+                            }
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return '$' + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false
+                            },
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Create savings rate chart
+        function createSavingsChart() {
+            const ctx = document.getElementById('savingsChart').getContext('2d');
+
+            // Sample data - Savings rate vs years to FI
+            const savingsRates = [10, 20, 30, 40, 50, 60, 70];
+            const yearsToFI = [51, 37, 28, 22, 17, 12.5, 8.5]; // Approximate years
+
+            // Gradient for the line
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(67, 97, 238, 0.8)');
+            gradient.addColorStop(1, 'rgba(72, 149, 239, 0.2)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: savingsRates.map(rate => rate + '%'),
+                    datasets: [{
+                        label: 'Years to Financial Independence',
+                        data: yearsToFI,
+                        backgroundColor: gradient,
+                        borderColor: 'rgba(67, 97, 238, 1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true,
+                        pointBackgroundColor: 'rgba(67, 97, 238, 1)',
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Savings Rate vs. Years to Financial Independence',
+                            font: {
+                                size: 16,
+                                weight: '600'
+                            },
+                            padding: {
+                                bottom: 20
+                            }
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return context.parsed.y.toFixed(1) + ' years';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Years to FI',
+                                font: {
+                                    weight: '500'
+                                }
+                            },
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Savings Rate',
+                                font: {
+                                    weight: '500'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Animate elements on scroll
+        function animateOnScroll() {
+            const animateElements = document.querySelectorAll('.strategy-card, .tip-item, .fire-calculator, .chart-section, .tips-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animateElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1)';
+                observer.observe(element);
+            });
+        }
+    </script>
+
+
+
+</body>
+
+</html>

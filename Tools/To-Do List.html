@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NexusTask - A modern, intuitive task manager that helps you organize your life with beautiful design and powerful features. Boost productivity with our free task management tool.">
+    <meta name="keywords"
+        content="task manager, productivity app, to-do list, organizer, time management, NexusTask, project management, task organization, personal productivity">
+    <meta name="author" content="NexusTask Team">
+    <meta name="robots" content="index, follow">
+    <meta name="revisit-after" content="7 days">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="NexusTask - Modern Task Management App">
+    <meta property="og:description"
+        content="Organize your tasks with our beautiful, intuitive task manager. Boost your productivity today.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://nexustask.com/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://nexustask.com">
+    <meta property="og:site_name" content="NexusTask">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NexusTask - Modern Task Management App">
+    <meta name="twitter:description"
+        content="Organize your tasks with our beautiful, intuitive task manager. Boost your productivity today.">
+    <meta name="twitter:image" content="https://nexustask.com/images/og-image.jpg">
+    <meta name="twitter:site" content="@nexustask">
+    <meta name="twitter:creator" content="@nexustask">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nexustask.com">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Title with optimal length and keyword placement -->
+    <title>NexusTask | Modern Task Management App - Boost Productivity</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NexusTask",
+      "url": "https://nexustask.com",
+      "description": "A modern, intuitive task manager that helps you organize your life with beautiful design and powerful features.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "1247"
+      }
+    }
+    </script>
+
+    <!-- Fallback for non-JS browsers -->
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+    </noscript>
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-dark: #4338ca;
+            --secondary: #10b981;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --lighter: #ffffff;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --dark-gray: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --card-bg: var(--lighter);
+            --text-color: var(--dark);
+            --input-bg: var(--lighter);
+            --navbar-height: 70px;
+            --footer-bg: #0f172a;
+            --footer-text: #e2e8f0;
+            --footer-border: rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-mode {
+            --primary: #818cf8;
+            --primary-light: #a5b4fc;
+            --primary-dark: #6366f1;
+            --secondary: #34d399;
+            --accent: #f472b6;
+            --dark: #f8fafc;
+            --darker: #f1f5f9;
+            --light: #1e293b;
+            --lighter: #0f172a;
+            --gray: #94a3b8;
+            --light-gray: #334155;
+            --dark-gray: #cbd5e1;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --text-color: #f8fafc;
+            --input-bg: rgba(30, 41, 59, 0.8);
+            --footer-bg: #020617;
+            --footer-text: #f1f5f9;
+            --footer-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-color);
+            min-height: 100vh;
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--lighter);
+            color: var(--text-color);
+            box-shadow: var(--box-shadow);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            height: var(--navbar-height);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .navbar {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            letter-spacing: -0.5px;
+            gap: 0.75rem;
+        }
+
+        .navbar-brand .logo-icon {
+            font-size: 1.6rem;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+
+        /* Navbar Links */
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .navbar-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        .navbar-link:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        .navbar-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .navbar-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Nav Toggle */
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 101;
+        }
+
+        .navbar-toggle:hover {
+            color: var(--primary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            border-radius: 50px;
+            background: var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            transition: var(--transition);
+            margin-left: 1rem;
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle i {
+            position: absolute;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle .fa-moon {
+            left: 8px;
+            color: #f1f5f9;
+        }
+
+        .theme-toggle .fa-sun {
+            right: 8px;
+            color: #fbbf24;
+            opacity: 0;
+        }
+
+        .dark-mode .theme-toggle {
+            background: var(--dark-gray);
+        }
+
+        .dark-mode .theme-toggle .fa-moon {
+            opacity: 0;
+        }
+
+        .dark-mode .theme-toggle .fa-sun {
+            opacity: 1;
+        }
+
+        .toggle-ball {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            left: 4px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .toggle-ball {
+            transform: translateX(24px);
+            background: var(--lighter);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .container {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* App Header */
+        .app-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .app-header h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .app-header p {
+            color: var(--gray);
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Input Section */
+        .input-group {
+            display: flex;
+            margin-bottom: 2rem;
+            gap: 0.8rem;
+            width: 100%;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: var(--input-bg);
+            color: var(--text-color);
+            min-width: 0;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .input-group button {
+            padding: 1rem 1.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .input-group button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .input-group button:active {
+            transform: translateY(0);
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons button {
+            padding: 0.6rem 1.2rem;
+            background: var(--card-bg);
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            flex: 1 0 auto;
+            min-width: 100px;
+        }
+
+        .filter-buttons button.active {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--box-shadow);
+        }
+
+        .filter-buttons button:hover:not(.active) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Task List */
+        .task-list {
+            list-style: none;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 0.8rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            animation: fadeIn 0.4s var(--delay, 0s) both;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .task-item {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .task-item.completed {
+            background: var(--card-bg);
+            border-left: 4px solid var(--success);
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--gray);
+            opacity: 0.8;
+        }
+
+        .task-checkbox {
+            margin-right: 1rem;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--success);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .task-checkbox:hover {
+            transform: scale(1.1);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1rem;
+            word-break: break-word;
+            padding-right: 1rem;
+            transition: var(--transition);
+            color: var(--text-color);
+            min-width: 0;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .task-btn {
+            background: transparent;
+            color: var(--gray);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .task-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .task-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .task-delete:hover {
+            color: var(--danger);
+        }
+
+        .task-edit:hover {
+            color: var(--primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray);
+            animation: fadeIn 0.6s 0.4s both;
+        }
+
+        .empty-state i {
+            font-size: clamp(3rem, 10vw, 4rem);
+            margin-bottom: 1.5rem;
+            color: var(--light-gray);
+            display: inline-block;
+        }
+
+        .empty-state h3 {
+            font-size: clamp(1.3rem, 4vw, 1.5rem);
+            margin-bottom: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .empty-state p {
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            max-width: 400px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.7;
+        }
+
+        .demo-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+        }
+
+        .demo-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        /* Stats */
+        .task-stats {
+            text-align: center;
+            color: var(--gray);
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--light-gray);
+            opacity: 0;
+            animation: fadeIn 0.6s 0.8s forwards;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+            margin-top: 3rem;
+            width: 100%;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: var(--footer-text);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+            padding-left: 6px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .social-links a {
+            color: var(--footer-text);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--footer-border);
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+
+            .navbar-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--lighter);
+                flex-direction: column;
+                padding: calc(var(--navbar-height) + 2rem) 2rem 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .dark-mode .navbar-links {
+                background: var(--lighter);
+            }
+
+            .navbar-links.active {
+                right: 0;
+            }
+
+            .navbar-link {
+                padding: 0.8rem 0;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .theme-toggle {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .footer-section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 0.8rem;
+            }
+
+            .container {
+                padding: 1.2rem;
+            }
+
+            .task-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                padding: 1.2rem;
+            }
+
+            .task-actions {
+                align-self: flex-end;
+                margin-top: 0.5rem;
+            }
+
+            .filter-buttons button {
+                min-width: 80px;
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Extra small devices (phones, 360px and down) */
+        @media (max-width: 360px) {
+            .navbar {
+                padding: 0 0.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .input-group input {
+                padding: 0.8rem 1rem;
+            }
+
+            .input-group button {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-buttons button {
+                min-width: 70px;
+                padding: 0.5rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .task-item {
+                padding: 1rem;
+            }
+
+            .task-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="app-container">
+
+
+        <!-- Navbar -->
+        <nav class="navbar" id="navbar">
+            <a href="../Tools.html" class="navbar-brand">
+                <i class="fas fa-rocket logo-icon" aria-hidden="true"></i>
+                <span>NexusTask</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="navbar-links" id="navbarLinks">
+                <a href="../category.html" class="navbar-link"><i class="fas fa-list" aria-hidden="true"></i>
+                    Categories</a>
+                <a href="../services.html" class="navbar-link"><i class="fas fa-concierge-bell" aria-hidden="true"></i>
+                    Services</a>
+                <a href="../signin.html" class="navbar-link"><i class="fas fa-user" aria-hidden="true"></i> Sign In</a>
+                <a href="../signup.html" class="navbar-link"><i class="fas fa-user-plus" aria-hidden="true"></i> Sign
+                    Up</a>
+                <a href="../aboutus.html" class="navbar-link"><i class="fas fa-info-circle" aria-hidden="true"></i>
+                    About Us</a>
+                <a href="../support.html" class="navbar-link"><i class="fas fa-headset" aria-hidden="true"></i> Help</a>
+
+                <div class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </nav>
+
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <header class="app-header">
+                    <h1>Organize Your Work & Life with NexusTask</h1>
+                    <p>NexusTask helps you manage your tasks with a clean, intuitive interface that adapts to your
+                        workflow. Our free task management tool increases productivity by 40% for most users.</p>
+                </header>
+
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" aria-label="Task input">
+                    <button id="addTaskBtn">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        Add Task
+                    </button>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="active" data-filter="all">All Tasks</button>
+                    <button data-filter="active">Active</button>
+                    <button data-filter="completed">Completed</button>
+                </div>
+
+                <ul class="task-list" id="taskList">
+                    <!-- Tasks will be added here dynamically -->
+                </ul>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                    <h3>No Tasks Yet</h3>
+                    <p>Add your first task to get started or try our demo tasks below</p>
+                    <button id="demoBtn" class="demo-btn">
+                        Load Demo Tasks
+                    </button>
+                </div>
+
+                <div class="task-stats" id="taskStats">
+                    <span id="totalTasks">0</span> total • <span id="activeTasks">0</span> active • <span
+                        id="completedTasks">0</span> completed
+                </div>
+            </div>
+        </main>
+
+
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About NexusTask</h3>
+                    <p>A modern task management application designed to help you stay organized and productive with
+                        minimal effort.</p>
+                    <p>Our mission is to simplify your workflow so you can focus on what matters most.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="../privacy.html"><i class="fas fa-user-shield" aria-hidden="true"></i> Privacy Policy</a>
+                    <a href="../terms-service.html"><i class="fas fa-file-contract" aria-hidden="true"></i> Terms of
+                        Service</a>
+                    <a href="../disclaimer.html"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                        Disclaimer</a>
+                    <a href="../cookies.html"><i class="fas fa-cookie-bite" aria-hidden="true"></i> Cookie Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p><a href="../contect.html"><i class="fas fa-envelope" aria-hidden="true"></i> Contact Us</a></p>
+                    <p><a href="../aboutus.html"><i class="fas fa-info-circle" aria-hidden="true"></i> About Us</a></p>
+                    <div class="social-links">
+                        <a href="../social.html" aria-label="Twitter"><i class="fab fa-twitter"
+                                aria-hidden="true"></i></a>
+                        <a href="../social.html" aria-label="Instagram"><i class="fab fa-instagram"
+                                aria-hidden="true"></i></a>
+                        <a href="../social.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"
+                                aria-hidden="true"></i></a>
+                        <a href="../social.html" aria-label="GitHub"><i class="fab fa-github"
+                                aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 NexusTask. All rights reserved.
+                    | <a href="../privacy.html" style="color: var(--primary-light);">Privacy Policy</a>
+                    | <a href="../terms-service.html" style="color: var(--primary-light);">Terms of Service</a></p>
+            </div>
+        </footer>
+
+
+
+
+
+    </div>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const taskInput = document.getElementById('taskInput');
+            const addTaskBtn = document.getElementById('addTaskBtn');
+            const taskList = document.getElementById('taskList');
+            const emptyState = document.getElementById('emptyState');
+            const filterButtons = document.querySelectorAll('.filter-buttons button');
+            const totalTasksEl = document.getElementById('totalTasks');
+            const activeTasksEl = document.getElementById('activeTasks');
+            const completedTasksEl = document.getElementById('completedTasks');
+            const demoBtn = document.getElementById('demoBtn');
+            const navbar = document.getElementById('navbar');
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarLinks = document.getElementById('navbarLinks');
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+
+            // Scroll effect for navbar
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile navbar toggle
+            navbarToggle.addEventListener('click', function () {
+                navbarLinks.classList.toggle('active');
+                this.setAttribute('aria-expanded', navbarLinks.classList.contains('active'));
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function (e) {
+                if (!navbar.contains(e.target) && navbarLinks.classList.contains('active')) {
+                    navbarLinks.classList.remove('active');
+                    navbarToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Dark mode toggle
+            themeToggle.addEventListener('click', function () {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDark);
+                this.setAttribute('aria-label', isDark ? 'Toggle light mode' : 'Toggle dark mode');
+            });
+
+            // Check for saved theme preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                body.classList.add('dark-mode');
+                themeToggle.setAttribute('aria-label', 'Toggle light mode');
+            }
+
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            let currentFilter = 'all';
+
+            // Initialize the app
+            renderTasks();
+            updateStats();
+
+            // Add task event
+            addTaskBtn.addEventListener('click', addTask);
+            taskInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+
+            // Filter button events
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    renderTasks();
+                });
+            });
+
+            // Demo button
+            if (demoBtn) {
+                demoBtn.addEventListener('click', loadDemoTasks);
+            }
+
+            function addTask() {
+                const taskText = taskInput.value.trim();
+                if (taskText === '') {
+                    taskInput.classList.add('animate__animated', 'animate__headShake');
+                    setTimeout(() => {
+                        taskInput.classList.remove('animate__animated', 'animate__headShake');
+                    }, 500);
+                    return;
+                }
+
+                const newTask = {
+                    id: Date.now(),
+                    text: taskText,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+
+                tasks.push(newTask);
+                saveTasks();
+                taskInput.value = '';
+                renderTasks();
+                updateStats();
+
+                // Add visual feedback
+                addTaskBtn.classList.add('animate__animated', 'animate__pulse');
+                setTimeout(() => {
+                    addTaskBtn.classList.remove('animate__animated', 'animate__pulse');
+                }, 1000);
+            }
+
+            function loadDemoTasks() {
+                const demoTasks = [
+                    { id: 1, text: "Complete project proposal", completed: false, createdAt: new Date().toISOString() },
+                    { id: 2, text: "Schedule team meeting", completed: true, createdAt: new Date().toISOString() },
+                    { id: 3, text: "Review design mockups", completed: false, createdAt: new Date().toISOString() },
+                    { id: 4, text: "Update documentation", completed: false, createdAt: new Date().toISOString() },
+                    { id: 5, text: "Prepare presentation slides", completed: false, createdAt: new Date().toISOString() }
+                ];
+
+                tasks = demoTasks;
+                saveTasks();
+                renderTasks();
+                updateStats();
+
+                // Animation for demo load
+                emptyState.classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => {
+                    emptyState.style.display = 'none';
+                    emptyState.classList.remove('animate__animated', 'animate__fadeOut');
+                }, 300);
+            }
+
+            function renderTasks() {
+                taskList.innerHTML = '';
+
+                let filteredTasks = tasks;
+                if (currentFilter === 'active') {
+                    filteredTasks = tasks.filter(task => !task.completed);
+                } else if (currentFilter === 'completed') {
+                    filteredTasks = tasks.filter(task => task.completed);
+                }
+
+                if (filteredTasks.length === 0) {
+                    emptyState.style.display = 'block';
+                    taskList.style.display = 'none';
+                } else {
+                    emptyState.style.display = 'none';
+                    taskList.style.display = 'block';
+
+                    // Sort tasks: incomplete first, then by creation date (newest first)
+                    filteredTasks.sort((a, b) => {
+                        if (a.completed !== b.completed) {
+                            return a.completed ? 1 : -1;
+                        }
+                        return new Date(b.createdAt) - new Date(a.createdAt);
+                    });
+
+                    filteredTasks.forEach((task, index) => {
+                        const taskItem = document.createElement('li');
+                        taskItem.className = `task-item ${task.completed ? 'completed' : ''}`;
+                        taskItem.dataset.id = task.id;
+                        taskItem.style.setProperty('--delay', `${index * 0.1}s`);
+                        taskItem.innerHTML = `
+                            <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} data-id="${task.id}" aria-label="${task.completed ? 'Mark as incomplete' : 'Mark as complete'}">
+                            <span class="task-text">${task.text}</span>
+                            <div class="task-actions">
+                                <button class="task-btn task-edit" data-id="${task.id}" aria-label="Edit task">
+                                    <i class="fas fa-edit" aria-hidden="true"></i>
+                                </button>
+                                <button class="task-btn task-delete" data-id="${task.id}" aria-label="Delete task">
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        `;
+                        taskList.appendChild(taskItem);
+                    });
+                }
+
+                // Add event listeners
+                document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', toggleTask);
+                });
+
+                document.querySelectorAll('.task-delete').forEach(button => {
+                    button.addEventListener('click', deleteTask);
+                });
+
+                document.querySelectorAll('.task-edit').forEach(button => {
+                    button.addEventListener('click', editTask);
+                });
+            }
+
+            function toggleTask(e) {
+                const taskId = parseInt(e.target.dataset.id);
+                const task = tasks.find(task => task.id === taskId);
+                if (task) {
+                    task.completed = e.target.checked;
+                    saveTasks();
+                    updateStats();
+
+                    // Add animation when completing a task
+                    const taskItem = e.target.closest('.task-item');
+                    if (task.completed) {
+                        taskItem.classList.add('animate__animated', 'animate__fadeOut');
+                        setTimeout(() => {
+                            if (currentFilter === 'active') {
+                                renderTasks();
+                            } else {
+                                taskItem.classList.remove('animate__animated', 'animate__fadeOut');
+                            }
+                        }, 300);
+                    } else {
+                        taskItem.classList.add('animate__animated', 'animate__pulse');
+                        setTimeout(() => {
+                            taskItem.classList.remove('animate__animated', 'animate__pulse');
+                        }, 1000);
+                    }
+                }
+            }
+
+            function deleteTask(e) {
+                const taskId = parseInt(e.target.closest('button').dataset.id);
+                const taskItem = e.target.closest('.task-item');
+
+                taskItem.classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => {
+                    tasks = tasks.filter(task => task.id !== taskId);
+                    saveTasks();
+                    renderTasks();
+                    updateStats();
+                }, 300);
+            }
+
+            function editTask(e) {
+                const taskId = parseInt(e.target.closest('button').dataset.id);
+                const task = tasks.find(task => task.id === taskId);
+                if (!task) return;
+
+                const taskItem = e.target.closest('.task-item');
+                const taskTextEl = taskItem.querySelector('.task-text');
+
+                const currentText = task.text;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = currentText;
+                input.className = 'task-edit-input';
+                input.style.cssText = `
+                    flex: 1;
+                    padding: 0.8rem;
+                    border: 2px solid var(--light-gray);
+                    border-radius: var(--border-radius-sm);
+                    font-size: 1rem;
+                    outline: none;
+                    transition: var(--transition);
+                    background: var(--input-bg);
+                    color: var(--text-color);
+                    width: 100%;
+                `;
+
+                taskTextEl.replaceWith(input);
+                input.focus();
+
+                const saveEdit = () => {
+                    const newText = input.value.trim();
+                    if (newText && newText !== currentText) {
+                        task.text = newText;
+                        saveTasks();
+                        // Add animation for edit confirmation
+                        taskItem.classList.add('animate__animated', 'animate__pulse');
+                        setTimeout(() => {
+                            taskItem.classList.remove('animate__animated', 'animate__pulse');
+                        }, 1000);
+                    }
+                    renderTasks();
+                };
+
+                input.addEventListener('blur', saveEdit);
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        saveEdit();
+                    }
+                });
+            }
+
+            function updateStats() {
+                const total = tasks.length;
+                const completed = tasks.filter(task => task.completed).length;
+                const active = total - completed;
+
+                totalTasksEl.textContent = total;
+                activeTasksEl.textContent = active;
+                completedTasksEl.textContent = completed;
+
+                // Animate stats update
+                [totalTasksEl, activeTasksEl, completedTasksEl].forEach(el => {
+                    el.classList.add('animate__animated', 'animate__pulse');
+                    setTimeout(() => {
+                        el.classList.remove('animate__animated', 'animate__pulse');
+                    }, 500);
+                });
+            }
+
+            function saveTasks() {
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimal Nutrition & Smart Supplementation | Science-Based Guidance</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #3a7d44;
+            /* Nature green */
+            --secondary: #5da65a;
+            /* Healthy green */
+            --accent: #8fcb9b;
+            /* Mint accent */
+            --light: #f8f9fa;
+            --dark: #2c3e36;
+            /* Dark forest green */
+            --highlight: #f8c537;
+            /* Vitamin gold */
+            --danger: #e74c3c;
+            /* Alert red */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f9f6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-logo i {
+            color: var(--primary);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0 3rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 3rem;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: rgba(255, 255, 255, 1);
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Nutrition Basics Section */
+        .nutrition-basics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .basic-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .basic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .basic-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .basic-card i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        /* Supplement Guide */
+        .supplement-guide {
+            background: linear-gradient(135deg, #e8f4ea, #f0f8f1);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .supplement-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .supplement-category {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .supplement-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .supplement-category h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .supplement-category i {
+            color: var(--highlight);
+        }
+
+        /* Food Sources Section */
+        .food-sources {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nutrient-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .nutrient-table th,
+        .nutrient-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nutrient-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .nutrient-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* Supplement Quiz */
+        .supplement-quiz {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            color: white;
+            text-align: center;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-option {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+            padding-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            max-width: 700px;
+            margin: 1rem auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro,
+            .supplement-guide,
+            .food-sources {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-apple-alt"></i>NutriScience
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Science-Based Nutrition & Supplementation</h1>
+            <p class="subtitle">Evidence-based guidance for optimal health and performance</p>
+        </div>
+    </header>
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>Optimizing Health Through Nutrition</h2>
+            <p>Proper nutrition forms the foundation of health, while targeted supplementation can help address specific
+                needs and deficiencies. This guide combines the latest scientific research with practical
+                recommendations to help you make informed decisions about your dietary choices and supplement regimen.
+            </p>
+        </section>
+
+        <section class="nutrition-basics">
+            <div class="basic-card">
+                <h3><i class="fas fa-seedling"></i> Macronutrients 101</h3>
+                <p>Understand the roles of proteins, carbohydrates, and fats in your diet, including optimal ratios for
+                    different health goals and activity levels.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Protein: 0.8-2.2g/kg body weight</li>
+                    <li>• Carbs: 45-65% of calories</li>
+                    <li>• Fats: 20-35% of calories</li>
+                </ul>
+            </div>
+
+            <div class="basic-card">
+                <h3><i class="fas fa-vitamins"></i> Micronutrients Matter</h3>
+                <p>Vitamins and minerals are essential for hundreds of biochemical processes. Learn which ones are
+                    commonly deficient and how to obtain them from food.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Most common deficiencies: D, Mg, Fe</li>
+                    <li>• Key minerals: Zinc, Selenium</li>
+                    <li>• Antioxidants: Vit C, E, Polyphenols</li>
+                </ul>
+            </div>
+
+            <div class="basic-card">
+                <h3><i class="fas fa-clock"></i> Meal Timing</h3>
+                <p>When you eat can be as important as what you eat. Explore intermittent fasting, nutrient timing for
+                    athletes, and circadian nutrition.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Time-restricted eating windows</li>
+                    <li>• Pre/post workout nutrition</li>
+                    <li>• Sleep-nutrition connection</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="supplement-guide">
+            <h2>Smart Supplementation Guide</h2>
+            <p>While whole foods should always be the foundation, these evidence-based supplements can help fill
+                nutritional gaps and support specific health goals.</p>
+
+            <div class="supplement-categories">
+                <div class="supplement-category">
+                    <h4><i class="fas fa-brain"></i> Cognitive Health</h4>
+                    <ul style="list-style-type: none;">
+                        <li>• Omega-3s (EPA/DHA)</li>
+                        <li>• Bacopa Monnieri</li>
+                        <li>• Lion's Mane Mushroom</li>
+                        <li>• Phosphatidylserine</li>
+                    </ul>
+                </div>
+
+                <div class="supplement-category">
+                    <h4><i class="fas fa-heartbeat"></i> Heart Health</h4>
+                    <ul style="list-style-type: none;">
+                        <li>• CoQ10</li>
+                        <li>• Aged Garlic Extract</li>
+                        <li>• Berberine</li>
+                        <li>• Citrus Bergamot</li>
+                    </ul>
+                </div>
+
+                <div class="supplement-category">
+                    <h4><i class="fas fa-dumbbell"></i> Performance</h4>
+                    <ul style="list-style-type: none;">
+                        <li>• Creatine Monohydrate</li>
+                        <li>• Beta-Alanine</li>
+                        <li>• Citrulline Malate</li>
+                        <li>• Beetroot Juice</li>
+                    </ul>
+                </div>
+
+                <div class="supplement-category">
+                    <h4><i class="fas fa-moon"></i> Sleep & Recovery</h4>
+                    <ul style="list-style-type: none;">
+                        <li>• Magnesium Glycinate</li>
+                        <li>• Apigenin</li>
+                        <li>• L-Theanine</li>
+                        <li>• Glycine</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="food-sources">
+            <h2>Nutrient-Dense Food Sources</h2>
+            <p>These foods provide the highest concentrations of essential vitamins and minerals per calorie.</p>
+
+            <table class="nutrient-table">
+                <thead>
+                    <tr>
+                        <th>Nutrient</th>
+                        <th>Best Food Sources</th>
+                        <th>Daily Value %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Vitamin C</td>
+                        <td>Bell peppers, citrus, kiwi</td>
+                        <td>100-200%</td>
+                    </tr>
+                    <tr>
+                        <td>Vitamin D</td>
+                        <td>Fatty fish, mushrooms, eggs</td>
+                        <td>10-100%*</td>
+                    </tr>
+                    <tr>
+                        <td>Magnesium</td>
+                        <td>Pumpkin seeds, spinach, almonds</td>
+                        <td>20-40%</td>
+                    </tr>
+                    <tr>
+                        <td>Omega-3s</td>
+                        <td>Salmon, chia seeds, walnuts</td>
+                        <td>50-100%</td>
+                    </tr>
+                    <tr>
+                        <td>Iron</td>
+                        <td>Red meat, lentils, spinach</td>
+                        <td>10-30%</td>
+                    </tr>
+                    <tr>
+                        <td>Zinc</td>
+                        <td>Oysters, beef, pumpkin seeds</td>
+                        <td>20-50%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">*Vitamin D from food is limited; sunlight/supplementation
+                often needed</p>
+        </section>
+
+        <section class="supplement-quiz">
+            <h2>Supplement Match Quiz</h2>
+            <p>Find out which supplements might be right for your health goals</p>
+
+            <div class="quiz-container">
+                <div id="quiz-question">
+                    <h3>What's your primary health concern?</h3>
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="showQuizResult('energy')">Low energy/fatigue</div>
+                    <div class="quiz-option" onclick="showQuizResult('focus')">Poor focus/concentration</div>
+                    <div class="quiz-option" onclick="showQuizResult('sleep')">Sleep difficulties</div>
+                    <div class="quiz-option" onclick="showQuizResult('joint')">Joint pain/stiffness</div>
+                </div>
+                <div id="quiz-result"
+                    style="display: none; margin-top: 1.5rem; padding: 1rem; background-color: rgba(255, 255, 255, 0.2); border-radius: 8px;">
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+    <script>
+        // Supplement Quiz Logic
+        function showQuizResult(category) {
+            const resultDiv = document.getElementById('quiz-result');
+            let resultHTML = '';
+
+            switch (category) {
+                case 'energy':
+                    resultHTML = `
+                        <h4>For Energy Support:</h4>
+                        <ul style="list-style-type: none; margin-top: 0.5rem;">
+                            <li>• CoQ10 - 100-200mg daily</li>
+                            <li>• Rhodiola Rosea - 200-400mg</li>
+                            <li>• B-Complex vitamins</li>
+                            <li>• Iron (if deficient)</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Also consider checking vitamin D and thyroid levels.</p>
+                    `;
+                    break;
+                case 'focus':
+                    resultHTML = `
+                        <h4>For Cognitive Focus:</h4>
+                        <ul style="list-style-type: none; margin-top: 0.5rem;">
+                            <li>• Omega-3s (EPA/DHA) - 1-2g daily</li>
+                            <li>• Bacopa Monnieri - 300mg</li>
+                            <li>• L-Theanine + Caffeine combo</li>
+                            <li>• Phosphatidylserine - 100mg</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Ensure adequate sleep and hydration for optimal effects.</p>
+                    `;
+                    break;
+                case 'sleep':
+                    resultHTML = `
+                        <h4>For Sleep Support:</h4>
+                        <ul style="list-style-type: none; margin-top: 0.5rem;">
+                            <li>• Magnesium Glycinate - 200-400mg</li>
+                            <li>• Apigenin - 50mg</li>
+                            <li>• L-Theanine - 200mg</li>
+                            <li>• Glycine - 3g before bed</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Combine with good sleep hygiene practices.</p>
+                    `;
+                    break;
+                case 'joint':
+                    resultHTML = `
+                        <h4>For Joint Health:</h4>
+                        <ul style="list-style-type: none; margin-top: 0.5rem;">
+                            <li>• Omega-3s - 2-3g daily</li>
+                            <li>• Curcumin (with piperine) - 500mg</li>
+                            <li>• Collagen peptides - 10-15g</li>
+                            <li>• Glucosamine + Chondroitin</li>
+                        </ul>
+                        <p style="margin-top: 0.5rem;">Regular movement and maintaining healthy weight are also crucial.</p>
+                    `;
+                    break;
+            }
+
+            resultDiv.innerHTML = resultHTML;
+            resultDiv.style.display = 'block';
+        }
+
+        // Animate cards on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.basic-card, .supplement-category');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

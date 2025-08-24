@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Beautiful countdown timer for weddings, birthdays, holidays and special events. Track important moments with our elegant countdown app.">
+    <meta name="keywords"
+        content="countdown timer, event countdown, wedding countdown, birthday countdown, holiday countdown, special event timer">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://eventtimer.example.com/">
+    <meta property="og:title" content="EventTimer | Beautiful Countdown App for Special Moments">
+    <meta property="og:description"
+        content="Track important events, birthdays, holidays and special moments with our elegant countdown timer. Perfect for weddings, vacations and milestones.">
+    <meta property="og:image" content="https://eventtimer.example.com/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://eventtimer.example.com/">
+    <meta property="twitter:title" content="EventTimer | Beautiful Countdown App for Special Moments">
+    <meta property="twitter:description"
+        content="Track important events, birthdays, holidays and special moments with our elegant countdown timer.">
+    <meta property="twitter:image" content="https://eventtimer.example.com/images/og-image.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://eventtimer.example.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#4361ee">
+
+    <!-- Title with optimized length -->
+    <title>EventTimer | Beautiful Countdown App for Special Moments</title>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+    <!-- Structured data for rich snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "EventTimer",
+      "description": "Beautiful countdown timer for weddings, birthdays, holidays and special events",
+      "url": "https://eventtimer.example.com",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #38b000;
+            --warning: #ffaa00;
+            --danger: #ef233c;
+            --bg-color: #ffffff;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --border-color: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #4895ef;
+            --primary-dark: #560bad;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --bg-color: #121212;
+            --text-color: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --border-color: #2d2d2d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: #333;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle {
+            background-color: #555;
+        }
+
+        .dark-mode .theme-toggle::before {
+            transform: translateX(20px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Countdown section */
+        .countdown-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Countdown display */
+        .countdown-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .event-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .event-date {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            width: 100%;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Completed message */
+        .completed-message {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+            margin: 2rem 0;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .show-message {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+        }
+
+        /* Features section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-text {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #333;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(-100%);
+                transition: var(--transition);
+                z-index: 100;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .theme-toggle {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                z-index: 101;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .countdown-section {
+                grid-template-columns: 1fr;
+            }
+
+            .time-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="../Tools.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-clock"></i></div>
+                <div class="logo-text">Event<span>Timer</span></div>
+            </a>
+
+            <div class="nav-container">
+                <nav class="nav-links" id="navLinks">
+                    <a href="../category.html" class="nav-link"><i class="fas fa-list"></i> Categories</a>
+                    <a href="../services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a>
+                    <a href="../support.html" class="nav-link"> <i class="fas fa-headset"></i> Help</a>
+                    <a href="../aboutus.html" class="nav-link"> <i class="fas fa-info-circle"></i> About Us</a>
+                    <a href="../signin.html" class="nav-link"> <i class="fas fa-user"></i> Sign In</a>
+                    <a href="../signup.html" class="nav-link"> <i class="fas fa-user-plus"></i> Sign Up</a>
+                </nav>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Countdown to Your Special Moments</h1>
+                <p>Track important events, birthdays, holidays, and milestones with our beautiful countdown timer</p>
+            </section>
+
+            <section class="countdown-section">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <h2 class="card-title">Create Countdown</h2>
+                        <i class="fas fa-plus-circle" style="color: var(--primary);"></i>
+                    </div>
+                    <form id="countdownForm">
+                        <div class="form-group">
+                            <label for="eventName" class="form-label">Event Name</label>
+                            <input type="text" id="eventName" class="form-control" placeholder="e.g. New Year's Eve"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate" class="form-label">Event Date & Time</label>
+                            <input type="datetime-local" id="eventDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Options</label>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" id="enableSound" checked>
+                                    <span>Play sound</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" id="enableConfetti" checked>
+                                    <span>Show confetti</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" id="enableNotifications">
+                                    <span>Browser notifications</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-play"></i> Start Countdown
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card fade-in" style="animation-delay: 0.1s">
+                    <div class="countdown-display" id="countdownDisplay">
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>No active countdown</h3>
+                            <p>Enter event details to start a countdown</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="feature-title">Event Reminders</h3>
+                    <p class="feature-desc">Get notified when your special event is approaching with customizable alerts
+                        and notifications.</p>
+                </div>
+
+                <div class="feature-card fade-in" style="animation-delay: 0.1s">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="feature-title">Custom Themes</h3>
+                    <p class="feature-desc">Personalize your countdown with beautiful themes for weddings, birthdays,
+                        holidays and more.</p>
+                </div>
+
+                <div class="feature-card fade-in" style="animation-delay: 0.2s">
+                    <div class="feature-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Share Countdowns</h3>
+                    <p class="feature-desc">Share your countdown with friends and family via social media or direct
+                        link.</p>
+                </div>
+            </section>
+
+            <div class="completed-message" id="completedMessage">
+                <i class="fas fa-check-circle"></i> The event has started!
+            </div>
+        </div>
+    </main>
+
+
+
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti" class="confetti"></canvas>
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3 class="footer-title">EventTimer</h3>
+                <p class="footer-text">The ultimate countdown app for your important events and milestones.</p>
+                <div class="social-links">
+                    <a href="../social.html" class="social-link" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="../social.html" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="../social.html" class="social-link" aria-label="Instagram"><i
+                            class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Quick Links</h3>
+                <div class="footer-links">
+                    <a href="../technology.html" class="footer-link"><i class="fas fa-laptop-code"></i> Technology</a>
+                    <a href="../Health & Wellness.html" class="footer-link"><i class="fas fa-heartbeat"></i> Health &
+                        Wellness</a>
+                    <a href="../Finance & Investing.html" class="footer-link"><i class="fas fa-chart-line"></i> Finance
+                        & Investing</a>
+                    <a href="../Digital Marketing .html" class="footer-link"> <i class="fas fa-bullhorn"></i>Digital
+                        Marketing</a>
+                    <a href="../Lifestyle & Travel.html" class="footer-link"><i class="fas fa-globe"></i>Lifestyle &
+                        Travel</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Legal</h3>
+                <div class="footer-links">
+                    <a href="../privacy.html" class="footer-link"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                    <a href="../terms-service.html" class="footer-link"><i class="fas fa-file-contract"></i> Terms of
+                        Service</a>
+                    <a href="../cookies.html" class="footer-link"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+                    <a href="../disclaimer.html" class="footer-link"><i class="fas fa-exclamation-triangle"></i>
+                        Disclaimer</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-title">Contact</h3>
+                <a href="../contect.html" class="footer-link"><i class="fas fa-envelope"></i> Contact Us</a>
+                <a href="../aboutus.html" class="footer-link"> <i class="fas fa-info-circle"></i> About Us</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; <span id="currentYear"></span> EventTimer. All rights reserved.
+        </div>
+    </footer>
+
+
+
+
+    <!-- Audio for alert -->
+    <audio id="alertSound" src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"
+        preload="auto">
+    </audio>
+
+
+
+
+    <!-- Load non-critical CSS asynchronously -->
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
+
+
+
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    </noscript>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const themeToggle = document.getElementById('themeToggle');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            const countdownForm = document.getElementById('countdownForm');
+            const eventNameInput = document.getElementById('eventName');
+            const eventDateInput = document.getElementById('eventDate');
+            const enableSoundCheckbox = document.getElementById('enableSound');
+            const enableConfettiCheckbox = document.getElementById('enableConfetti');
+            const enableNotificationsCheckbox = document.getElementById('enableNotifications');
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const completedMessage = document.getElementById('completedMessage');
+            const alertSound = document.getElementById('alertSound');
+            const confettiCanvas = document.getElementById('confetti');
+            const currentYear = document.getElementById('currentYear');
+
+            // Variables
+            let countdownInterval;
+            let targetDate;
+            let eventName;
+
+            // Initialize
+            init();
+
+            function init() {
+                // Set current year
+                currentYear.textContent = new Date().getFullYear();
+
+                // Set minimum date to current datetime
+                const now = new Date();
+                const timezoneOffset = now.getTimezoneOffset() * 60000;
+                const localISOTime = new Date(now - timezoneOffset).toISOString().slice(0, 16);
+                eventDateInput.min = localISOTime;
+
+                // Load saved countdown if exists
+                const savedCountdown = JSON.parse(localStorage.getItem('countdown'));
+                if (savedCountdown) {
+                    eventNameInput.value = savedCountdown.eventName;
+                    eventDateInput.value = savedCountdown.eventDate;
+                    enableSoundCheckbox.checked = savedCountdown.enableSound;
+                    enableConfettiCheckbox.checked = savedCountdown.enableConfetti;
+                    if (savedCountdown.enableNotifications !== undefined) {
+                        enableNotificationsCheckbox.checked = savedCountdown.enableNotifications;
+                    }
+                    startCountdown(savedCountdown.eventName, new Date(savedCountdown.eventDate));
+                }
+
+                // Theme toggle
+                if (localStorage.getItem('darkMode') === 'true' ||
+                    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.body.classList.add('dark-mode');
+                }
+
+                themeToggle.addEventListener('click', toggleTheme);
+
+                // Mobile menu toggle
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+                // Form submission
+                countdownForm.addEventListener('submit', handleFormSubmit);
+
+                // Request notification permission if checkbox is checked
+                enableNotificationsCheckbox.addEventListener('change', function () {
+                    if (this.checked && Notification.permission !== 'granted') {
+                        Notification.requestPermission();
+                    }
+                });
+            }
+
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+            }
+
+            function toggleMobileMenu() {
+                navLinks.classList.toggle('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+
+            function handleFormSubmit(e) {
+                e.preventDefault();
+
+                eventName = eventNameInput.value.trim();
+                targetDate = new Date(eventDateInput.value);
+
+                if (!eventName || !targetDate) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                if (targetDate <= new Date()) {
+                    alert('Please select a future date and time');
+                    return;
+                }
+
+                // Save countdown to localStorage
+                const countdownData = {
+                    eventName,
+                    eventDate: eventDateInput.value,
+                    enableSound: enableSoundCheckbox.checked,
+                    enableConfetti: enableConfettiCheckbox.checked,
+                    enableNotifications: enableNotificationsCheckbox.checked
+                };
+                localStorage.setItem('countdown', JSON.stringify(countdownData));
+
+                startCountdown(eventName, targetDate);
+            }
+
+            function startCountdown(name, date) {
+                // Clear any existing interval
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                }
+
+                // Hide completed message if showing
+                completedMessage.classList.remove('show-message');
+
+                // Update display
+                updateCountdownDisplay(name, date);
+
+                // Start countdown
+                countdownInterval = setInterval(() => {
+                    updateCountdownDisplay(name, date);
+                }, 1000);
+            }
+
+            function updateCountdownDisplay(name, target) {
+                const now = new Date();
+                const diff = target - now;
+
+                if (diff <= 0) {
+                    // Countdown finished
+                    clearInterval(countdownInterval);
+                    showCountdownFinished();
+                    return;
+                }
+
+                // Calculate time units
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                // Format date for display
+                const options = {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                const formattedDate = target.toLocaleDateString(undefined, options);
+
+                // Check for notification thresholds
+                checkForNotifications(days, hours, minutes);
+
+                // Update display
+                countdownDisplay.innerHTML = `
+                    <h2 class="event-title">${name}</h2>
+                    <p class="event-date">${formattedDate}</p>
+                    <div class="countdown-timer">
+                        <div class="time-block">
+                            <div class="time-value">${days.toString().padStart(2, '0')}</div>
+                            <div class="time-label">Days</div>
+                        </div>
+                        <div class="time-block">
+                            <div class="time-value">${hours.toString().padStart(2, '0')}</div>
+                            <div class="time-label">Hours</div>
+                        </div>
+                        <div class="time-block">
+                            <div class="time-value">${minutes.toString().padStart(2, '0')}</div>
+                            <div class="time-label">Minutes</div>
+                        </div>
+                        <div class="time-block">
+                            <div class="time-value">${seconds.toString().padStart(2, '0')}</div>
+                            <div class="time-label">Seconds</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="stopCountdown">
+                        <i class="fas fa-stop"></i> Stop Countdown
+                    </button>
+                `;
+
+                // Add event listener to stop button
+                document.getElementById('stopCountdown').addEventListener('click', stopCountdown);
+            }
+
+            function checkForNotifications(days, hours, minutes) {
+                if (!enableNotificationsCheckbox.checked || Notification.permission !== 'granted') {
+                    return;
+                }
+
+                // Notify when 1 day remains
+                if (days === 1 && hours === 0 && minutes === 0) {
+                    showNotification('1 day remaining', `${eventName} is happening tomorrow!`);
+                }
+                // Notify when 1 hour remains
+                else if (days === 0 && hours === 1 && minutes === 0) {
+                    showNotification('1 hour remaining', `${eventName} is happening in 1 hour!`);
+                }
+                // Notify when 10 minutes remains
+                else if (days === 0 && hours === 0 && minutes === 10) {
+                    showNotification('10 minutes remaining', `${eventName} is about to start!`);
+                }
+            }
+
+            function showNotification(title, body) {
+                if (Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            }
+
+            function showCountdownFinished() {
+                // Clear saved countdown
+                localStorage.removeItem('countdown');
+
+                // Show empty state
+                countdownDisplay.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        <h3>Countdown Complete</h3>
+                        <p>Create a new countdown to continue</p>
+                    </div>
+                `;
+
+                // Show completed message
+                completedMessage.classList.add('show-message', 'pulse');
+
+                // Play sound if enabled
+                if (enableSoundCheckbox.checked) {
+                    alertSound.currentTime = 0;
+                    alertSound.play().catch(e => console.log("Audio play failed:", e));
+                }
+
+                // Show confetti if enabled
+                if (enableConfettiCheckbox.checked) {
+                    startConfetti();
+                    setTimeout(stopConfetti, 5000);
+                }
+
+                // Send notification if enabled
+                if (enableNotificationsCheckbox.checked && Notification.permission === 'granted') {
+                    showNotification('Event Time!', `${eventName} is happening now!`);
+                }
+            }
+
+            function stopCountdown() {
+                clearInterval(countdownInterval);
+                localStorage.removeItem('countdown');
+
+                countdownDisplay.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clock"></i>
+                        <h3>No active countdown</h3>
+                        <p>Enter event details to start a countdown</p>
+                    </div>
+                `;
+            }
+
+            // Confetti functions
+            function startConfetti() {
+                confettiCanvas.style.display = 'block';
+                const confettiCtx = confettiCanvas.getContext('2d');
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+
+                const particles = [];
+                const particleCount = 150;
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * confettiCanvas.width,
+                        y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                        r: Math.random() * 4 + 1,
+                        d: Math.random() * particleCount,
+                        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                        tilt: Math.floor(Math.random() * 10) - 10,
+                        tiltAngle: Math.random() * 0.1,
+                        tiltAngleIncrement: Math.random() * 0.07
+                    });
+                }
+
+                function drawParticles() {
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        confettiCtx.beginPath();
+                        confettiCtx.lineWidth = p.r;
+                        confettiCtx.strokeStyle = p.color;
+                        confettiCtx.moveTo(p.x + p.tilt, p.y);
+                        confettiCtx.lineTo(p.x + p.tilt + p.r * 2, p.y);
+                        confettiCtx.stroke();
+
+                        p.tiltAngle += p.tiltAngleIncrement;
+                        p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                        p.tilt = Math.sin(p.tiltAngle) * 15;
+
+                        if (p.y > confettiCanvas.height) {
+                            particles[i] = {
+                                x: Math.random() * confettiCanvas.width,
+                                y: -10,
+                                r: p.r,
+                                d: p.d,
+                                color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                                tilt: Math.floor(Math.random() * 10) - 10,
+                                tiltAngle: p.tiltAngle,
+                                tiltAngleIncrement: p.tiltAngleIncrement
+                            };
+                        }
+                    }
+
+                    if (confettiCanvas.style.display === 'block') {
+                        requestAnimationFrame(drawParticles);
+                    }
+                }
+
+                drawParticles();
+            }
+
+            function stopConfetti() {
+                confettiCanvas.style.display = 'none';
+            }
+
+            // Handle window resize
+            window.addEventListener('resize', function () {
+                if (confettiCanvas.style.display === 'block') {
+                    confettiCanvas.width = window.innerWidth;
+                    confettiCanvas.height = window.innerHeight;
+                }
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

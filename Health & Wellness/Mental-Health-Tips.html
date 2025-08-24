@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Tips for Everyday Wellbeing</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4fc3f7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 0;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: black;
+        }
+
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%23f5f7fa" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%23f5f7fa" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23f5f7fa"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Resources Section */
+        .resources {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.2s forwards;
+        }
+
+        .resources h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .resource-list {
+            list-style-type: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .resource-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .resource-list a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .resource-list a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Mood Tracker */
+        .mood-tracker {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.5s forwards;
+        }
+
+        .mood-tracker h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .mood-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .mood-option {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .mood-option:hover {
+            transform: scale(1.1);
+        }
+
+        .mood-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .mood-option.selected .mood-emoji {
+            transform: scale(1.2);
+        }
+
+        .mood-description {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .mood-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .mood-submit:hover {
+            background-color: var(--secondary);
+        }
+
+        .mood-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        /* Breathing Exercise */
+        .breathing-exercise {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.8s forwards;
+        }
+
+        .breathing-exercise h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .breathing-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.5s ease-in-out, background-color 0.5s ease;
+        }
+
+        .breathing-instructions {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .breathing-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .breathing-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mood-options {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .mood-option {
+                margin: 10px;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-brain"></i>MindWell
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Mental Health Tips for Everyday Wellbeing</h1>
+            <p class="subtitle">Simple strategies to nurture your mind and emotional health</p>
+        </div>
+        <div class="header-wave"></div>
+    </header>
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>Why Mental Health Matters</h2>
+            <p>Mental health is just as important as physical health, yet it often doesn't receive the same attention.
+                Taking care of your mental wellbeing can improve your quality of life, relationships, and productivity.
+                The good news is that there are many simple, everyday practices that can make a significant difference.
+            </p>
+            <p>In this post, we'll explore practical mental health tips, interactive tools, and resources to help you
+                cultivate emotional resilience and wellbeing.</p>
+        </section>
+
+        <section class="tips-container" id="tipsContainer">
+            <!-- Tips will be added via JavaScript -->
+        </section>
+
+        <section class="resources">
+            <h2>Helpful Resources</h2>
+            <ul class="resource-list">
+                <li><a href="https://www.nami.org/" target="_blank">National Alliance on Mental Illness (NAMI)</a></li>
+                <li><a href="https://www.mentalhealth.gov/" target="_blank">MentalHealth.gov</a></li>
+                <li><a href="https://www.crisistextline.org/" target="_blank">Crisis Text Line (Text HOME to 741741)</a>
+                </li>
+                <li><a href="https://www.psychologytoday.com/" target="_blank">Psychology Today Therapist Finder</a>
+                </li>
+                <li><a href="https://www.headspace.com/" target="_blank">Headspace Meditation App</a></li>
+            </ul>
+        </section>
+
+        <section class="mood-tracker">
+            <h2>Daily Mood Check-In</h2>
+            <p>Tracking your mood can help you recognize patterns and take proactive steps for your mental health. How
+                are you feeling today?</p>
+
+            <div class="mood-options">
+                <div class="mood-option" data-mood="excellent">
+                    <div class="mood-emoji">😊</div>
+                    <div class="mood-description">Excellent</div>
+                </div>
+                <div class="mood-option" data-mood="good">
+                    <div class="mood-emoji">🙂</div>
+                    <div class="mood-description">Good</div>
+                </div>
+                <div class="mood-option" data-mood="neutral">
+                    <div class="mood-emoji">😐</div>
+                    <div class="mood-description">Neutral</div>
+                </div>
+                <div class="mood-option" data-mood="poor">
+                    <div class="mood-emoji">😕</div>
+                    <div class="mood-description">Poor</div>
+                </div>
+                <div class="mood-option" data-mood="terrible">
+                    <div class="mood-emoji">😔</div>
+                    <div class="mood-description">Terrible</div>
+                </div>
+            </div>
+
+            <button class="mood-submit" id="moodSubmit">Submit</button>
+            <div class="mood-result" id="moodResult"></div>
+        </section>
+
+        <section class="breathing-exercise">
+            <h2>Quick Stress Relief: Breathing Exercise</h2>
+            <p>When you're feeling stressed or anxious, taking a moment to focus on your breathing can help calm your
+                nervous system. Try this simple exercise:</p>
+
+            <div class="breathing-container">
+                <div class="breathing-circle" id="breathingCircle">Breathe In</div>
+                <div class="breathing-instructions" id="breathingInstructions">Click Start to begin</div>
+            </div>
+
+            <button class="breathing-btn" id="breathingBtn">Start</button>
+        </section>
+    </div>
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+    <script>
+        // Mental Health Tips Data
+        const mentalHealthTips = [
+            {
+                title: "Practice Mindfulness",
+                icon: "🧘",
+                content: "Take 5-10 minutes each day to focus on the present moment. Notice your breath, sensations in your body, or sounds around you without judgment."
+            },
+            {
+                title: "Stay Connected",
+                icon: "👥",
+                content: "Maintain social connections with friends and family. Even brief check-ins can boost your mood and provide support."
+            },
+            {
+                title: "Prioritize Sleep",
+                icon: "😴",
+                content: "Aim for 7-9 hours of quality sleep. Establish a relaxing bedtime routine and keep a consistent sleep schedule."
+            },
+            {
+                title: "Move Your Body",
+                icon: "🏃",
+                content: "Regular physical activity releases endorphins that reduce stress and anxiety. Find movement you enjoy, even if it's just a short walk."
+            },
+            {
+                title: "Set Boundaries",
+                icon: "🚧",
+                content: "Learn to say no to protect your time and energy. Healthy boundaries reduce stress and prevent burnout."
+            },
+            {
+                title: "Limit Screen Time",
+                icon: "📱",
+                content: "Take regular breaks from digital devices, especially social media, which can negatively impact mental health."
+            },
+            {
+                title: "Practice Gratitude",
+                icon: "🙏",
+                content: "Keep a gratitude journal or simply note 3 things you're thankful for each day. This shifts focus to positive aspects of life."
+            },
+            {
+                title: "Seek Professional Help",
+                icon: "🩺",
+                content: "There's no shame in seeing a therapist or counselor. Mental health professionals can provide valuable support and tools."
+            }
+        ];
+
+        // Render Tips
+        const tipsContainer = document.getElementById('tipsContainer');
+
+        mentalHealthTips.forEach((tip, index) => {
+            const tipCard = document.createElement('div');
+            tipCard.className = 'tip-card';
+            tipCard.innerHTML = `
+                <h3><span class="tip-icon">${tip.icon}</span>${tip.title}</h3>
+                <p>${tip.content}</p>
+            `;
+            tipsContainer.appendChild(tipCard);
+
+            // Animate each card with a delay
+            setTimeout(() => {
+                tipCard.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                tipCard.style.opacity = '1';
+                tipCard.style.transform = 'translateY(0)';
+            }, 700 + (index * 100));
+        });
+
+        // Mood Tracker
+        const moodOptions = document.querySelectorAll('.mood-option');
+        const moodSubmit = document.getElementById('moodSubmit');
+        const moodResult = document.getElementById('moodResult');
+        let selectedMood = null;
+
+        moodOptions.forEach(option => {
+            option.addEventListener('click', function () {
+                moodOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedMood = this.getAttribute('data-mood');
+            });
+        });
+
+        moodSubmit.addEventListener('click', function () {
+            if (!selectedMood) {
+                alert('Please select how you\'re feeling today');
+                return;
+            }
+
+            let message = '';
+            switch (selectedMood) {
+                case 'excellent':
+                    message = 'That\'s wonderful! Keep doing what works for you.';
+                    moodResult.style.backgroundColor = '#d4edda';
+                    moodResult.style.color = '#155724';
+                    break;
+                case 'good':
+                    message = 'Great to hear! Consider journaling about what\'s going well.';
+                    moodResult.style.backgroundColor = '#d4edda';
+                    moodResult.style.color = '#155724';
+                    break;
+                case 'neutral':
+                    message = 'Sometimes neutral is just fine. Maybe try one of our tips to boost your mood.';
+                    moodResult.style.backgroundColor = '#fff3cd';
+                    moodResult.style.color = '#856404';
+                    break;
+                case 'poor':
+                    message = 'I\'m sorry to hear that. Remember that feelings are temporary. Consider reaching out to someone you trust.';
+                    moodResult.style.backgroundColor = '#f8d7da';
+                    moodResult.style.color = '#721c24';
+                    break;
+                case 'terrible':
+                    message = 'I\'m so sorry you\'re feeling this way. Please consider reaching out to a mental health professional or trusted person in your life. You don\'t have to go through this alone.';
+                    moodResult.style.backgroundColor = '#f8d7da';
+                    moodResult.style.color = '#721c24';
+                    break;
+            }
+
+            moodResult.textContent = message;
+            moodResult.style.display = 'block';
+        });
+
+        // Breathing Exercise
+        const breathingBtn = document.getElementById('breathingBtn');
+        const breathingCircle = document.getElementById('breathingCircle');
+        const breathingInstructions = document.getElementById('breathingInstructions');
+        let isBreathingActive = false;
+        let breathInterval;
+        let breathCycle = 0;
+
+        const breathingPhases = [
+            { text: "Breathe In", duration: 4000, instruction: "Breathe in slowly through your nose", color: "#4fc3f7" },
+            { text: "Hold", duration: 2000, instruction: "Hold your breath", color: "#4a6fa5" },
+            { text: "Breathe Out", duration: 6000, instruction: "Breathe out slowly through your mouth", color: "#166088" },
+            { text: "Hold", duration: 2000, instruction: "Pause before next breath", color: "#4a6fa5" }
+        ];
+
+        breathingBtn.addEventListener('click', function () {
+            if (isBreathingActive) {
+                stopBreathingExercise();
+            } else {
+                startBreathingExercise();
+            }
+        });
+
+        function startBreathingExercise() {
+            isBreathingActive = true;
+            breathingBtn.textContent = "Stop";
+            breathCycle = 0;
+            updateBreathing();
+
+            breathInterval = setInterval(updateBreathing, breathingPhases[0].duration);
+        }
+
+        function stopBreathingExercise() {
+            isBreathingActive = false;
+            clearInterval(breathInterval);
+            breathingBtn.textContent = "Start";
+            breathingCircle.textContent = "Breathe In";
+            breathingCircle.style.backgroundColor = "#4fc3f7";
+            breathingCircle.style.transform = "scale(1)";
+            breathingInstructions.textContent = "Click Start to begin";
+        }
+
+        function updateBreathing() {
+            const phase = breathingPhases[breathCycle % breathingPhases.length];
+
+            breathingCircle.textContent = phase.text;
+            breathingCircle.style.backgroundColor = phase.color;
+            breathingInstructions.textContent = phase.instruction;
+
+            // Animate the circle
+            if (phase.text === "Breathe In") {
+                breathingCircle.style.transform = "scale(1.2)";
+            } else if (phase.text === "Breathe Out") {
+                breathingCircle.style.transform = "scale(1)";
+            }
+
+            // Update interval for next phase
+            clearInterval(breathInterval);
+            breathInterval = setInterval(updateBreathing, phase.duration);
+
+            breathCycle++;
+        }
+    </script>
+
+
+
+</body>
+
+</html>

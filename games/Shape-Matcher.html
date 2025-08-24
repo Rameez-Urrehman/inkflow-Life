@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Matcher | Professional Matching Game</title>
+    <meta name="description"
+        content="Play the professional Shape Matching game. Match shapes, complete levels, and challenge your memory!">
+
+    <style>
+        :root {
+            --primary-color: #6a1b9a;
+            --secondary-color: #9c27b0;
+            --accent-color: #e91e63;
+            --light-color: #f3e5f5;
+            --dark-color: #4a148c;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --navbar-color: #7b1fa2;
+            --footer-color: #7b1fa2;
+            --highlight-color: #ff4081;
+            --shape-colors: #f44336, #e91e63, #9c27b0, #673ab7, #3f51b5, #2196f3, #03a9f4, #00bcd4, #009688, #4caf50, #8bc34a, #cddc39, #ffeb3b, #ffc107, #ff9800, #ff5722;
+            --card-back-color: #5e35b1;
+            --background-gradient: linear-gradient(135deg, #7b1fa2 0%, #4a148c 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-gradient);
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navbar-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            font-size: 1.5em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 1.1em;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Luckiest Guy', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            flex: 1;
+        }
+
+        .game-area {
+            width: 100%;
+            margin-bottom: 2rem;
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--secondary-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            background-color: var(--card-back-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            cursor: default;
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        .card-front {
+            background-color: white;
+            transform: rotateY(180deg);
+        }
+
+        .card-back {
+            background-color: var(--card-back-color);
+        }
+
+        .shape {
+            width: 70%;
+            height: 70%;
+            background-color: currentColor;
+            clip-path: var(--shape-path);
+        }
+
+        .card.matched .card-front {
+            background-color: var(--success-color);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:disabled {
+            background-color: #b39ddb;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .btn-start {
+            background-color: var(--success-color);
+        }
+
+        .btn-start:hover {
+            background-color: #388e3c;
+        }
+
+        .btn-pause {
+            background-color: var(--warning-color);
+        }
+
+        .btn-pause:hover {
+            background-color: #f57c00;
+        }
+
+        .btn-reset {
+            background-color: var(--danger-color);
+        }
+
+        .btn-reset:hover {
+            background-color: #d32f2f;
+        }
+
+        .level-container {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .level-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.7rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .difficulty-btn:active {
+            transform: translateY(1px);
+        }
+
+        .difficulty-btn.active {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .instructions {
+            margin-bottom: 2rem;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .instructions h3 {
+            margin-top: 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 1px;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--background-gradient);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: white;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pause-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .pause-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .pause-text {
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 1.5s infinite;
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .score-popup {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            animation: floatUp 1s forwards;
+            z-index: 5;
+            font-family: 'Luckiest Guy', cursive;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            background: var(--footer-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            color: white;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .game-over {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .game-over.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .game-over h2 {
+            margin-bottom: 1rem;
+            font-size: 3rem;
+            color: var(--highlight-color);
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-over p {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .power-up-indicator {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .power-up-indicator.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .difficulty-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .difficulty-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        a:focus,
+        button:focus,
+        input:focus {
+            outline: 2px solid var(--highlight-color);
+            outline-offset: 2px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700&display=swap');
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo" aria-label="Shape Matcher Home">
+                <span class="logo-icon" aria-hidden="true">🧩</span>
+                <span>Shape Matcher</span>
+            </a>
+            <div class="nav-links">
+                <a href="../category.html" id="homeBtn">
+                    <span class="nav-icon" aria-hidden="true">🕹️</span>
+                    <span> Categories</span>
+                </a>
+                <a href="#" id="howToPlayBtn">
+                    <span class="nav-icon" aria-hidden="true">❓</span>
+                    <span>How to Play</span>
+                </a>
+                <a href="#" id="aboutBtn">
+                    <span class="nav-icon" aria-hidden="true">ℹ️</span>
+                    <span>About</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>Shape Matcher</h1>
+        <p class="subtitle">Match the shapes and test your memory!</p>
+    </header>
+
+
+
+
+
+    <main class="container">
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy" aria-label="Easy difficulty">
+                <span aria-hidden="true">😊</span> Easy
+            </button>
+            <button class="difficulty-btn" data-difficulty="medium" aria-label="Medium difficulty">
+                <span aria-hidden="true">😐</span> Medium
+            </button>
+            <button class="difficulty-btn" data-difficulty="hard" aria-label="Hard difficulty">
+                <span aria-hidden="true">😰</span> Hard
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="level">1</div>
+                <div class="stat-label">Level</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="moves">0</div>
+                <div class="stat-label">Moves</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="highScore">0</div>
+                <div class="stat-label">High Score</div>
+            </div>
+        </div>
+
+        <div class="level-container">
+            <div class="level-bar" id="levelBar"></div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="game-board" id="gameBoard"></div>
+            <div class="power-up-indicator" id="powerUpIndicator"></div>
+            <div class="pause-overlay" id="pauseOverlay">
+                <div class="pause-text">PAUSED</div>
+            </div>
+            <div class="game-over" id="gameOver">
+                <h2>LEVEL COMPLETE!</h2>
+                <p>Your score: <span id="gameOverScore">0</span></p>
+                <button class="btn btn-start" id="nextLevelBtn">
+                    <span aria-hidden="true">🚀</span> Next Level
+                </button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-start" id="startBtn">
+                <span aria-hidden="true">🚀</span> Start Game
+            </button>
+            <button class="btn btn-pause" id="pauseBtn" disabled>
+                <span aria-hidden="true">⏸️</span> Pause
+            </button>
+            <button class="btn btn-reset" id="resetBtn" disabled>
+                <span aria-hidden="true">🔄</span> Reset
+            </button>
+        </div>
+
+        <section class="instructions" aria-labelledby="instructions-heading">
+            <h3 id="instructions-heading"><span aria-hidden="true">📝</span> Game Instructions</h3>
+            <ol>
+                <li><strong>Goal:</strong> Find all matching pairs of shapes</li>
+                <li><strong>Click:</strong> Flip cards to reveal shapes</li>
+                <li><strong>Match:</strong> Two identical shapes will stay revealed</li>
+                <li><strong>Score:</strong> Earn points for each match</li>
+                <li><strong>Level Up:</strong> Complete all matches to advance</li>
+                <li><strong>Power-ups:</strong> Special abilities to help you</li>
+                <li><strong>Challenge:</strong> Higher levels have more cards</li>
+            </ol>
+            <p><strong><span aria-hidden="true">💡</span> Tip:</strong> Remember the positions of shapes you've seen!
+            </p>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- How to Play Modal -->
+    <div class="modal info-modal" id="howToPlayModal" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeHowToPlayModal" aria-label="Close modal">×</button>
+            <h2 id="howToPlayTitle"><span aria-hidden="true">❓</span> How to Play</h2>
+            <ol class="simple-rules">
+                <li><strong>Goal:</strong> Find all matching pairs of shapes</li>
+                <li><strong>Click:</strong> Flip cards to reveal shapes</li>
+                <li><strong>Match:</strong> Two identical shapes will stay revealed</li>
+                <li><strong>Score:</strong> Earn points for each match</li>
+                <li><strong>Level Up:</strong> Complete all matches to advance</li>
+                <li><strong>Power-ups:</strong> Special abilities to help you</li>
+                <li><strong>Challenge:</strong> Higher levels have more cards</li>
+            </ol>
+            <button class="btn" id="gotItBtn">
+                <span aria-hidden="true">👍</span> Got it!
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- About Modal -->
+    <div class="modal info-modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAboutModal" aria-label="Close modal">×</button>
+            <h2 id="aboutModalTitle"><span aria-hidden="true">ℹ️</span> About Shape Matcher</h2>
+            <p>Shape Matcher is a professional memory matching game with:</p>
+            <ol class="simple-rules">
+                <li>Multiple difficulty levels</li>
+                <li>Progressive level system</li>
+                <li>Special power-ups</li>
+                <li>High score tracking</li>
+                <li>Smooth animations</li>
+                <li>Responsive design</li>
+            </ol>
+            <p>Challenge your memory and see how far you can go!</p>
+            <button class="btn" id="closeAboutBtn">
+                <span aria-hidden="true">👌</span> Close
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" id="footerHowToPlayBtn">
+                    <span aria-hidden="true">❓</span> How to Play
+                </a>
+                <a href="#" id="footerAboutBtn">
+                    <span aria-hidden="true">ℹ️</span> About
+                </a>
+            </div>
+            <p>Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a></p>
+            <p class="copyright">© <span id="currentYear"></span> Shape Matcher | Memory Matching Fun!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game elements
+        const gameBoard = document.getElementById('gameBoard');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const levelBar = document.getElementById('levelBar');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+        const gameOverScreen = document.getElementById('gameOver');
+        const powerUpIndicator = document.getElementById('powerUpIndicator');
+        const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+        // Stats elements
+        const scoreElement = document.getElementById('score');
+        const levelElement = document.getElementById('level');
+        const movesElement = document.getElementById('moves');
+        const highScoreElement = document.getElementById('highScore');
+        const gameOverScore = document.getElementById('gameOverScore');
+
+        // Modals
+        const howToPlayModal = document.getElementById('howToPlayModal');
+        const closeHowToPlayModal = document.getElementById('closeHowToPlayModal');
+        const gotItBtn = document.getElementById('gotItBtn');
+
+        const aboutModal = document.getElementById('aboutModal');
+        const closeAboutModal = document.getElementById('closeAboutModal');
+        const closeAboutBtn = document.getElementById('closeAboutBtn');
+
+        // Game state
+        let score = 0;
+        let level = 1;
+        let moves = 0;
+        let highScore = localStorage.getItem('shapeMatcherHighScore') || 0;
+        let gameActive = false;
+        let gamePaused = false;
+        let difficulty = "easy";
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let totalPairs = 0;
+        let canFlip = true;
+        let powerUpActive = false;
+        let powerUpType = '';
+        let powerUpTimer = null;
+        let gameTimeout = null;
+
+        // Shape definitions
+        const shapes = [
+            { name: 'circle', path: 'circle(50% at 50% 50%)' },
+            { name: 'square', path: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
+            { name: 'triangle', path: 'polygon(50% 0%, 0% 100%, 100% 100%)' },
+            { name: 'diamond', path: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' },
+            { name: 'star', path: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)' },
+            { name: 'heart', path: 'path("M10,30 Q20,10 30,30 T50,30 T70,30 Q80,10 90,30 T110,30 Q120,-10 90,10 Q70,20 50,40 Q30,20 10,10 Q-20,-10 10,30")' },
+            { name: 'pentagon', path: 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)' },
+            { name: 'hexagon', path: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' }
+        ];
+
+        // Shape colors from CSS variable
+        const shapeColors = getComputedStyle(document.documentElement)
+            .getPropertyValue('--shape-colors')
+            .split(',')
+            .map(color => color.trim());
+
+        // Game settings by difficulty
+        const difficultySettings = {
+            easy: {
+                pairs: 4,
+                timeLimit: 120,
+                pointsPerMatch: 50,
+                levelThreshold: 200
+            },
+            medium: {
+                pairs: 6,
+                timeLimit: 90,
+                pointsPerMatch: 75,
+                levelThreshold: 300
+            },
+            hard: {
+                pairs: 8,
+                timeLimit: 60,
+                pointsPerMatch: 100,
+                levelThreshold: 400
+            }
+        };
+
+        // Power-up types and effects
+        const powerUps = {
+            peek: {
+                name: 'Peek',
+                color: '#4caf50',
+                effect: 'Reveal all cards for 3 seconds',
+                apply: function () {
+                    powerUpActive = true;
+                    powerUpType = 'peek';
+                    showPowerUpIndicator('Peek Power-Up Active!');
+
+                    // Show all cards
+                    cards.forEach(card => {
+                        if (!card.matched) {
+                            card.element.classList.add('flipped');
+                        }
+                    });
+
+                    // Hide them after 3 seconds
+                    if (powerUpTimer) clearTimeout(powerUpTimer);
+                    powerUpTimer = setTimeout(() => {
+                        cards.forEach(card => {
+                            if (!card.matched && !flippedCards.includes(card)) {
+                                card.element.classList.remove('flipped');
+                            }
+                        });
+                        powerUpActive = false;
+                        powerUpType = '';
+                        showPowerUpIndicator('Peek Ended');
+                        setTimeout(() => {
+                            powerUpIndicator.classList.remove('active');
+                        }, 2000);
+                    }, 3000);
+                }
+            },
+            extraTime: {
+                name: 'Extra Time',
+                color: '#2196f3',
+                effect: 'Adds 15 seconds to timer',
+                apply: function () {
+                    // Not implemented in this version
+                    showPowerUpIndicator('Extra Time Added!');
+                    setTimeout(() => {
+                        powerUpIndicator.classList.remove('active');
+                    }, 2000);
+                }
+            },
+            matchHint: {
+                name: 'Match Hint',
+                color: '#ffeb3b',
+                effect: 'Highlights a matching pair',
+                apply: function () {
+                    powerUpActive = true;
+                    powerUpType = 'matchHint';
+                    showPowerUpIndicator('Match Hint Active!');
+
+                    // Find first unmatched pair
+                    let firstUnmatched = null;
+                    for (let i = 0; i < cards.length; i++) {
+                        if (!cards[i].matched) {
+                            if (!firstUnmatched) {
+                                firstUnmatched = cards[i];
+                            } else if (cards[i].shape === firstUnmatched.shape) {
+                                // Flash these two cards
+                                flashCards([firstUnmatched, cards[i]]);
+                                break;
+                            }
+                        }
+                    }
+
+                    if (powerUpTimer) clearTimeout(powerUpTimer);
+                    powerUpTimer = setTimeout(() => {
+                        powerUpActive = false;
+                        powerUpType = '';
+                        showPowerUpIndicator('Hint Ended');
+                        setTimeout(() => {
+                            powerUpIndicator.classList.remove('active');
+                        }, 2000);
+                    }, 3000);
+                }
+            }
+        };
+
+        // Flash cards animation
+        function flashCards(cardsToFlash) {
+            cardsToFlash.forEach(card => {
+                card.element.classList.add('flashed');
+                setTimeout(() => {
+                    card.element.classList.remove('flashed');
+                }, 500);
+            });
+        }
+
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Initialize the game display
+        function initDisplay() {
+            scoreElement.textContent = score;
+            levelElement.textContent = level;
+            movesElement.textContent = moves;
+            highScoreElement.textContent = highScore;
+            levelBar.style.width = '0%';
+        }
+
+        // Show power up indicator
+        function showPowerUpIndicator(text) {
+            powerUpIndicator.textContent = text;
+            powerUpIndicator.classList.add('active');
+        }
+
+        // Create the game board
+        function createBoard() {
+            gameBoard.innerHTML = '';
+            cards = [];
+            flippedCards = [];
+            matchedPairs = 0;
+            canFlip = true;
+
+            // Determine number of pairs based on difficulty and level
+            const basePairs = difficultySettings[difficulty].pairs;
+            const levelBonus = Math.floor(level / 3);
+            totalPairs = Math.min(basePairs + levelBonus, 8); // Max 8 pairs (16 cards)
+
+            // Create pairs of cards
+            const cardShapes = [];
+            for (let i = 0; i < totalPairs; i++) {
+                const shapeIndex = i % shapes.length;
+                const colorIndex = Math.floor(i / shapes.length) % shapeColors.length;
+                cardShapes.push({
+                    shape: shapes[shapeIndex].name,
+                    path: shapes[shapeIndex].path,
+                    color: shapeColors[colorIndex]
+                });
+                cardShapes.push({
+                    shape: shapes[shapeIndex].name,
+                    path: shapes[shapeIndex].path,
+                    color: shapeColors[colorIndex]
+                });
+            }
+
+            // Shuffle the cards
+            shuffleArray(cardShapes);
+
+            // Create card elements
+            cardShapes.forEach((cardShape, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.index = index;
+
+                const cardInner = document.createElement('div');
+                cardInner.className = 'card-inner';
+
+                const cardFront = document.createElement('div');
+                cardFront.className = 'card-front';
+                cardFront.innerHTML = `<div class="shape" style="--shape-path: ${cardShape.path}; color: ${cardShape.color}"></div>`;
+
+                const cardBack = document.createElement('div');
+                cardBack.className = 'card-back';
+
+                cardInner.appendChild(cardFront);
+                cardInner.appendChild(cardBack);
+                card.appendChild(cardInner);
+                gameBoard.appendChild(card);
+
+                const cardData = {
+                    element: card,
+                    inner: cardInner,
+                    front: cardFront,
+                    back: cardBack,
+                    shape: cardShape.shape,
+                    color: cardShape.color,
+                    matched: false,
+                    index: index
+                };
+
+                cards.push(cardData);
+
+                // Set up click event
+                card.addEventListener('click', () => flipCard(cardData));
+            });
+
+            // Adjust grid columns based on number of cards
+            const columns = Math.ceil(Math.sqrt(totalPairs * 2));
+            gameBoard.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+        }
+
+        // Shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Flip a card
+        function flipCard(card) {
+            if (!gameActive || gamePaused || !canFlip || card.matched || flippedCards.includes(card) || flippedCards.length >= 2) {
+                return;
+            }
+
+            // Flip the card
+            card.element.classList.add('flipped');
+            flippedCards.push(card);
+
+            // Play sound
+            playSound('flip');
+
+            // Check for match when two cards are flipped
+            if (flippedCards.length === 2) {
+                moves++;
+                movesElement.textContent = moves;
+
+                if (flippedCards[0].shape === flippedCards[1].shape) {
+                    // Match found
+                    matchedPairs++;
+                    flippedCards[0].matched = true;
+                    flippedCards[1].matched = true;
+
+                    // Add to score
+                    const points = difficultySettings[difficulty].pointsPerMatch * (powerUpActive && powerUpType === 'doublePoints' ? 2 : 1);
+                    score += points;
+                    updateDisplay();
+
+                    // Play success sound
+                    playSound('match');
+
+                    // Mark cards as matched
+                    flippedCards[0].element.classList.add('matched');
+                    flippedCards[1].element.classList.add('matched');
+
+                    // Check for level completion
+                    if (matchedPairs === totalPairs) {
+                        levelComplete();
+                    }
+
+                    flippedCards = [];
+                } else {
+                    // No match
+                    canFlip = false;
+                    setTimeout(() => {
+                        flippedCards.forEach(card => {
+                            card.element.classList.remove('flipped');
+                        });
+                        flippedCards = [];
+                        canFlip = true;
+                    }, 1000);
+                }
+            }
+        }
+
+        // Play sound effect
+        function playSound(type) {
+            // In a real implementation, you would play actual sound files here
+            console.log(`Playing ${type} sound`);
+        }
+
+        // Level complete
+        function levelComplete() {
+            gameActive = false;
+            clearTimeout(gameTimeout);
+
+            // Update high score if current score is higher
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('shapeMatcherHighScore', highScore);
+                highScoreElement.textContent = highScore;
+            }
+
+            // Show level complete screen
+            gameOverScore.textContent = score;
+            gameOverScreen.querySelector('h2').textContent = `LEVEL ${level} COMPLETE!`;
+            gameOverScreen.classList.add('active');
+
+            // Play victory sound
+            playSound('victory');
+        }
+
+        // Start the game
+        function startGame() {
+            if (gameActive) return;
+
+            gameActive = true;
+            gamePaused = false;
+            score = 0;
+            moves = 0;
+            matchedPairs = 0;
+            powerUpActive = false;
+            powerUpType = '';
+
+            createBoard();
+            updateDisplay();
+
+            startBtn.disabled = true;
+            pauseBtn.disabled = false;
+            resetBtn.disabled = false;
+            pauseOverlay.classList.remove('active');
+            gameOverScreen.classList.remove('active');
+        }
+
+        // Go to next level
+        function nextLevel() {
+            level++;
+            gameOverScreen.classList.remove('active');
+            startGame();
+        }
+
+        // Pause the game
+        function pauseGame() {
+            if (!gameActive) return;
+
+            gamePaused = !gamePaused;
+
+            if (gamePaused) {
+                pauseOverlay.classList.add('active');
+                pauseBtn.innerHTML = '<span aria-hidden="true">▶️</span> Resume';
+            } else {
+                pauseOverlay.classList.remove('active');
+                pauseBtn.innerHTML = '<span aria-hidden="true">⏸️</span> Pause';
+            }
+        }
+
+        // Reset the game
+        function resetGame() {
+            gameActive = false;
+            gamePaused = false;
+            score = 0;
+            level = 1;
+            moves = 0;
+            matchedPairs = 0;
+            powerUpActive = false;
+            powerUpType = '';
+
+            clearTimeout(gameTimeout);
+            clearTimeout(powerUpTimer);
+            createBoard();
+            updateDisplay();
+
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = true;
+            pauseOverlay.classList.remove('active');
+            pauseBtn.innerHTML = '<span aria-hidden="true">⏸️</span> Pause';
+            gameOverScreen.classList.remove('active');
+            powerUpIndicator.classList.remove('active');
+        }
+
+        // Update display
+        function updateDisplay() {
+            scoreElement.textContent = score;
+            levelElement.textContent = level;
+            movesElement.textContent = moves;
+            highScoreElement.textContent = highScore;
+
+            // Update level progress
+            const progress = (matchedPairs / totalPairs) * 100;
+            levelBar.style.width = `${progress}%`;
+
+            // Change color based on progress
+            if (progress > 70) {
+                levelBar.style.background = "linear-gradient(90deg, #4caf50, #8bc34a)";
+            } else if (progress > 40) {
+                levelBar.style.background = "linear-gradient(90deg, #ffeb3b, #ffc107)";
+            } else {
+                levelBar.style.background = "linear-gradient(90deg, #f44336, #ff5722)";
+            }
+
+            // Random power-up chance (10%)
+            if (Math.random() < 0.1 && !powerUpActive && matchedPairs > 0) {
+                const powerUpTypes = Object.keys(powerUps);
+                const randomType = powerUpTypes[Math.floor(Math.random() * powerUpTypes.length)];
+                powerUps[randomType].apply();
+            }
+        }
+
+        // Set difficulty level
+        function setDifficulty(level) {
+            difficulty = level;
+
+            // Update active button
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.difficulty === level) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Reset game with new difficulty
+            resetGame();
+        }
+
+        // Close modal helper function
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize the game
+        function initGame() {
+            // Set up event listeners for modals
+            document.getElementById('howToPlayBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                howToPlayModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('aboutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('footerHowToPlayBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                howToPlayModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            document.getElementById('footerAboutBtn').addEventListener('click', function (e) {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // Close buttons
+            closeHowToPlayModal.addEventListener('click', function () {
+                closeModal(howToPlayModal);
+            });
+
+            gotItBtn.addEventListener('click', function () {
+                closeModal(howToPlayModal);
+            });
+
+            closeAboutModal.addEventListener('click', function () {
+                closeModal(aboutModal);
+            });
+
+            closeAboutBtn.addEventListener('click', function () {
+                closeModal(aboutModal);
+            });
+
+            // Game control buttons
+            startBtn.addEventListener('click', startGame);
+            pauseBtn.addEventListener('click', pauseGame);
+            resetBtn.addEventListener('click', resetGame);
+            nextLevelBtn.addEventListener('click', nextLevel);
+
+            // Difficulty selection
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    setDifficulty(this.dataset.difficulty);
+                });
+            });
+
+            // Initialize display
+            initDisplay();
+            createBoard();
+        }
+
+        // Start the game when page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+
+
+
+
+</body>
+
+</html>

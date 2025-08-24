@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>InkflowLife Social Media Hub | Islamic & Technology Content</title>
+    <meta name="description"
+        content="Official InkflowLife social media hub connecting you to our Islamic teachings, technology insights, and creative content across multiple platforms.">
+    <meta name="keywords"
+        content="InkflowLife, Islamic content, technology channel, social media links, YouTube, Facebook, Instagram, Telegram, Twitter, WhatsApp">
+    <meta name="author" content="InkflowLife">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta property="og:title" content="InkflowLife Social Media Hub">
+    <meta property="og:description"
+        content="Connect with InkflowLife across all our social platforms for Islamic and technology content.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inkflowlife.com/social">
+    <meta property="og:image" content="https://inkflowlife.com/images/social-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 4px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-slow: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: var(--dark);
+            position: relative;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-md);
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.1);
+            filter: blur(60px);
+            animation: float 15s infinite linear;
+            will-change: transform;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+            background-color: hsla(0, 0%, 0%, 0.2);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 3rem;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .logo {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(to right, var(--white), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+            }
+
+            to {
+                text-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+            }
+        }
+
+        .nav-links a i,
+        .mobile-menu a i {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        /* For the Facebook icon which is slightly smaller */
+        .nav-links a .fa-facebook-f,
+        .mobile-menu a .fa-facebook-f {
+            font-size: 0.95em;
+        }
+
+        /* Mobile menu specific adjustments */
+        @media (max-width: 768px) {
+            .mobile-menu a i {
+                margin-right: 12px;
+                width: 24px;
+                font-size: 1.2em;
+            }
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-slow);
+            transform-style: preserve-3d;
+            position: relative;
+            border: none;
+            will-change: transform;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: var(--transition);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .social-card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(to bottom right,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.1) 50%,
+                    rgba(255, 255, 255, 0) 100%);
+            transform: rotate(30deg);
+            transition: var(--transition-slow);
+        }
+
+        .social-card:hover .social-card-header::after {
+            animation: shine 1.5s ease;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(30deg);
+            }
+
+            100% {
+                transform: translateX(100%) rotate(30deg);
+            }
+        }
+
+        .social-card-header i {
+            font-size: 1.8rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .social-card:hover .social-card-header i {
+            transform: scale(1.2);
+        }
+
+        .social-card-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+            transition: var(--transition);
+        }
+
+        .social-card:hover .social-card-header h3 {
+            letter-spacing: 0.5px;
+        }
+
+        .social-card-body {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .social-item:last-child {
+            border-bottom: none;
+        }
+
+        .social-item:hover {
+            background: rgba(67, 97, 238, 0.03);
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .social-item:hover .social-icon {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .social-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .social-name {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .social-item:hover .social-name {
+            color: var(--primary);
+        }
+
+        .social-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            transition: var(--transition);
+            line-height: 1.5;
+        }
+
+        .social-desc br {
+            display: block;
+            content: "";
+            margin-bottom: 0.3rem;
+        }
+
+        .social-item:hover .social-desc {
+            color: var(--dark);
+        }
+
+        .social-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            margin-left: 0.5rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .social-link i {
+            margin-left: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.8em;
+        }
+
+        .social-link:hover {
+            color: var(--secondary);
+        }
+
+        .social-link:hover i {
+            transform: translateX(3px);
+        }
+
+        .section-title {
+            background-color: red;
+            width: 20rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 3rem 0 1.5rem;
+            color: var(--white);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            transition: var(--transition-slow);
+            box-shadow: var(--shadow-md);
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            transition: 0.5s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.4);
+        }
+
+        .back-button:hover::before {
+            left: 100%;
+        }
+
+        .back-button i {
+            margin-right: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .back-button:hover i {
+            transform: translateX(-3px);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            text-align: left;
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Footer icon styles */
+        .footer-column h4 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .footer-column ul li a i {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover i {
+            color: var(--primary);
+        }
+
+        .footer-bottom i {
+            margin: 0 4px;
+            color: var(--accent);
+        }
+
+        .footer-bottom .fa-heart {
+            color: #e74c3c;
+        }
+
+        .footer-column p i {
+            margin-right: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: particle-float 15s linear infinite;
+            opacity: 0.5;
+            will-change: transform;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Focus styles */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 6rem 1.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .social-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            header {
+                padding: 5rem 0 3rem;
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+
+            .container {
+                padding: 5rem 1rem 1rem;
+            }
+
+            .social-grid {
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin: 2rem 0 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 4rem 0 2rem;
+            }
+
+            .social-card {
+                border-radius: var(--radius-lg);
+            }
+
+            .social-card-header,
+            .social-card-body {
+                padding: 1.25rem;
+            }
+
+            .social-item {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.75rem 0;
+            }
+
+            .social-link {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+
+        .delay-5 {
+            animation-delay: 1s;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .animate {
+                opacity: 1;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Animated Background Elements -->
+    <div class="bg-elements" id="bgElements" aria-hidden="true"></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+
+
+
+
+    <!-- Skip to content link for keyboard users -->
+    <a href="#main-content" class="sr-only">Skip to main content</a>
+
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="./index.html" class="navbar-brand">
+            <i class="fas fa-pen-fancy"></i> InkflowLife
+        </a>
+        <div class="nav-links">
+            <a href="./category.html"><i class="fas fa-th-large"></i> Categories</a>
+            <a href="#youtube"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="#facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#instagram"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#other"><i class="fas fa-share-alt"></i> Other Platforms</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+
+
+
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="./category.html"><i class="fas fa-th-large"></i> Categories</a>
+        <a href="#youtube"><i class="fab fa-youtube"></i> YouTube</a>
+        <a href="#facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+        <a href="#instagram"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#other"><i class="fas fa-share-alt"></i> Other Platforms</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+
+
+
+
+
+    <!-- Main Content -->
+    <header>
+        <div class="container">
+            <h1 class="logo animate">InkflowLife</h1>
+            <p class="tagline animate delay-1">Flowing Knowledge, Living Faith</p>
+        </div>
+    </header>
+
+
+
+
+
+
+    <main id="main-content" class="container">
+
+        <!-- YouTube Channels Section -->
+        <h2 class="section-title animate delay-1" id="youtube">YouTube Channels</h2>
+
+        <div class="social-grid">
+
+
+
+
+
+            <article class="social-card animate delay-2">
+                <div class="social-card-header">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <h3>Islamic Content</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-play" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">InkflowLife Islamic</h4>
+                            <p class="social-desc">
+                                Daily Islamic reminders and guidance<br>
+                                Quran tafsir and explanation series<br>
+                                Prophetic traditions and teachings<br>
+                                Spiritual development content<br>
+                                Live Q&A sessions with scholars
+                            </p>
+                        </div>
+                        <a href="https://youtube.com/inkflowlifeislamicstudio" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+
+            <article class="social-card animate delay-2">
+                <div class="social-card-header">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <h3>Technology Content</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">Inkflow TechFlow</h4>
+                            <p class="social-desc">
+                                Latest tech reviews and comparisons<br>
+                                Software tutorials and how-to guides<br>
+                                Coding and development tutorials<br>
+                                Tech news and industry updates<br>
+                                Productivity tool recommendations
+                            </p>
+                        </div>
+                        <a href="https://youtube.com/inkflowtechflow" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+
+            <article class="social-card animate delay-2">
+                <div class="social-card-header">
+                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                    <h3>Categories Hub</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-folder" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">Categories Hub</h4>
+                            <p class="social-desc">
+                                Organized content playlists by topic<br>
+                                Thematic video collections<br>
+                                Seasonal content specials<br>
+                                Educational series by subject<br>
+                                Archived live sessions library
+                            </p>
+                        </div>
+                        <a href="https://youtube.com/inkflowlifecategorieshub" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+            </article>
+
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!-- Facebook Pages Section -->
+        <h2 class="section-title animate delay-2" id="facebook">Facebook Pages</h2>
+
+
+
+
+        <div class="social-grid">
+
+
+            <article class="social-card animate delay-3">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #3b5998, #2d4373);">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    <h3>Islamic Creators</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-mosque" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">Islamic Creators</h4>
+                            <p class="social-desc">
+                                Platform for Islamic content creators<br>
+                                Collaboration opportunities<br>
+                                Resource sharing network<br>
+                                Monthly challenges and events<br>
+                                Creator spotlight features
+                            </p>
+                        </div>
+                        <a href="https://facebook.com/inkflowlifeislamiccreators" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+            <article class="social-card animate delay-3">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #3b5998, #2d4373);">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    <h3>Creative Studio</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-paint-brush" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">Creative Studio</h4>
+                            <p class="social-desc">
+                                Showcase of web design projects<br>
+                                Graphic design tutorials<br>
+                                Creative process breakdowns<br>
+                                Digital art exhibitions<br>
+                                Design challenge competitions
+                            </p>
+                        </div>
+                        <a href="https://facebook.com/inkflowlifecreativestudio" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+            <article class="social-card animate delay-3">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #3b5998, #2d4373);">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                    <h3>Main Page</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-home" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">InkflowLife</h4>
+                            <p class="social-desc">
+                                Official community updates<br>
+                                Announcements and news<br>
+                                Behind-the-scenes content<br>
+                                Interactive polls and surveys<br>
+                                Event invitations and reminders
+                            </p>
+                        </div>
+                        <a href="https://facebook.com/inkflowlife" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+        </div>
+
+
+
+
+
+        <!-- Instagram Pages Section -->
+        <h2 class="section-title animate delay-3" id="instagram">Instagram Profiles</h2>
+
+
+
+
+        <div class="social-grid">
+
+
+
+            <article class="social-card animate delay-4">
+                <div class="social-card-header"
+                    style="background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <h3>Main Profile</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-home" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">@inkflowlife</h4>
+                            <p class="social-desc">
+                                Daily inspirational posts<br>
+                                Short-form video content<br>
+                                Interactive story features<br>
+                                Community highlights<br>
+                                Announcements and updates
+                            </p>
+                        </div>
+                        <a href="https://instagram.com/inkflowlife" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+            <article class="social-card animate delay-4">
+                <div class="social-card-header"
+                    style="background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <h3>Tech Profile</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">@inkflow_tech</h4>
+                            <p class="social-desc">
+                                Tech tips and tricks<br>
+                                App and tool showcases<br>
+                                Behind-the-code content<br>
+                                Tech news snippets<br>
+                                Developer community features
+                            </p>
+                        </div>
+                        <a href="https://instagram.com/inkflow_tech" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+            <article class="social-card animate delay-4">
+                <div class="social-card-header"
+                    style="background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    <h3>Islamic Content</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-mosque" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">@inkflow_islamic</h4>
+                            <p class="social-desc">
+                                Daily Quran verses<br>
+                                Prophetic sayings series<br>
+                                Islamic infographics<br>
+                                Short reminder videos<br>
+                                Ramadan special content
+                            </p>
+                        </div>
+                        <a href="https://instagram.com/inkflow_islamic" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+        </div>
+
+
+
+
+
+        <!-- Other Platforms Section -->
+        <h2 class="section-title animate delay-4" id="other">Other Platforms</h2>
+
+
+
+
+        <div class="social-grid">
+
+
+            <article class="social-card animate delay-5">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #0088cc, #006699);">
+                    <i class="fab fa-telegram" aria-hidden="true"></i>
+                    <h3>Telegram</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">@inkflowcommunity</h4>
+                            <p class="social-desc">
+                                Daily content notifications<br>
+                                Exclusive announcements<br>
+                                Private discussion groups<br>
+                                File and resource sharing<br>
+                                Live Q&A session alerts
+                            </p>
+                        </div>
+                        <a href="https://t.me/inkflowcommunity" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+            <article class="social-card animate delay-5">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #1da1f2, #0d8ecf);">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                    <h3>Twitter</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-comment-dots" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">@inkflowvoice</h4>
+                            <p class="social-desc">
+                                Thought-provoking threads<br>
+                                Quick updates and news<br>
+                                Community engagement<br>
+                                Live Twitter spaces<br>
+                                Content sharing network
+                            </p>
+                        </div>
+                        <a href="https://twitter.com/inkflowvoice" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+
+
+
+
+            <article class="social-card animate delay-5">
+                <div class="social-card-header" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <h3>WhatsApp</h3>
+                </div>
+                <div class="social-card-body">
+                    <div class="social-item">
+                        <div class="social-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+                        <div class="social-content">
+                            <h4 class="social-name">Community</h4>
+                            <p class="social-desc">
+                                Local community groups<br>
+                                Announcement broadcasts<br>
+                                Discussion forums<br>
+                                Support channels<br>
+                                Content sharing network
+                            </p>
+                        </div>
+                        <a href="https://wa.me/yournumber" class="social-link" target="_blank"
+                            rel="noopener noreferrer">
+                            Visit <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <hr style="background-color: #1100ff; height: 6px; width: 100%;">
+
+            </article>
+        </div>
+
+
+
+
+
+        <!-- <button class="back-button animate delay-5" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home
+        </button> -->
+
+
+
+
+    </main>
+
+
+
+
+
+    <footer id="contact">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-column">
+                    <h4><i class="fas fa-link"></i> Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                        <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                        <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4><i class="fas fa-book"></i> Legal</h4>
+                    <ul>
+                        <li>
+                            <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                        </li>
+                        <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of
+                                Service</a></li>
+                        <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                        </li>
+                        <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4><i class="fas fa-hands-helping"></i> Connect With Us</h4>
+                    
+                    <p style="margin-top: 1rem; opacity: 0.8;">
+                        <a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a>                      
+                    </p>
+                    <p style="margin-top: 1rem; opacity: 0.8;">
+                       <a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>                      
+                    </p>
+                    <div class="social-links">
+                        <a href="#facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#youtube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#other" aria-label="YouTube"><i class="fab fa-telegram"></i></a>
+                        <a href="#other" aria-label="YouTube">   <i class="fab fa-twitter"></i></a>
+                        <a href="#other" aria-label="YouTube"> <i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <i class="far fa-copyright"></i> <span id="current-year">2023</span> InkflowLife. All rights reserved.
+                <i class="fas fa-heart"></i> Flowing Knowledge, Living Faith.
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Create background circles
+        function createBgCircles() {
+            const container = document.getElementById('bgElements');
+            const colors = ['rgba(67, 97, 238, 0.1)', 'rgba(76, 201, 240, 0.1)', 'rgba(63, 55, 201, 0.1)'];
+
+            // Clear existing circles
+            container.innerHTML = '';
+
+            for (let i = 0; i < 8; i++) {
+                const circle = document.createElement('div');
+                const size = Math.random() * 300 + 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                circle.className = 'bg-circle';
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                circle.style.left = `${Math.random() * 100}%`;
+                circle.style.top = `${Math.random() * 100}%`;
+                circle.style.background = color;
+                circle.style.animationDuration = `${15 + Math.random() * 20}s`;
+                circle.style.animationDelay = `${Math.random() * 10}s`;
+
+                container.appendChild(circle);
+            }
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = window.innerWidth < 768 ? 30 : 60;
+
+            // Clear existing particles
+            container.innerHTML = '';
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const size = Math.random() * 3 + 1;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 10 + Math.random() * 20;
+
+                particle.className = 'particle';
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Initialize animations on scroll
+        function initScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.animate');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Update copyright year dynamically
+        function updateCopyrightYear() {
+            const yearElement = document.getElementById('current-year');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            createBgCircles();
+            createParticles();
+            initScrollAnimations();
+            updateCopyrightYear();
+
+            // Recreate elements on resize (debounced)
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    createBgCircles();
+                    createParticles();
+                }, 250);
+            });
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

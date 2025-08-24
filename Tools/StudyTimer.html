@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTimer - Smart Study Tool with Pomodoro Timer & Analytics</title>
+    <meta name="description"
+        content="Boost productivity with StudyTimer's Pomodoro timer, study analytics, and focus tools. Track study sessions, visualize progress, and improve learning efficiency.">
+    <meta name="keywords"
+        content="pomodoro timer, study timer, focus timer, productivity tool, study analytics, time management, learning tool">
+    <meta name="author" content="StudyTimer Team">
+    <meta name="theme-color" content="#4361ee">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://studytimer.app/">
+    <meta property="og:title" content="StudyTimer - Smart Study Tool with Pomodoro Timer & Analytics">
+    <meta property="og:description"
+        content="Boost productivity with StudyTimer's Pomodoro timer, study analytics, and focus tools. Track study sessions and improve learning efficiency.">
+    <meta property="og:image" content="https://studytimer.app/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://studytimer.app/">
+    <meta property="twitter:title" content="StudyTimer - Smart Study Tool with Pomodoro Timer & Analytics">
+    <meta property="twitter:description"
+        content="Boost productivity with StudyTimer's Pomodoro timer, study analytics, and focus tools. Track study sessions and improve learning efficiency.">
+    <meta property="twitter:image" content="https://studytimer.app/images/og-image.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://studytimer.app/">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "StudyTimer",
+      "url": "https://studytimer.app",
+      "description": "Smart study tool with Pomodoro timer and analytics to boost learning productivity",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+
+    <style>
+        :root {
+            /* Light Theme */
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --medium-gray: #adb5bd;
+            --dark: #212529;
+            --bg-color: #f8fafc;
+            --card-color: #ffffff;
+            --text-color: #212529;
+            --text-light: #6b7280;
+            --border-color: #e9ecef;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Theme */
+        .dark-mode {
+            --primary: #8b5cf6;
+            --primary-dark: #7c4dff;
+            --secondary: #6d28d9;
+            --accent: #ec4899;
+            --light: #1e293b;
+            --light-gray: #334155;
+            --medium-gray: #94a3b8;
+            --dark: #f8fafc;
+            --bg-color: #0f172a;
+            --card-color: #1e293b;
+            --text-color: #f8fafc;
+            --text-light: #94a3b8;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: var(--transition);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .dark-mode .theme-toggle::before {
+            transform: translateX(20px);
+        }
+
+        /* Responsive Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--card-color);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--card-color);
+            z-index: 999;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            padding: 5rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .mobile-nav-link:hover {
+            background-color: var(--light-gray);
+            color: var(--accent);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Timer Section */
+        .timer-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .timer-section {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--card-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .panel:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--card-color);
+            color: var(--text-color);
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #e5177b;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        /* Timer Display */
+        .timer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 1rem;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 480px) {
+            .progress-ring {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        .progress-ring__circle {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.5s;
+        }
+
+        .time-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (min-width: 480px) {
+            .time-display {
+                font-size: 3.5rem;
+            }
+        }
+
+        .subject-display {
+            font-size: 1.25rem;
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .timer-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        @media (min-width: 480px) {
+            .timer-controls {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--card-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin: 2rem 0;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .stats-section:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 2rem;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 100%;
+            gap: 1rem;
+            padding-top: 2rem;
+            min-width: 500px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), var(--secondary));
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            position: relative;
+            transition: height 0.5s;
+            min-width: 40px;
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -1.5rem;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -1.5rem;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 600px) {
+            .tips-section {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        .tip-card {
+            background-color: var(--card-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tip-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card p {
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-color);
+            color: var(--text-color);
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .footer-links {
+                flex-direction: row;
+                justify-content: center;
+                gap: 2rem;
+            }
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            opacity: 0.8;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .time-display {
+                font-size: 2rem;
+            }
+
+            .progress-ring {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Skip to content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="../Tools.html" class="logo">
+            <i class="fas fa-clock"></i>
+            <span>StudyTimer</span>
+        </a>
+
+        <div class="nav-links d-none d-lg-flex">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+            <a href="../aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+        </div>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-links">
+            <a href="../category.html" class="mobile-nav-link">
+                <i class="fas fa-list"></i> Categories
+            </a>
+            <a href="../services.html" class="mobile-nav-link">
+                <i class="fas fa-concierge-bell"></i> Services
+            </a>
+            <a href="../signin.html" class="mobile-nav-link">
+                <i class="fas fa-user"></i> Sign In
+            </a>
+            <a href="../signup.html" class="mobile-nav-link">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+            <a href="../support.html" class="mobile-nav-link">
+                <i class="fas fa-headset"></i> Help
+            </a>
+            <a href="../aboutus.html" class="mobile-nav-link">
+                <i class="fas fa-info-circle"></i> About Us
+            </a>
+        </div>
+    </div>
+
+
+
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+
+
+
+    <!-- Main Content -->
+    <main id="main-content" class="container">
+        <!-- Timer Section -->
+        <section id="timer" class="timer-section">
+            <div class="panel fade-in">
+                <h2 class="panel-title">Study Session Setup</h2>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject">
+                        <option value="">Select a subject</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Science">Science</option>
+                        <option value="History">History</option>
+                        <option value="Literature">Literature</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Language">Language</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" id="custom-subject-group" style="display: none;">
+                    <label for="custom-subject">Custom Subject</label>
+                    <input type="text" id="custom-subject" placeholder="Enter subject name">
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration (minutes)</label>
+                    <input type="number" id="duration" min="1" max="120" value="25">
+                </div>
+                <button id="start-btn" class="btn">
+                    <i class="fas fa-play"></i> Start Session
+                </button>
+            </div>
+
+            <div class="panel fade-in" style="animation-delay: 0.1s">
+                <div class="timer-container">
+                    <div class="progress-ring">
+                        <svg width="100%" height="100%" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="var(--light-gray)" stroke-width="8" />
+                            <circle class="progress-ring__circle" cx="50" cy="50" r="45" fill="none"
+                                stroke="var(--primary)" stroke-width="8" stroke-dasharray="283"
+                                stroke-dashoffset="283" />
+                        </svg>
+                        <div class="time-display" id="time-display">25:00</div>
+                    </div>
+                    <div class="subject-display" id="current-subject">Ready to study!</div>
+                    <div class="timer-controls">
+                        <button id="pause-btn" class="btn btn-accent" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="reset-btn" class="btn btn-outline" disabled>
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="stats-section fade-in" style="animation-delay: 0.2s">
+            <h2 class="panel-title">Weekly Study Summary</h2>
+            <p>Track your progress and stay motivated!</p>
+            <div class="chart-container">
+                <div class="bar-chart" id="bar-chart">
+                    <!-- Bars will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section id="tips" class="tips-section">
+            <div class="tip-card fade-in" style="animation-delay: 0.3s">
+                <h3><i class="fas fa-stopwatch"></i> Pomodoro Technique</h3>
+                <p>Study for 25 minutes, then take a 5-minute break. After four sessions, take a longer 15-30 minute
+                    break.</p>
+            </div>
+            <div class="tip-card fade-in" style="animation-delay: 0.4s">
+                <h3><i class="fas fa-brain"></i> Active Recall</h3>
+                <p>Test yourself frequently instead of just re-reading material. This strengthens memory retention.</p>
+            </div>
+            <div class="tip-card fade-in" style="animation-delay: 0.5s">
+                <h3><i class="fas fa-calendar-alt"></i> Spaced Repetition</h3>
+                <p>Review material at increasing intervals to optimize memory consolidation.</p>
+            </div>
+        </section>
+    </main>
+
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="../privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+            <a href="../terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+            <a href="../disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+            <a href="../cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+        </div>
+        <p class="copyright">© <span id="current-year"></span> StudyTimer. All rights reserved.</p>
+    </footer>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM Elements
+            const subjectSelect = document.getElementById('subject');
+            const customSubjectGroup = document.getElementById('custom-subject-group');
+            const customSubjectInput = document.getElementById('custom-subject');
+            const durationInput = document.getElementById('duration');
+            const startBtn = document.getElementById('start-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const timeDisplay = document.getElementById('time-display');
+            const currentSubjectDisplay = document.getElementById('current-subject');
+            const progressCircle = document.querySelector('.progress-ring__circle');
+            const barChart = document.getElementById('bar-chart');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const overlay = document.getElementById('overlay');
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentYear = document.getElementById('current-year');
+
+            // Timer Variables
+            let timer;
+            let timeLeft = 0;
+            let totalTime = 0;
+            let isRunning = false;
+            let isPaused = false;
+            const circumference = 283; // 2 * π * r (where r = 45)
+
+            // Set current year in footer
+            currentYear.textContent = new Date().getFullYear();
+
+            // Sample study data for the chart
+            const studyData = [
+                { day: 'Mon', minutes: 45 },
+                { day: 'Tue', minutes: 60 },
+                { day: 'Wed', minutes: 30 },
+                { day: 'Thu', minutes: 75 },
+                { day: 'Fri', minutes: 50 },
+                { day: 'Sat', minutes: 25 },
+                { day: 'Sun', minutes: 40 }
+            ];
+
+            // Initialize the application
+            init();
+
+            function init() {
+                // Check for saved theme preference
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+
+                // Mobile menu toggle
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+                overlay.addEventListener('click', toggleMobileMenu);
+
+                // Close mobile menu when clicking on a link
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', toggleMobileMenu);
+                });
+
+                // Theme toggle
+                themeToggle.addEventListener('click', toggleTheme);
+
+                // Timer event listeners
+                startBtn.addEventListener('click', startTimer);
+                pauseBtn.addEventListener('click', togglePause);
+                resetBtn.addEventListener('click', resetTimer);
+
+                // Subject selection change
+                subjectSelect.addEventListener('change', function () {
+                    customSubjectGroup.style.display = this.value === 'Other' ? 'block' : 'none';
+                });
+
+                // Initialize the bar chart
+                initBarChart();
+            }
+
+            // Toggle mobile menu
+            function toggleMobileMenu() {
+                mobileNav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+
+                // Change icon based on menu state
+                if (mobileNav.classList.contains('active')) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    mobileMenuBtn.setAttribute('aria-label', 'Close mobile menu');
+                } else {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    mobileMenuBtn.setAttribute('aria-label', 'Open mobile menu');
+                }
+            }
+
+            // Toggle dark/light theme
+            function toggleTheme() {
+                document.body.classList.toggle('dark-mode');
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+
+                // Update progress ring color when theme changes
+                if (isRunning) {
+                    updateProgressRing();
+                }
+            }
+
+            // Initialize the bar chart
+            function initBarChart() {
+                // Find the maximum value for scaling
+                const maxMinutes = Math.max(...studyData.map(item => item.minutes));
+                const scaleFactor = 200 / maxMinutes;
+
+                studyData.forEach(item => {
+                    const barHeight = item.minutes * scaleFactor;
+                    const bar = document.createElement('div');
+                    bar.className = 'bar';
+                    bar.style.height = `${barHeight}px`;
+
+                    const barValue = document.createElement('div');
+                    barValue.className = 'bar-value';
+                    barValue.textContent = `${item.minutes}m`;
+
+                    const barLabel = document.createElement('div');
+                    barLabel.className = 'bar-label';
+                    barLabel.textContent = item.day;
+
+                    bar.appendChild(barValue);
+                    bar.appendChild(barLabel);
+                    barChart.appendChild(bar);
+                });
+            }
+
+            // Format time as MM:SS
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            // Update the progress ring
+            function updateProgressRing() {
+                const progress = circumference - (timeLeft / totalTime) * circumference;
+                progressCircle.style.strokeDashoffset = progress;
+            }
+
+            // Start the timer
+            function startTimer() {
+                let subject = subjectSelect.value;
+
+                if (subject === 'Other') {
+                    subject = customSubjectInput.value.trim();
+                    if (!subject) {
+                        alert('Please enter a custom subject name');
+                        return;
+                    }
+                } else if (!subject) {
+                    alert('Please select a subject');
+                    return;
+                }
+
+                const duration = parseInt(durationInput.value);
+                if (isNaN(duration) || duration <= 0) {
+                    alert('Please enter a valid duration');
+                    return;
+                }
+
+                // Set up timer
+                totalTime = duration * 60;
+                timeLeft = totalTime;
+                currentSubjectDisplay.textContent = `Studying: ${subject}`;
+                timeDisplay.textContent = formatTime(timeLeft);
+                updateProgressRing();
+
+                // Enable/disable buttons
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+                resetBtn.disabled = false;
+
+                isRunning = true;
+                isPaused = false;
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+
+                // Start the countdown
+                timer = setInterval(() => {
+                    if (!isPaused) {
+                        timeLeft--;
+                        timeDisplay.textContent = formatTime(timeLeft);
+                        updateProgressRing();
+
+                        if (timeLeft <= 0) {
+                            clearInterval(timer);
+                            isRunning = false;
+                            // Play completion sound
+                            playCompletionSound();
+                            alert('Study session complete! Great job!');
+                            startBtn.disabled = false;
+                            pauseBtn.disabled = true;
+                            resetBtn.disabled = true;
+                            currentSubjectDisplay.textContent = 'Ready to study!';
+                        }
+                    }
+                }, 1000);
+            }
+
+            // Play completion sound
+            function playCompletionSound() {
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3');
+                audio.volume = 0.3;
+                audio.play().catch(e => console.log('Audio playback failed:', e));
+            }
+
+            // Pause/resume the timer
+            function togglePause() {
+                if (!isRunning) return;
+
+                isPaused = !isPaused;
+                pauseBtn.innerHTML = isPaused
+                    ? '<i class="fas fa-play"></i> Resume'
+                    : '<i class="fas fa-pause"></i> Pause';
+            }
+
+            // Reset the timer
+            function resetTimer() {
+                clearInterval(timer);
+                isRunning = false;
+                isPaused = false;
+                timeLeft = 0;
+                totalTime = 0;
+                timeDisplay.textContent = formatTime(0);
+                currentSubjectDisplay.textContent = 'Ready to study!';
+                updateProgressRing();
+
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+                resetBtn.disabled = true;
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Timer Game | Test Your Reflexes</title>
+    <meta name="description"
+        content="Test and improve your reaction time with this professional reaction timer game. Challenge yourself with different difficulty levels.">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --navbar-color: #16213e;
+            --footer-color: #16213e;
+            --highlight-color: #e94560;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navbar-color);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--highlight-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.5em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 1.1em;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            flex: 1;
+        }
+
+        .game-area {
+            width: 100%;
+            height: 350px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .game-area.waiting {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .game-area.active {
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+
+        .target {
+            width: 210px;
+            height: 210px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: absolute;
+            user-select: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 4px solid white;
+        }
+
+        .target:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .target.active {
+            background-color: var(--success-color);
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .target.too-early {
+            background-color: var(--warning-color);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .btn-start {
+            background-color: var(--success-color);
+        }
+
+        .btn-start:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-reset {
+            background-color: var(--accent-color);
+        }
+
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .instructions {
+            margin-bottom: 2rem;
+            text-align: left;
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .instructions h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.7rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .difficulty-btn:active {
+            transform: translateY(1px);
+        }
+
+        .difficulty-btn.active {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: var(--footer-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            color: white;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--highlight-color);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Animation for reaction time display */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reaction-time-display {
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            animation: fadeIn 0.5s ease-out;
+            pointer-events: none;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .difficulty-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .difficulty-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Simplified modal content */
+        .simple-rules {
+            text-align: left;
+            margin: 1rem 0;
+            padding-left: 1rem;
+        }
+
+        .simple-rules li {
+            margin-bottom: 0.5rem;
+            list-style-position: inside;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus, button:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="../allGames.html" class="logo" aria-label="Reaction Timer Home">
+                <span class="logo-icon" aria-hidden="true">⏱️</span>
+                <span>Reaction Timer</span>
+            </a>
+            <div class="nav-links">
+                <a href="../category.html" id="homeBtn">
+                    <span class="nav-icon" aria-hidden="true">🕹️</span>
+                    <span> Categories</span>
+                </a>
+                <a href="#" id="howToPlayBtn">
+                    <span class="nav-icon" aria-hidden="true">❓</span>
+                    <span>How to Play</span>
+                </a>
+                <a href="#" id="aboutBtn">
+                    <span class="nav-icon" aria-hidden="true">ℹ️</span>
+                    <span>About</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>Reaction Timer Game</h1>
+        <p class="subtitle">Test your reflexes and improve your reaction time</p>
+    </header>
+
+
+
+
+
+    <main class="container">
+        <div class="difficulty-selector">
+            <button class="difficulty-btn active" data-difficulty="easy" aria-label="Easy difficulty">
+                <span aria-hidden="true">😊</span> Easy
+            </button>
+            <button class="difficulty-btn" data-difficulty="medium" aria-label="Medium difficulty">
+                <span aria-hidden="true">😐</span> Medium
+            </button>
+            <button class="difficulty-btn" data-difficulty="hard" aria-label="Hard difficulty">
+                <span aria-hidden="true">😰</span> Hard
+            </button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="reactionTime">--</div>
+                <div class="stat-label">Current Time (ms)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="bestTime">--</div>
+                <div class="stat-label">Best Time (ms)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="attempts">0</div>
+                <div class="stat-label">Attempts</div>
+            </div>
+        </div>
+        
+        <div class="game-area" id="gameArea" aria-live="polite">
+            <div class="target" id="target" role="button" tabindex="0">Click when ready</div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-start" id="startBtn">
+                <span aria-hidden="true">▶️</span> Start Game
+            </button>
+            <button class="btn btn-reset" id="resetBtn" disabled>
+                <span aria-hidden="true">🔄</span> Reset
+            </button>
+        </div>
+        
+        <section class="instructions" aria-labelledby="instructions-heading">
+            <h3 id="instructions-heading"><span aria-hidden="true">📝</span> Quick Guide</h3>
+            <ol>
+                <li>Click "Start Game" to begin</li>
+                <li>Wait for the target to turn <span style="color: var(--success-color); font-weight: bold;">GREEN</span></li>
+                <li>Click the target as quickly as possible</li>
+                <li>Try to beat your best time!</li>
+            </ol>
+            <p><strong><span aria-hidden="true">💡</span> Tip:</strong> Higher difficulties have shorter wait times!</p>
+        </section>
+    </main>
+
+
+
+
+    
+    <!-- Result Modal -->
+    <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeResultModal" aria-label="Close modal">×</button>
+            <h2 id="resultModalTitle">Your Reaction Time</h2>
+            <p style="font-size: 2rem; font-weight: bold; color: var(--accent-color); margin: 1rem 0;" id="finalTime">-- ms</p>
+            <p id="feedbackText" style="font-size: 1rem;"></p>
+            <button class="btn btn-start" id="playAgainBtn" style="margin-top: 1rem;">
+                <span aria-hidden="true">🔄</span> Play Again
+            </button>
+        </div>
+    </div>
+
+
+
+
+    
+    <!-- How to Play Modal -->
+    <div class="modal info-modal" id="howToPlayModal" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeHowToPlayModal" aria-label="Close modal">×</button>
+            <h2 id="howToPlayTitle"><span aria-hidden="true">❓</span> How to Play</h2>
+            <ol class="simple-rules">
+                <li>Click "Start Game" to begin</li>
+                <li>Wait for the circle to turn green</li>
+                <li>Click it as fast as you can</li>
+                <li>Try to beat your best time</li>
+            </ol>
+            <button class="btn" id="gotItBtn">
+                <span aria-hidden="true">👍</span> Got it!
+            </button>
+        </div>
+    </div>
+
+
+
+
+    
+    <!-- About Modal -->
+    <div class="modal info-modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAboutModal" aria-label="Close modal">×</button>
+            <h2 id="aboutModalTitle"><span aria-hidden="true">ℹ️</span> About Game</h2>
+            <ol class="simple-rules">
+                <li>Tests your reaction speed</li>
+                <li>Three difficulty levels</li>
+                <li>Tracks your best time</li>
+                <li>Improves with practice</li>
+            </ol>
+            <button class="btn" id="closeAboutBtn">
+                <span aria-hidden="true">👌</span> Close
+            </button>
+        </div>
+    </div>
+
+
+
+
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="../index.html" id="footerHomeBtn">
+                    <span aria-hidden="true">🏠</span> Home
+                </a>
+                <a href="#" id="footerHowToPlayBtn">
+                    <span aria-hidden="true">❓</span> How to Play
+                </a>
+                <a href="#" id="footerAboutBtn">
+                    <span aria-hidden="true">ℹ️</span> About
+                </a>
+            </div>
+            <p class="copyright">Created with ❤️ by <a href="https://inkflowlife.com" target="_blank">inkflowlife</a></p>
+            <p class="copyright">© <span id="currentYear"></span> Reaction Timer Game | Test your reflexes and have fun!</p>
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        // Game elements
+        const gameArea = document.getElementById('gameArea');
+        const target = document.getElementById('target');
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const reactionTimeDisplay = document.getElementById('reactionTime');
+        const bestTimeDisplay = document.getElementById('bestTime');
+        const attemptsDisplay = document.getElementById('attempts');
+        
+        // Modals
+        const resultModal = document.getElementById('resultModal');
+        const finalTimeDisplay = document.getElementById('finalTime');
+        const feedbackText = document.getElementById('feedbackText');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const closeResultModal = document.getElementById('closeResultModal');
+        
+        const howToPlayModal = document.getElementById('howToPlayModal');
+        const closeHowToPlayModal = document.getElementById('closeHowToPlayModal');
+        const gotItBtn = document.getElementById('gotItBtn');
+        const howToPlayBtn = document.getElementById('howToPlayBtn');
+        
+        const aboutModal = document.getElementById('aboutModal');
+        const closeAboutModal = document.getElementById('closeAboutModal');
+        const closeAboutBtn = document.getElementById('closeAboutBtn');
+        const aboutBtn = document.getElementById('aboutBtn');
+        
+        const homeBtn = document.getElementById('homeBtn');
+        
+        // Footer links
+        const footerHomeBtn = document.getElementById('footerHomeBtn');
+        const footerHowToPlayBtn = document.getElementById('footerHowToPlayBtn');
+        const footerAboutBtn = document.getElementById('footerAboutBtn');
+        
+        // Difficulty selection
+        const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+        
+        // Game state
+        let gameActive = false;
+        let startTime = 0;
+        let reactionTime = 0;
+        let bestTime = Infinity;
+        let attempts = 0;
+        let timeoutId = null;
+        let delay = 2000; // Default delay for easy mode
+        let difficulty = "easy";
+        
+        // Difficulty settings
+        const difficultySettings = {
+            easy: { 
+                minDelay: 1500, 
+                maxDelay: 3000, 
+                speedRating: "Slow",
+                emoji: "😊"
+            },
+            medium: { 
+                minDelay: 800, 
+                maxDelay: 2000, 
+                speedRating: "Medium",
+                emoji: "😐"
+            },
+            hard: { 
+                minDelay: 300, 
+                maxDelay: 1500, 
+                speedRating: "Fast",
+                emoji: "😰"
+            }
+        };
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Initialize the game
+        function initGame() {
+            target.textContent = "Click when ready";
+            target.style.backgroundColor = "var(--accent-color)";
+            target.style.cursor = "pointer";
+            gameActive = false;
+            startBtn.disabled = false;
+            resetBtn.disabled = true;
+            target.classList.remove('active');
+            target.classList.remove('too-early');
+            gameArea.classList.remove('waiting', 'active');
+            target.setAttribute('aria-label', 'Click when ready to start');
+        }
+        
+        // Start the game
+        function startGame() {
+            gameActive = true;
+            startBtn.disabled = true;
+            resetBtn.disabled = false;
+            target.textContent = "Wait for green...";
+            target.style.backgroundColor = "var(--accent-color)";
+            target.style.cursor = "default";
+            target.classList.remove('active');
+            target.classList.remove('too-early');
+            gameArea.classList.add('waiting');
+            gameArea.classList.remove('active');
+            target.setAttribute('aria-label', 'Wait for target to turn green');
+            
+            // Set random delay based on difficulty
+            const settings = difficultySettings[difficulty];
+            delay = Math.random() * (settings.maxDelay - settings.minDelay) + settings.minDelay;
+            
+            // Set timeout for when the target will turn green
+            timeoutId = setTimeout(() => {
+                if (gameActive) {
+                    target.textContent = "CLICK NOW!";
+                    target.style.backgroundColor = "var(--success-color)";
+                    target.classList.add('active');
+                    gameArea.classList.remove('waiting');
+                    gameArea.classList.add('active');
+                    startTime = Date.now();
+                    target.setAttribute('aria-label', 'Click now! Target is green');
+                    
+                    // Announce for screen readers
+                    announceForScreenReaders("Target is now green. Click now!");
+                }
+            }, delay);
+        }
+        
+        // Handle target click
+        function handleTargetClick() {
+            if (!gameActive) return;
+            
+            if (!target.classList.contains('active')) {
+                // Clicked too early
+                clearTimeout(timeoutId);
+                target.classList.add('too-early');
+                target.textContent = "Too early!";
+                announceForScreenReaders("Too early! You clicked before the target turned green.");
+                showResult(0, true);
+                return;
+            }
+            
+            // Calculate reaction time
+            reactionTime = Date.now() - startTime;
+            attempts++;
+            
+            // Update best time
+            if (reactionTime < bestTime) {
+                bestTime = reactionTime;
+                bestTimeDisplay.textContent = bestTime;
+                announceForScreenReaders(`New best time: ${bestTime} milliseconds`);
+            }
+            
+            // Update displays
+            reactionTimeDisplay.textContent = reactionTime;
+            attemptsDisplay.textContent = attempts;
+            
+            // Show visual feedback
+            showReactionTime(reactionTime);
+            
+            // Show result modal
+            showResult(reactionTime);
+        }
+        
+        // Show reaction time on screen
+        function showReactionTime(time) {
+            const display = document.createElement('div');
+            display.className = 'reaction-time-display';
+            display.textContent = `${time} ms`;
+            display.setAttribute('aria-hidden', 'true');
+            display.style.left = `${Math.random() * 70 + 15}%`;
+            display.style.top = `${Math.random() * 70 + 15}%`;
+            gameArea.appendChild(display);
+            
+            // Remove after animation
+            setTimeout(() => {
+                display.remove();
+            }, 1000);
+        }
+        
+        // Show result modal
+        function showResult(time, tooEarly = false) {
+            clearTimeout(timeoutId);
+            gameActive = false;
+            target.classList.remove('active');
+            gameArea.classList.remove('waiting', 'active');
+            
+            if (tooEarly) {
+                finalTimeDisplay.textContent = "Too early!";
+                feedbackText.textContent = "You clicked before the target turned green! Wait for the color change next time.";
+                announceForScreenReaders("Too early! You clicked before the target turned green.");
+            } else {
+                finalTimeDisplay.textContent = `${time} ms`;
+                
+                // Provide feedback based on reaction time
+                if (time < 200) {
+                    feedbackText.textContent = "⚡ Incredible reflexes! Are you a robot?";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Incredible reflexes! Are you a robot?`);
+                } else if (time < 250) {
+                    feedbackText.textContent = "🔥 Excellent reaction time! Professional level!";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Excellent reaction time! Professional level!`);
+                } else if (time < 300) {
+                    feedbackText.textContent = "👍 Great reaction time! Better than average!";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Great reaction time! Better than average!`);
+                } else if (time < 350) {
+                    feedbackText.textContent = "👌 Good reaction time! Keep practicing!";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Good reaction time! Keep practicing!`);
+                } else if (time < 400) {
+                    feedbackText.textContent = "💪 Average reaction time. You can do better!";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Average reaction time. You can do better!`);
+                } else {
+                    feedbackText.textContent = "🏋️ Keep practicing to improve your reaction time!";
+                    announceForScreenReaders(`Reaction time: ${time} milliseconds. Keep practicing to improve your reaction time!`);
+                }
+            }
+            
+            resultModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+            
+            // Focus on the modal for keyboard users
+            setTimeout(() => {
+                playAgainBtn.focus();
+            }, 100);
+        }
+        
+        // Reset the game
+        function resetGame() {
+            clearTimeout(timeoutId);
+            initGame();
+            reactionTimeDisplay.textContent = "--";
+            announceForScreenReaders("Game has been reset");
+        }
+        
+        // Set difficulty level
+        function setDifficulty(level) {
+            difficulty = level;
+            const settings = difficultySettings[level];
+            
+            // Update active button
+            difficultyBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.difficulty === level) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            announceForScreenReaders(`Difficulty set to ${level}`);
+        }
+        
+        // Announce messages for screen readers
+        function announceForScreenReaders(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.className = 'sr-only';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+            
+            // Remove after a short delay
+            setTimeout(() => {
+                announcement.remove();
+            }, 1000);
+        }
+        
+        // Close modal helper function
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+            startBtn.focus(); // Return focus to a logical element
+        }
+        
+        // Event listeners for game controls
+        startBtn.addEventListener('click', startGame);
+        resetBtn.addEventListener('click', resetGame);
+        target.addEventListener('click', handleTargetClick);
+        
+        // Keyboard support for target
+        target.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleTargetClick();
+            }
+        });
+        
+        // Event listeners for result modal
+        playAgainBtn.addEventListener('click', () => {
+            closeModal(resultModal);
+            initGame();
+        });
+        
+        closeResultModal.addEventListener('click', () => {
+            closeModal(resultModal);
+        });
+        
+        // Event listeners for how to play modal
+        howToPlayBtn.addEventListener('click', () => {
+            howToPlayModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        if (footerHowToPlayBtn) {
+            footerHowToPlayBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                howToPlayModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        closeHowToPlayModal.addEventListener('click', () => {
+            closeModal(howToPlayModal);
+        });
+        
+        gotItBtn.addEventListener('click', () => {
+            closeModal(howToPlayModal);
+        });
+        
+        // Event listeners for about modal
+        aboutBtn.addEventListener('click', () => {
+            aboutModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        if (footerAboutBtn) {
+            footerAboutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                aboutModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+        
+        closeAboutModal.addEventListener('click', () => {
+            closeModal(aboutModal);
+        });
+        
+        closeAboutBtn.addEventListener('click', () => {
+            closeModal(aboutModal);
+        });
+        
+        // Event listeners for home/navigation
+        homeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        if (footerHomeBtn) {
+            footerHomeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        
+        // Difficulty selection
+        difficultyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setDifficulty(btn.dataset.difficulty);
+            });
+        });
+        
+        // Close modals when clicking outside content
+        window.addEventListener('click', (e) => {
+            if (e.target === howToPlayModal) {
+                closeModal(howToPlayModal);
+            }
+            if (e.target === aboutModal) {
+                closeModal(aboutModal);
+            }
+            if (e.target === resultModal) {
+                closeModal(resultModal);
+            }
+        });
+        
+        // Close modals with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (howToPlayModal.classList.contains('active')) {
+                    closeModal(howToPlayModal);
+                } else if (aboutModal.classList.contains('active')) {
+                    closeModal(aboutModal);
+                } else if (resultModal.classList.contains('active')) {
+                    closeModal(resultModal);
+                }
+            }
+        });
+        
+        // Initialize the game
+        initGame();
+    </script>
+
+
+
+
+</body>
+</html>

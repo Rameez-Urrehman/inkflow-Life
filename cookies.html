@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy - Inkflow Life</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --info-color: #17a2b8;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        main {
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+            line-height: 1.7;
+            background-color: #fefefe;
+            overflow-x: hidden;
+        }
+
+        main h1,
+        main h2,
+        main h3,
+        main h4,
+        main h5,
+        main h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .cookie-header {
+            background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cookie-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
+        }
+
+        .cookie-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cookie-header .lead {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .cookie-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .cookie-section:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .cookie-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(67, 97, 238, 0.2);
+            position: relative;
+        }
+
+        .cookie-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .cookie-section h3 {
+            color: var(--secondary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .cookie-section h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .info-box {
+            background-color: rgba(23, 162, 184, 0.1);
+            border-left: 4px solid var(--info-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .info-box:hover {
+            transform: translateX(5px);
+        }
+
+        .essential-box {
+            background-color: rgba(75, 181, 67, 0.1);
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .essential-box:hover {
+            transform: translateX(5px);
+        }
+
+        .update-date {
+            font-style: italic;
+            color: #7f8c8d;
+            text-align: right;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .cookie-table {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .cookie-table th,
+        .cookie-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .cookie-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+
+        .cookie-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .cookie-table tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .cookie-table td {
+            transition: var(--transition);
+        }
+
+        .cookie-table tr:hover td {
+            transform: scale(1.01);
+        }
+
+        main ul {
+            padding-left: 1.5rem;
+        }
+
+        main ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            list-style-type: none;
+        }
+
+        main ul li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Floating cookie animation */
+        .floating-cookie {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        /* Animation classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .cookie-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .cookie-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cookie-header {
+                padding: 4rem 0;
+            }
+
+            .cookie-header h1 {
+                font-size: 2rem;
+            }
+
+            .cookie-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .cookie-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .cookie-header {
+                padding: 3rem 0;
+            }
+
+            .cookie-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .cookie-section {
+                padding: 1rem;
+            }
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="side-wrapper">
+
+
+        <header class="header">
+
+
+
+            <a href="index.html">
+                <div class="header-content">
+                    <div class="background-animation"></div>
+                    <div class="content-wrapper">
+                        <i class="fas fa-feather"></i>
+                        <span class="typing-container">
+                            <span class="typing-text">inkflowlife</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- first-nav -->
+            <div class="daraz-navbar">
+
+                <div class="top-nav">
+                    <div class="container">
+
+                        <div class="top-nav-left">
+
+                            <!-- Main Navigation Items -->
+                            <a href="./index.html" id="content"><i class="fas fa-home"></i>
+                                Home
+                            </a>
+
+
+                            <a href="./Quran.html" id="content"><i class="fas fa-quran"></i>Quran Pak
+                            </a>
+
+                            <a href="stories.html" id="content"><i class="fas fa-book-reader"></i> Islamic Stories</a>
+                            <a href="services.html" id="content"><i class="fas fa-concierge-bell"></i> Services</a>
+                            <a href="./category.html" id="content"><i class="fas fa-th-large"></i> Categories </a>
+                            <a href="blog.html" id="content"><i class="fas fa-blog"></i> Blog </a>
+                        </div>
+
+                        <div class="top-nav-right">
+                            <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                            <a href="signin.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="support.html"><i class="fas fa-headset"></i> Help</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- navbar for mobile -->
+            <div class="buttons d-none">
+                <div class="btns">
+                    <ul class="inner-buttons">
+                        <!-- Home Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="index.html">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+
+                        <!-- About Dropdown -->
+                        <li class="outer-buttons first ">
+                            <a href="stories.html">
+                                <i class="fas fa-book-reader"></i>
+                                <span>Stories</span>
+                            </a>
+
+                        </li>
+
+                        <!-- Services Dropdown -->
+                        <li class="outer-buttons first has-dropdown">
+                            <a href="#">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>More</span>
+                            </a>
+                            <ul class="dropdown-menus">
+                                <li><a href="./Quran.html"><i class="fas fa-quran"></i><span>Quran Pak</span></a></li>
+
+                                <li><a href="./blog.html"><i class="fas fa-blog"></i><span>Blog</span></a></li>
+
+                                <li>
+                                    <a href="services.html">
+                                        <i class="fas fa-concierge-bell"></i><span>Services</span>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="./category.html">
+                                        <i class="fas fa-th-large"></i><span> Categories</span>
+                                    </a>
+                                </li>
+
+                                <li><a href="./support.html"><i class="fas fa-headset"></i> <span>Help</span></a></li>
+                        </li>
+                    </ul>
+                    </li>
+
+                    <!-- Gallery Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signup.html">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </li>
+
+                    <!-- Contact Dropdown -->
+                    <li class="outer-buttons first ">
+                        <a href="signin.html">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Sign In</span>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="search">
+
+                <!-- Search button -->
+                <button class="search-btn" id="searchBtn"></button>
+
+                <!-- Search container -->
+                <div class="search-container" id="searchContainer">
+                    <input type="text" placeholder="Search...">
+                </div>
+
+            </div>
+
+
+        </header><!-- /.header -->
+
+        <main class="main">
+            <!-- Floating cookies decoration -->
+            <div class="floating-cookie" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="floating-cookie" style="top: 30%; right: 15%; animation-delay: 1s; width: 30px; height: 30px;">
+            </div>
+            <div class="floating-cookie" style="top: 70%; left: 15%; animation-delay: 2s; width: 25px; height: 25px;">
+            </div>
+            <div class="floating-cookie" style="bottom: 20%; right: 10%; animation-delay: 3s;"></div>
+
+            <div class="cookie-header text-center">
+                <div class="container">
+                    <h1 class="animate__animated animate__fadeInDown"><i class="fas fa-cookie-bite"></i> Cookie Policy
+                    </h1>
+                    <p class="lead animate__animated animate__fadeIn animate__delay-1s">Last Updated: June 10, 2024</p>
+                </div>
+            </div>
+
+            <div class="container cookie-container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="cookie-section animate-on-scroll">
+                            <p>This Cookie Policy explains how <strong>Inkflow Life</strong> ("we," "us," or "our") uses
+                                cookies and similar tracking technologies when you visit our website <a
+                                    href="https://inkflowlife.com">inkflowlife.com</a> (the "Site").</p>
+
+                            <div class="info-box animate-on-scroll">
+                                <p><i class="fas fa-info-circle"></i> <strong>What Are Cookies?</strong> Cookies are
+                                    small text files stored on your device when you visit websites. They help the site
+                                    remember information about your visit, which can make it easier to visit again and
+                                    make the site more useful.</p>
+                            </div>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-cookie"></i> Types of Cookies We Use</h2>
+
+                            <div class="essential-box animate-on-scroll">
+                                <h3><i class="fas fa-check-circle"></i> Essential Cookies</h3>
+                                <p>These cookies are necessary for the website to function and cannot be switched off.
+                                    They are usually set in response to actions made by you (such as logging in or
+                                    filling forms).</p>
+                            </div>
+
+                            <h3 class="animate-on-scroll"><i class="fas fa-chart-line"></i> Performance Cookies</h3>
+                            <p class="animate-on-scroll">These cookies allow us to count visits and traffic sources so
+                                we can measure and improve site performance.</p>
+
+                            <h3 class="animate-on-scroll"><i class="fas fa-adjust"></i> Functional Cookies</h3>
+                            <p class="animate-on-scroll">These cookies enable enhanced functionality and
+                                personalization, such as remembering your preferences.</p>
+
+                            <h3 class="animate-on-scroll"><i class="fas fa-bullseye"></i> Targeting Cookies</h3>
+                            <p class="animate-on-scroll">These cookies may be set through our site by advertising
+                                partners to build a profile of your interests.</p>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-list"></i> Detailed Cookie List</h2>
+                            <div class="table-responsive animate-on-scroll">
+                                <table class="cookie-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Cookie Name</th>
+                                            <th>Purpose</th>
+                                            <th>Duration</th>
+                                            <th>Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>session_id</td>
+                                            <td>Maintains user session state</td>
+                                            <td>Session</td>
+                                            <td>Essential</td>
+                                        </tr>
+                                        <tr>
+                                            <td>consent_preferences</td>
+                                            <td>Stores your cookie consent choices</td>
+                                            <td>1 year</td>
+                                            <td>Essential</td>
+                                        </tr>
+                                        <tr>
+                                            <td>_ga</td>
+                                            <td>Google Analytics - distinguishes users</td>
+                                            <td>2 years</td>
+                                            <td>Performance</td>
+                                        </tr>
+                                        <tr>
+                                            <td>_gid</td>
+                                            <td>Google Analytics - distinguishes users</td>
+                                            <td>24 hours</td>
+                                            <td>Performance</td>
+                                        </tr>
+                                        <tr>
+                                            <td>lang_pref</td>
+                                            <td>Remembers language preference</td>
+                                            <td>1 year</td>
+                                            <td>Functional</td>
+                                        </tr>
+                                        <tr>
+                                            <td>NID</td>
+                                            <td>Google Ads preferences</td>
+                                            <td>6 months</td>
+                                            <td>Targeting</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-sliders-h"></i> Managing Cookies</h2>
+                            <p class="animate-on-scroll">You can control and/or delete cookies as you wish:</p>
+                            <ul class="animate-on-scroll">
+                                <li><i class="fas fa-desktop"></i> <strong>Browser Settings:</strong> Most browsers
+                                    allow you to refuse or accept cookies. Consult your browser's help menu for
+                                    instructions.</li>
+                                <li><i class="fas fa-mobile-alt"></i> <strong>Mobile Devices:</strong> Your mobile
+                                    device may have settings to control cookies in its browser.</li>
+                                <li><i class="fas fa-trash-alt"></i> <strong>Deletion:</strong> You can delete all
+                                    cookies already on your device.</li>
+                            </ul>
+
+                            <div class="info-box animate-on-scroll">
+                                <p><i class="fas fa-exclamation-triangle"></i> <strong>Note:</strong> Disabling
+                                    essential cookies may affect how our Site functions. Some features may become
+                                    unavailable.</p>
+                            </div>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-shield-alt"></i> Third-Party Cookies</h2>
+                            <p class="animate-on-scroll">We may use services that set cookies on our behalf, including:
+                            </p>
+                            <ul class="animate-on-scroll">
+                                <li><i class="fab fa-google"></i> <strong>Google Analytics:</strong> For understanding
+                                    how visitors use our Site</li>
+                                <li><i class="fas fa-ad"></i> <strong>Advertising Networks:</strong> To deliver relevant
+                                    ads</li>
+                                <li><i class="fas fa-video"></i> <strong>Embedded Content:</strong> From platforms like
+                                    YouTube</li>
+                            </ul>
+                            <p class="animate-on-scroll">These third parties have their own privacy policies.</p>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-sync-alt"></i> Changes to This Policy</h2>
+                            <p class="animate-on-scroll">We may update this Cookie Policy from time to time. We will:
+                            </p>
+                            <ul class="animate-on-scroll">
+                                <li><i class="fas fa-bell"></i> Post the updated policy on this page</li>
+                                <li><i class="fas fa-calendar-alt"></i> Update the "Last Updated" date</li>
+                                <li><i class="fas fa-envelope"></i> Notify users of significant changes when required
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="cookie-section animate-on-scroll">
+                            <h2><i class="fas fa-question-circle"></i> Contact Us</h2>
+                            <p class="animate-on-scroll">For questions about this Cookie Policy:</p>
+                            <ul class="animate-on-scroll">
+                                <li><i class="fas fa-envelope"></i> Email:rameez@inkflowlife.com</li>
+                                <li><i class="fas fa-map-marker-alt"></i> Mail:123 Knowledge Street, Suite 456
+                                    Islamabad, Pakistan 44000</li>
+                            </ul>
+                        </div>
+
+                        <div class="update-date animate-on-scroll">
+                            <p>This Cookie Policy was last updated on June 10, 2024.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating action button for cookie settings -->
+            <div class="cookie-fab animate__animated animate__fadeInUp animate__delay-2s" id="cookie-settings-btn">
+                <i class="fas fa-cookie-bite fa-lg"></i>
+            </div>
+
+            <!-- Back to top button -->
+            <a href="#" class="back-to-top" id="back-to-top">
+                <i class="fas fa-arrow-up"></i>
+            </a>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <!-- Main Footer Content -->
+                <div class="footer-main">
+                    <!-- About Section -->
+                    <div class="footer-about">
+                        <div class="footer-logo">
+                            <i class="fas fa-feather"></i>
+                            <span>inkflowlife</span>
+                        </div>
+                        <p class="footer-about-text">
+                            Your premier destination for insightful content on technology, health, finance, and
+                            lifestyle.
+                            We strive to deliver quality information to enrich your daily life.
+                        </p>
+                        <div class="footer-social">
+                            <a href="social.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="social.html" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Footer Links Columns -->
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4 class="footer-title">Quick Links</h4>
+                            <ul>
+                                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                                <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+                                <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                                <li><a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                                <li><a href="contect.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Categories</h4>
+                            <ul>
+                                <li>
+                                    <a href="technology.html"><i class="fas fa-laptop-code"></i> Technology</a>
+                                </li>
+
+                                <li>
+                                    <a href="Health & Wellness.html"><i class="fas fa-heartbeat"></i>
+                                        Health & Wellness
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Finance & Investing.html"><i class="fas fa-chart-line"></i>
+                                        Finance & Investing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Digital Marketing .html"><i class="fas fa-bullhorn"></i>
+                                        Digital Marketing
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a href="Lifestyle & Travel.html"><i class="fas fa-globe"></i>
+                                        Lifestyle & Travel
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4 class="footer-title">Legal</h4>
+                            <ul>
+                                <li>
+                                    <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a>
+                                </li>
+                                <li><a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of
+                                        Service</a></li>
+                                <li><a href="disclaimer.html"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+                                </li>
+                                <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        &copy; <span id="year"></span> inkflowlife. All rights reserved.
+                    </div>
+                    <div class="footer-legal-links">
+                        <a href="privacy.html"><i class="fas fa-user-shield"></i> Privacy Policy</a> |
+                        <a href="terms-service.html"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+        <!-- Back to Top Button -->
+        <a href="#" class="fabs">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <!-- <div id="cookie-consent-banner" class="alert alert-dark alert-dismissible fade show" role="alert">
+        <div class="d-flex align-items-center">
+            <div class="mr-3">
+                <i class="fas fa-cookie-bite fa-2x"></i>
+            </div>
+            <div>
+                <p class="mb-1">We use cookies to enhance your experience on our website. By continuing to browse, you
+                    agree to our use of cookies.</p>
+                <div class="d-flex mt-2">
+                    <button id="accept-cookies" class="btn btn-primary btn-sm mr-2">Accept All</button>
+                    <button id="reject-cookies" class="btn btn-outline-secondary btn-sm mr-2">Reject
+                        Non-Essential</button>
+                    <a href="cookie-policy.html" class="btn btn-link btn-sm">Learn More</a>
+                </div>
+            </div>
+            <button type="button" class="close ml-auto" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/animation.js"></script>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll animation for sections
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+
+                if (elementPosition < screenPosition) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Cookie consent banner
+        document.addEventListener('DOMContentLoaded', function () {
+            const consentBanner = document.getElementById('cookie-consent-banner');
+            const acceptBtn = document.getElementById('accept-cookies');
+            const rejectBtn = document.getElementById('reject-cookies');
+            const cookieSettingsBtn = document.getElementById('cookie-settings-btn');
+
+            // Show banner after delay if consent not given
+            setTimeout(() => {
+                if (!localStorage.getItem('cookie_consent')) {
+                    consentBanner.classList.add('show');
+                }
+            }, 1000);
+
+            // Cookie settings button click
+            cookieSettingsBtn.addEventListener('click', function () {
+                consentBanner.classList.add('show');
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+
+            acceptBtn.addEventListener('click', function () {
+                localStorage.setItem('cookie_consent', 'all');
+                consentBanner.classList.remove('show');
+                // Here you would typically load all cookies
+            });
+
+            rejectBtn.addEventListener('click', function () {
+                localStorage.setItem('cookie_consent', 'essential');
+                consentBanner.classList.remove('show');
+                // Here you would typically only load essential cookies
+            });
+        });
+    </script>
+</body>
+
+</html>

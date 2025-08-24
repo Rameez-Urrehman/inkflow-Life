@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html class='dark' lang="en" itemscope itemtype="https://schema.org/WebApplication">
+
+<head>
+  <!-- Primary Meta Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- SEO Meta Tags -->
+  <title>Online File Merger | Combine PDFs & Images - Rameez Tech Tools</title>
+  <meta name="description"
+    content="Merge multiple PDFs and images into a single ZIP file with our free online tool. Combine documents and photos quickly without quality loss.">
+  <meta name="keywords"
+    content="file merger, merge PDFs, combine images, ZIP files, document merger, online file combiner">
+  <meta name="author" content="Rameez Tech">
+  <link rel="canonical" href="https://yourdomain.com/file-merger" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/file-merger">
+  <meta property="og:title" content="Online File Merger | Combine PDFs & Images - Rameez Tech Tools">
+  <meta property="og:description"
+    content="Merge multiple PDFs and images into a single ZIP file with our free online tool.">
+  <meta property="og:image" content="https://yourdomain.com/images/file-merger-preview.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yourdomain.com/file-merger">
+  <meta name="twitter:title" content="Online File Merger | Combine PDFs & Images - Rameez Tech Tools">
+  <meta name="twitter:description"
+    content="Merge multiple PDFs and images into a single ZIP file with our free online tool.">
+  <meta name="twitter:image" content="https://yourdomain.com/images/file-merger-preview.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "File Merger Tool",
+    "url": "https://yourdomain.com/file-merger",
+    "description": "Free online tool for merging multiple files into a single ZIP archive.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Rameez Tech Tools"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.3s ease-in-out',
+            'slide-down': 'slideDown 0.3s ease-out',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideDown: {
+              '0%': { transform: 'translateY(-10px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- JSZip and FileSaver -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+
+<body class='bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col'>
+
+  <!-- Enhanced Navigation -->
+  <nav class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg" aria-label="Main navigation" itemscope
+    itemtype="https://schema.org/SiteNavigationElement">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <!-- Logo and Desktop Menu -->
+        <div class="flex items-center">
+          <a href="index.html" class="text-white text-xl font-bold hover:text-blue-200 transition-colors duration-200"
+            itemprop="url">
+            <i class="fas fa-tools mr-2"></i>
+            <span itemprop="name">Rameez Tech Tools</span>
+          </a>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:block ml-10">
+            <div class="flex space-x-4">
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+                itemprop="url">
+                <i class="fas fa-tachometer-alt mr-1"></i>
+                <span itemprop="name">Dashboard</span>
+              </a>
+
+              <a href="../Tools.html"
+                class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+                itemprop="url">
+                <i class="fas fa-exchange-alt mr-1"></i>
+                <span itemprop="name">Converters</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Items -->
+        <div class="flex items-center space-x-4">
+          <!-- Search Button (Mobile) -->
+          <button id="mobileSearchBtn"
+            class="md:hidden text-white p-1 rounded-md hover:bg-blue-700 transition-colors duration-200">
+            <i class="fas fa-search"></i>
+          </button>
+
+          <!-- Search Bar (Desktop) -->
+          <div class="hidden md:block relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-search text-blue-200"></i>
+            </div>
+            <input type="text"
+              class="block w-full pl-10 pr-3 py-2 border border-transparent rounded-md leading-5 bg-blue-500/30 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent sm:text-sm transition-all duration-200"
+              placeholder="Search tools..." aria-label="Search">
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()"
+            class="text-sm bg-white dark:bg-gray-800 dark:text-white text-gray-800 border rounded px-3 py-1 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
+            aria-label="Toggle dark mode">
+            <span class="dark:hidden"><i class="fas fa-moon mr-1"></i>Dark</span>
+            <span class="hidden dark:inline"><i class="fas fa-sun mr-1"></i>Light</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden flex items-center">
+            <button id="mobileMenuBtn"
+              class="text-white hover:bg-blue-700 p-1 rounded-md transition-colors duration-200" aria-label="Open menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-blue-700/90 backdrop-blur-sm animate-slide-down">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="index.html"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200">
+          <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200">
+          <i class="fas fa-file-archive mr-2"></i>File Merger
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200">
+          <i class="fas fa-file-alt mr-2"></i>Document Tools
+        </a>
+        <a href="#"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-blue-600 transition-colors duration-200">
+          <i class="fas fa-exchange-alt mr-2"></i>Converters
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div id="mobileSearch" class="hidden md:hidden bg-blue-700/90 backdrop-blur-sm p-4 animate-slide-down">
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fas fa-search text-blue-200"></i>
+        </div>
+        <input type="text"
+          class="block w-full pl-10 pr-3 py-2 border border-transparent rounded-md leading-5 bg-blue-500/30 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent sm:text-sm"
+          placeholder="Search tools..." aria-label="Search">
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-grow p-6 max-w-4xl mx-auto w-full">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-6">
+      <h1 class="text-2xl font-bold mb-2" itemprop="name">
+        <i class="fas fa-file-archive text-blue-500 mr-2"></i>File Merger Tool
+      </h1>
+      <p class="mb-6 text-gray-600 dark:text-gray-300" itemprop="description">
+        Combine multiple PDFs and images into a single ZIP file. Perfect for organizing documents, photos, and project
+        files.
+      </p>
+
+      <div class="space-y-6">
+        <!-- File Drop Zone -->
+        <div id="dropZone"
+          class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 transition-colors duration-200">
+          <div class="flex flex-col items-center justify-center">
+            <i class="fas fa-cloud-upload-alt text-gray-400 text-4xl mb-2"></i>
+            <p class="font-medium">Drag & drop files here or</p>
+            <button id="fileSelectBtn"
+              class="mt-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200">
+              <i class="fas fa-folder-open mr-2"></i>Select Files
+            </button>
+            <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.webp" class="hidden" />
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+            <i class="fas fa-info-circle mr-1"></i>Supports PDF, JPG, PNG, GIF, and WebP files (Max 50MB each)
+          </p>
+        </div>
+
+        <!-- Selected Files List -->
+        <div id="fileList" class="hidden">
+          <h3 class="font-semibold mb-2">
+            <i class="fas fa-file-alt mr-2"></i>Selected Files:
+          </h3>
+          <div id="fileListItems" class="space-y-2 max-h-60 overflow-y-auto p-2 border rounded dark:bg-gray-700"></div>
+          <div class="flex justify-between items-center mt-2">
+            <span id="fileCount" class="text-sm text-gray-500 dark:text-gray-400">
+              <i class="fas fa-file mr-1"></i>0 files selected
+            </span>
+            <button onclick="clearFiles()" class="text-sm text-red-600 dark:text-red-400 hover:underline">
+              <i class="fas fa-trash-alt mr-1"></i>Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Merge Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="zipName" class="block mb-2 font-semibold">
+              <i class="fas fa-file-zipper mr-2"></i>ZIP File Name:
+            </label>
+            <input type="text" id="zipName" placeholder="merged-files"
+              class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600" />
+          </div>
+          <div>
+            <label for="sortOption" class="block mb-2 font-semibold">
+              <i class="fas fa-sort mr-2"></i>Sort Files By:
+            </label>
+            <select id="sortOption" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600">
+              <option value="name-asc"><i class="fas fa-sort-alpha-down mr-2"></i>Name (A-Z)</option>
+              <option value="name-desc"><i class="fas fa-sort-alpha-up mr-2"></i>Name (Z-A)</option>
+              <option value="size-asc"><i class="fas fa-sort-amount-down mr-2"></i>Size (Small to Large)</option>
+              <option value="size-desc"><i class="fas fa-sort-amount-up mr-2"></i>Size (Large to Small)</option>
+              <option value="type"><i class="fas fa-file-code mr-2"></i>File Type</option>
+              <option value="custom"><i class="fas fa-arrows-up-down mr-2"></i>Custom Order (Drag to reorder)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button onclick="mergeFiles()" id="mergeBtn"
+            class="flex-grow bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center">
+            <i id="loadingSpinner" class="fas fa-spinner fa-spin hidden mr-3"></i>
+            <span id="btnText">
+              <i class="fas fa-file-archive mr-2"></i>Merge & Download ZIP
+            </span>
+          </button>
+          <button onclick="previewFiles()" id="previewBtn"
+            class="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 px-6 py-3 rounded-lg font-medium transition-colors duration-200">
+            <i class="fas fa-eye mr-2"></i>Preview Files
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Section -->
+    <div id="output" class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">
+          <i class="fas fa-file-export mr-2 text-blue-500"></i>Merge Results
+        </h2>
+        <button onclick="closeOutput()" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="outputContent" class="space-y-4"></div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <article class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 prose dark:prose-invert max-w-none">
+      <h2 class="text-xl font-bold mb-4">
+        <i class="fas fa-info-circle mr-2 text-blue-500"></i>About File Merging
+      </h2>
+      <p>Combining multiple files into a single ZIP archive is useful for many scenarios:</p>
+
+      <h3 class="font-semibold mt-4">
+        <i class="fas fa-list-check mr-2 text-blue-500"></i>Common Use Cases
+      </h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><i class="fas fa-folder-tree mr-2 text-blue-400"></i>Organizing project documents for sharing</li>
+        <li><i class="fas fa-file-pdf mr-2 text-red-400"></i>Combining multiple scans into one package</li>
+        <li><i class="fas fa-images mr-2 text-green-400"></i>Preparing image collections for clients</li>
+        <li><i class="fas fa-envelope mr-2 text-yellow-400"></i>Compressing files for email attachments</li>
+        <li><i class="fas fa-database mr-2 text-purple-400"></i>Creating backups of related documents</li>
+      </ul>
+
+      <h3 class="font-semibold mt-4">
+        <i class="fas fa-file-image mr-2 text-blue-500"></i>Supported File Types
+      </h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg flex items-center">
+          <span
+            class="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 px-2 py-1 rounded text-xs font-mono mr-2">PDF</span>
+          <i class="fas fa-file-pdf text-red-500 mr-2"></i>
+          <span>Portable Document Format</span>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg flex items-center">
+          <span
+            class="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 px-2 py-1 rounded text-xs font-mono mr-2">JPG</span>
+          <i class="fas fa-file-image text-green-500 mr-2"></i>
+          <span>JPEG Images</span>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg flex items-center">
+          <span
+            class="bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 px-2 py-1 rounded text-xs font-mono mr-2">PNG</span>
+          <i class="fas fa-file-image text-blue-400 mr-2"></i>
+          <span>Portable Network Graphics</span>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg flex items-center">
+          <span
+            class="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 px-2 py-1 rounded text-xs font-mono mr-2">GIF</span>
+          <i class="fas fa-file-image text-purple-400 mr-2"></i>
+          <span>Graphics Interchange Format</span>
+        </div>
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg flex items-center">
+          <span
+            class="bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 px-2 py-1 rounded text-xs font-mono mr-2">WebP</span>
+          <i class="fas fa-file-image text-yellow-500 mr-2"></i>
+          <span>Web Picture Format</span>
+        </div>
+      </div>
+
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+        <h3 class="font-semibold text-blue-800 dark:text-blue-200">
+          <i class="fas fa-shield-alt mr-2"></i>Privacy Assurance
+        </h3>
+        <p class="text-blue-700 dark:text-blue-300">
+          <i class="fas fa-lock mr-2"></i>All file processing happens in your browser. Your files are never
+          uploaded to any server - ensuring complete privacy and security.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+        <div>
+          <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <i class="fas fa-magic text-blue-400 mr-2"></i>
+            <span class="font-heading">Tech Tools</span>
+          </h3>
+          <p class="text-gray-400 text-sm">
+            <i class="fas fa-check-circle text-green-400 mr-1"></i>Professional online tools for productivity, design,
+            and
+            development. Free to use, no registration required.
+          </p>
+          <div class="flex space-x-4 mt-4">
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+              <i class="fab fa-twitter fa-lg"></i>
+            </a>
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors" aria-label="GitHub">
+              <i class="fab fa-github fa-lg"></i>
+            </a>
+            <a href="../social.html" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in fa-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-md font-semibold text-white mb-4">
+            <i class="fas fa-th-large text-blue-400 mr-2"></i>Categories
+          </h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-bolt text-yellow-400 mr-2"></i>Productivity Tools
+              </a>
+            </li>
+
+            <li>
+              <a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-image text-green-400 mr-2"></i>Image Tools
+              </a>
+            </li>
+
+            <li>
+              <a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-file-pdf text-red-400 mr-2"></i>PDF Tools
+              </a>
+            </li>
+
+            <li>
+              <a href="../Tools.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-font text-purple-400 mr-2"></i>Text Tools
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-md font-semibold text-white mb-4">
+            <i class="fas fa-envelope text-blue-400 mr-2"></i>Connect With Us
+          </h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="../contect.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-envelope text-blue-300 mr-2"></i>Contact Us
+              </a>
+            </li>
+
+            <li>
+              <a href="../aboutus.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-info-circle text-green-300 mr-2"></i>About Us
+              </a>
+            </li>
+
+            <li>
+              <a href="../support.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-headset text-yellow-300 mr-2"></i>Help
+              </a>
+            </li>
+
+            <li>
+              <a href="../services.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-concierge-bell text-purple-300 mr-2"></i>Services
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-md font-semibold text-white mb-4">
+            <i class="fas fa-balance-scale text-blue-400 mr-2"></i>Legal
+          </h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="../privacy.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-user-shield text-green-300 mr-2"></i>Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="../terms-service.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-file-contract text-blue-300 mr-2"></i>Terms of Service
+              </a>
+            </li>
+            <li>
+              <a href="./cookies.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-cookie-bite text-yellow-300 mr-2"></i>Cookie Policy
+              </a>
+            </li>
+            <li>
+              <a href="../disclaimer.html" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-exclamation-triangle text-red-300 mr-2"></i>Disclaimer
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8 text-center text-gray-500 text-sm">
+        <p>
+          <i class="far fa-copyright mr-1"></i> 2025 Rameez Tech Tools. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.addEventListener('DOMContentLoaded', function () {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+      const mobileSearch = document.getElementById('mobileSearch');
+
+      // Toggle mobile menu
+      mobileMenuBtn.addEventListener('click', function () {
+        mobileMenu.classList.toggle('hidden');
+        mobileSearch.classList.add('hidden'); // Ensure search is hidden when menu is toggled
+      });
+
+      // Toggle mobile search
+      mobileSearchBtn.addEventListener('click', function () {
+        mobileSearch.classList.toggle('hidden');
+        mobileMenu.classList.add('hidden'); // Ensure menu is hidden when search is toggled
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function (event) {
+        if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+          mobileMenu.classList.add('hidden');
+        }
+        if (!mobileSearch.contains(event.target) && !mobileSearchBtn.contains(event.target)) {
+          mobileSearch.classList.add('hidden');
+        }
+      });
+    });
+
+    // Global variables
+    let selectedFiles = [];
+
+    // Initialize event listeners
+    function initEventListeners() {
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      const fileSelectBtn = document.getElementById('fileSelectBtn');
+
+      // File input change handler
+      fileInput.addEventListener('change', handleFileSelect);
+
+      // Button to trigger file selection
+      fileSelectBtn.addEventListener('click', () => fileInput.click());
+
+      // Drag and drop handlers
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/10');
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/10');
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-blue-500', 'bg-blue-50', 'dark:bg-blue-900/10');
+
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          handleFileSelect({ target: fileInput });
+        }
+      });
+
+      // Sort option change handler
+      document.getElementById('sortOption').addEventListener('change', sortFiles);
+    }
+
+    // Handle file selection
+    function handleFileSelect(event) {
+      const files = Array.from(event.target.files);
+
+      // Check file types and sizes
+      const validFiles = files.filter(file => {
+        const validTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        const isValidType = validTypes.some(type => file.type.includes(type));
+        const isValidSize = file.size <= 50 * 1024 * 1024; // 50MB
+
+        return isValidType && isValidSize;
+      });
+
+      // Add to selected files
+      selectedFiles = selectedFiles.concat(validFiles);
+
+      // Update UI
+      updateFileList();
+
+      // Show alert for any invalid files
+      if (validFiles.length < files.length) {
+        showAlert('Some files were skipped (invalid type or >50MB)', 'warning');
+      }
+    }
+
+    // Update the file list UI
+    function updateFileList() {
+      const fileList = document.getElementById('fileList');
+      const fileListItems = document.getElementById('fileListItems');
+      const fileCount = document.getElementById('fileCount');
+
+      if (selectedFiles.length === 0) {
+        fileList.classList.add('hidden');
+        return;
+      }
+
+      fileList.classList.remove('hidden');
+      fileListItems.innerHTML = '';
+
+      selectedFiles.forEach((file, index) => {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-600 rounded';
+
+        // Get appropriate icon based on file type
+        let fileIcon;
+        if (file.type.includes('pdf')) {
+          fileIcon = '<i class="fas fa-file-pdf text-red-500 mr-2"></i>';
+        } else if (file.type.includes('image')) {
+          fileIcon = '<i class="fas fa-file-image text-blue-400 mr-2"></i>';
+        } else {
+          fileIcon = '<i class="fas fa-file text-gray-400 mr-2"></i>';
+        }
+
+        fileItem.innerHTML = `
+          <div class="flex items-center truncate">
+            ${fileIcon}
+            <span class="truncate">${file.name}</span>
+            <span class="text-xs text-gray-500 dark:text-gray-300 ml-2">(${formatFileSize(file.size)})</span>
+          </div>
+          <button onclick="removeFile(${index})" class="text-red-500 hover:text-red-700 dark:hover:text-red-400">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        `;
+        fileListItems.appendChild(fileItem);
+      });
+
+      fileCount.textContent = `${selectedFiles.length} file${selectedFiles.length !== 1 ? 's' : ''} selected`;
+
+      // Enable/disable buttons based on file count
+      document.getElementById('mergeBtn').disabled = selectedFiles.length === 0;
+      document.getElementById('previewBtn').disabled = selectedFiles.length === 0;
+    }
+
+    // Remove a file from the list
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      updateFileList();
+    }
+
+    // Clear all files
+    function clearFiles() {
+      selectedFiles = [];
+      document.getElementById('fileInput').value = '';
+      updateFileList();
+    }
+
+    // Sort files based on selected option
+    function sortFiles() {
+      const sortOption = document.getElementById('sortOption').value;
+
+      switch (sortOption) {
+        case 'name-asc':
+          selectedFiles.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case 'name-desc':
+          selectedFiles.sort((a, b) => b.name.localeCompare(a.name));
+          break;
+        case 'size-asc':
+          selectedFiles.sort((a, b) => a.size - b.size);
+          break;
+        case 'size-desc':
+          selectedFiles.sort((a, b) => b.size - a.size);
+          break;
+        case 'type':
+          selectedFiles.sort((a, b) => a.type.localeCompare(b.type));
+          break;
+        // 'custom' option would require drag-and-drop reordering
+      }
+
+      updateFileList();
+    }
+
+    // Merge files into ZIP
+    async function mergeFiles() {
+      if (selectedFiles.length === 0) {
+        showAlert('Please select files to merge', 'error');
+        return;
+      }
+
+      const mergeBtn = document.getElementById('mergeBtn');
+      const btnText = document.getElementById('btnText');
+      const spinner = document.getElementById('loadingSpinner');
+
+      // Show loading state
+      mergeBtn.disabled = true;
+      btnText.innerHTML = '<i class="fas fa-cog mr-2"></i>Creating ZIP...';
+      spinner.classList.remove('hidden');
+
+      try {
+        const zip = new JSZip();
+        const zipName = document.getElementById('zipName').value || 'merged-files';
+
+        // Add files to ZIP
+        selectedFiles.forEach(file => {
+          zip.file(file.name, file);
+        });
+
+        // Generate ZIP
+        const content = await zip.generateAsync({ type: 'blob' });
+
+        // Download ZIP
+        saveAs(content, `${zipName}.zip`);
+
+        // Show success
+        showOutput('<i class="fas fa-check-circle text-green-500 mr-2"></i>Files merged successfully!', 'success');
+
+      } catch (error) {
+        console.error('Merge error:', error);
+        showAlert('<i class="fas fa-exclamation-triangle mr-2"></i>Error merging files: ' + error.message, 'error');
+      } finally {
+        // Reset button state
+        mergeBtn.disabled = false;
+        btnText.innerHTML = '<i class="fas fa-file-archive mr-2"></i>Merge & Download ZIP';
+        spinner.classList.add('hidden');
+      }
+    }
+
+    // Preview files (simplified - in a real app you might show thumbnails)
+    function previewFiles() {
+      if (selectedFiles.length === 0) {
+        showAlert('No files to preview', 'error');
+        return;
+      }
+
+      let previewContent = '<div class="space-y-4">';
+      previewContent += '<h3 class="font-semibold"><i class="fas fa-file-alt mr-2"></i>Files to be merged:</h3>';
+      previewContent += '<ul class="list-disc pl-5 space-y-2">';
+
+      selectedFiles.forEach(file => {
+        let fileIcon;
+        if (file.type.includes('pdf')) {
+          fileIcon = '<i class="fas fa-file-pdf text-red-500 mr-2"></i>';
+        } else if (file.type.includes('image')) {
+          fileIcon = '<i class="fas fa-file-image text-blue-400 mr-2"></i>';
+        } else {
+          fileIcon = '<i class="fas fa-file text-gray-400 mr-2"></i>';
+        }
+
+        previewContent += `<li>${fileIcon}${file.name} <span class="text-sm text-gray-500 dark:text-gray-400">(${formatFileSize(file.size)})</span></li>`;
+      });
+
+      previewContent += '</ul>';
+      previewContent += '<p class="text-sm text-gray-500 dark:text-gray-400"><i class="fas fa-ruler-combined mr-2"></i>Total size: ' +
+        formatFileSize(selectedFiles.reduce((sum, file) => sum + file.size, 0)) + '</p>';
+      previewContent += '</div>';
+
+      showOutput(previewContent);
+    }
+
+    // Show output panel
+    function showOutput(content, type = 'info') {
+      const output = document.getElementById('output');
+      const outputContent = document.getElementById('outputContent');
+
+      outputContent.innerHTML = content;
+      output.classList.remove('hidden');
+
+      // Scroll to output
+      output.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Close output panel
+    function closeOutput() {
+      document.getElementById('output').classList.add('hidden');
+    }
+
+    // Show alert message
+    function showAlert(message, type = 'info') {
+      const alert = document.createElement('div');
+      alert.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg text-white ${type === 'error' ? 'bg-red-600' :
+        type === 'success' ? 'bg-green-600' :
+          type === 'warning' ? 'bg-yellow-500' : 'bg-blue-600'
+        }`;
+      alert.innerHTML = message;
+      document.body.appendChild(alert);
+
+      setTimeout(() => {
+        alert.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => alert.remove(), 300);
+      }, 3000);
+    }
+
+    // Format file size
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Toggle dark mode
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // Initialize
+    window.onload = () => {
+      // Set theme
+      if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Initialize event listeners
+      initEventListeners();
+    };
+  </script>
+</body>
+
+</html>

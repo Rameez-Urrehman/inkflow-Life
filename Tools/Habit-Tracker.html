@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebApplication">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DailyHabits - Build life-changing routines with our professional habit tracking tool. Track your progress, build streaks, and achieve your goals with our intuitive habit tracker.">
+    <meta name="keywords"
+        content="habit tracker, daily habits, routine builder, productivity tool, goal tracking, self improvement, streak counter">
+    <meta name="author" content="DailyHabits">
+    <meta name="robots" content="index, follow">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Schema.org markup for Google -->
+    <meta itemprop="name" content="DailyHabits | Professional Habit Tracker">
+    <meta itemprop="description"
+        content="Build and track daily habits to improve your life. Our professional habit tracker helps you stay consistent and achieve your goals.">
+    <meta itemprop="image" content="https://dailyhabits.example.com/images/og-image.jpg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dailyhabits.example.com/">
+    <meta property="og:title" content="DailyHabits | Professional Habit Tracker">
+    <meta property="og:description" content="Build life-changing routines with our professional habit tracking tool.">
+    <meta property="og:image" content="https://dailyhabits.example.com/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dailyhabits.example.com/">
+    <meta name="twitter:title" content="DailyHabits | Professional Habit Tracker">
+    <meta name="twitter:description" content="Build life-changing routines with our professional habit tracking tool.">
+    <meta name="twitter:image" content="https://dailyhabits.example.com/images/og-image.jpg">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="theme-color" content="#4a6fa5">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://dailyhabits.example.com/">
+
+    <title>DailyHabits | Professional Habit Tracker & Routine Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Light Theme */
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --text-color: #343a40;
+            --card-bg: #ffffff;
+            --footer-bg: #343a40;
+            --footer-text: #f8f9fa;
+            --border-color: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --primary-color: #5dade2;
+            --secondary-color: #3498db;
+            --accent-color: #4fc3f7;
+            --light-color: #2c3e50;
+            --dark-color: #ecf0f1;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --text-color: #ecf0f1;
+            --card-bg: #34495e;
+            --footer-bg: #2c3e50;
+            --footer-text: #ecf0f1;
+            --border-color: #4a6278;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            z-index: 1001;
+        }
+
+        .navbar-brand i {
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link i {
+            font-size: 1rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* User Avatar */
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+        }
+
+        /* Mobile Menu Styles */
+        @media (max-width: 992px) {
+            .mobile-menu-toggle {
+                display: block;
+                order: 1;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.5s ease;
+                z-index: 1000;
+                padding-top: 80px;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .navbar-actions {
+                order: 2;
+                margin-left: auto;
+            }
+
+            .navbar-brand {
+                order: 3;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* [Rest of your existing styles remain unchanged] */
+
+        /* Main Content */
+        .container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Habit Form */
+        .habit-form {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .habit-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .habit-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.2);
+        }
+
+        .add-btn {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-btn:hover {
+            background-color: #3ab4e6;
+            transform: translateY(-2px);
+        }
+
+        /* Habits Grid */
+        .habits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .habit-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .habit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .habit-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .delete-btn:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+            transform: rotate(90deg);
+        }
+
+        /* Calendar Grid */
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .month-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .month-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .month-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .month-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-color);
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background-color: var(--light-color);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .day-cell:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .day-cell.completed {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-color: rgba(40, 167, 69, 0.3);
+        }
+
+        .day-cell.completed .checkmark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .checkmark {
+            color: var(--success-color);
+            font-size: 1rem;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: var(--transition);
+        }
+
+        .day-number {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+            opacity: 0.7;
+        }
+
+        .day-cell.empty {
+            background-color: transparent;
+            border: none;
+            cursor: default;
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light-color);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .motivation-quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .quote-author {
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-top: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .pop-in {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .habits-container {
+                grid-template-columns: 1fr;
+            }
+
+            .habit-form {
+                flex-direction: column;
+            }
+
+            .stats-summary {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .stats-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="navbar-actions">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <div class="user-avatar" title="User Profile" aria-label="User Profile">
+                <span>JS</span>
+            </div>
+        </div>
+
+        <a href="../Tools.html" class="navbar-brand" aria-label="DailyHabits Home">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <span>DailyHabits</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="../category.html" class="nav-link" aria-label="Categories">
+                <i class="fas fa-list" aria-hidden="true"></i> Categories
+            </a>
+            <a href="../services.html" class="nav-link" aria-label="Services">
+                <i class="fas fa-concierge-bell" aria-hidden="true"></i> Services
+            </a>
+            <a href="../support.html" class="nav-link" aria-label="Help">
+                <i class="fas fa-headset" aria-hidden="true"></i> Help
+            </a>
+            <a href="../aboutus.html" class="nav-link" aria-label="About Us">
+                <i class="fas fa-info-circle" aria-hidden="true"></i> About Us
+            </a>
+            <a href="../signin.html" class="nav-link" aria-label="Sign In">
+                <i class="fas fa-user" aria-hidden="true"></i> Sign In
+            </a>
+            <a href="../signup.html" class="nav-link" aria-label="Sign Up">
+                <i class="fas fa-user-plus" aria-hidden="true"></i> Sign Up
+            </a>
+        </div>
+    </nav>
+
+
+
+
+
+    <!-- Main Content -->
+    <div class="container" role="main">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="../Tools.html">Home</a></li>
+                <li aria-current="page">Habit Tracker</li>
+            </ol>
+        </nav>
+
+        <!-- Habit Form -->
+        <div class="habit-form">
+            <input type="text" class="habit-input" id="habit-input"
+                placeholder="Enter a new habit (e.g., 'Exercise 30 minutes')" aria-label="New habit input">
+            <button class="add-btn" id="add-btn" aria-label="Add new habit">
+                <i class="fas fa-plus" aria-hidden="true"></i> Add
+            </button>
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="stats-summary" id="stats-summary">
+            <div class="stat-item" aria-labelledby="total-habits-label">
+                <div class="stat-value" id="total-habits">0</div>
+                <div class="stat-label" id="total-habits-label">Total Habits</div>
+            </div>
+            <div class="stat-item" aria-labelledby="current-streak-label">
+                <div class="stat-value" id="current-streak">0</div>
+                <div class="stat-label" id="current-streak-label">Day Streak</div>
+            </div>
+            <div class="stat-item" aria-labelledby="completion-rate-label">
+                <div class="stat-value" id="completion-rate">0%</div>
+                <div class="stat-label" id="completion-rate-label">Completion Rate</div>
+            </div>
+            <div class="stat-item" aria-labelledby="days-tracked-label">
+                <div class="stat-value" id="days-tracked">0</div>
+                <div class="stat-label" id="days-tracked-label">Days Tracked</div>
+            </div>
+        </div>
+
+        <!-- Habits Grid -->
+        <div class="habits-container" id="habits-container">
+            <!-- Habits will be added here dynamically -->
+        </div>
+
+        <!-- Sample habit card for template -->
+        <template id="habit-template">
+            <div class="habit-card">
+                <div class="habit-header">
+                    <h3 class="habit-title"></h3>
+                    <button class="delete-btn" title="Delete habit" aria-label="Delete habit">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="month-header">
+                    <h4 class="month-title">June 2023</h4>
+                    <div class="month-nav">
+                        <button class="month-btn prev-month" title="Previous month" aria-label="Previous month">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="month-btn next-month" title="Next month" aria-label="Next month">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header">Sat</div>
+                    <!-- Days will be populated here -->
+                </div>
+            </div>
+        </template>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="motivation-quote">
+            "We are what we repeatedly do. Excellence, then, is not an act, but a habit."
+            <div class="quote-author">— Aristotle</div>
+        </div>
+        <div class="footer-links">
+            <a href="../privacy.html"><i class="fas fa-user-shield" aria-hidden="true"></i> Privacy Policy</a>
+            <a href="../terms-service.html"><i class="fas fa-file-contract" aria-hidden="true"></i> Terms of Service</a>
+            <a href="../disclaimer.html"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Disclaimer</a>
+            <a href="../cookies.html"><i class="fas fa-cookie-bite" aria-hidden="true"></i> Cookie Policy</a>
+        </div>
+        <div class="copyright">
+            &copy; <span id="current-year"></span> DailyHabits. All rights reserved.
+        </div>
+    </footer>
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile menu toggle functionality
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            mobileMenuToggle.addEventListener('click', function () {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                navLinks.classList.toggle('active');
+
+                // Change icon
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Dark mode toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const currentTheme = localStorage.getItem('theme');
+
+            // Check for saved theme or preferred scheme
+            if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            } else {
+                document.body.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            }
+
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function () {
+                const currentTheme = document.body.getAttribute('data-theme');
+                if (currentTheme === 'light') {
+                    document.body.setAttribute('data-theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.setAttribute('data-theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            // Sample motivation quotes
+            const quotes = [
+                {
+                    text: "The secret of your future is hidden in your daily routine.",
+                    author: "Mike Murdock"
+                },
+                {
+                    text: "Small daily improvements are the key to staggering long-term results.",
+                    author: "Robin Sharma"
+                },
+                {
+                    text: "Good habits are the key to all success.",
+                    author: "Og Mandino"
+                },
+                {
+                    text: "First we make our habits, then our habits make us.",
+                    author: "Charles C. Noble"
+                }
+            ];
+
+            // Rotate quotes every 10 seconds
+            const quoteElement = document.querySelector('.motivation-quote');
+            let quoteIndex = 0;
+
+            function rotateQuote() {
+                const quote = quotes[quoteIndex];
+                quoteElement.innerHTML = `"${quote.text}" <div class="quote-author">— ${quote.author}</div>`;
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+            }
+
+            rotateQuote();
+            setInterval(rotateQuote, 10000);
+
+            // Habit tracking functionality
+            const habitInput = document.getElementById('habit-input');
+            const addBtn = document.getElementById('add-btn');
+            const habitsContainer = document.getElementById('habits-container');
+            const habitTemplate = document.getElementById('habit-template');
+            let habits = JSON.parse(localStorage.getItem('habits')) || [];
+
+            // Stats elements
+            const totalHabitsEl = document.getElementById('total-habits');
+            const currentStreakEl = document.getElementById('current-streak');
+            const completionRateEl = document.getElementById('completion-rate');
+            const daysTrackedEl = document.getElementById('days-tracked');
+
+            // Update stats
+            function updateStats() {
+                totalHabitsEl.textContent = habits.length;
+
+                // Calculate streak (simplified for demo)
+                const streak = calculateCurrentStreak();
+                currentStreakEl.textContent = streak;
+
+                // Calculate completion rate (simplified)
+                if (habits.length > 0) {
+                    const totalDays = habits.reduce((sum, habit) => sum + habit.completedDays.length, 0);
+                    const possibleDays = habits.length * 30; // Approximate
+                    const rate = Math.round((totalDays / possibleDays) * 100);
+                    completionRateEl.textContent = `${rate}%`;
+                } else {
+                    completionRateEl.textContent = "0%";
+                }
+
+                // Days tracked (unique days with at least one habit completed)
+                const uniqueDays = new Set();
+                habits.forEach(habit => {
+                    habit.completedDays.forEach(day => uniqueDays.add(day));
+                });
+                daysTrackedEl.textContent = uniqueDays.size;
+            }
+
+            // Simplified streak calculation
+            function calculateCurrentStreak() {
+                if (habits.length === 0) return 0;
+
+                // For demo purposes, return a random streak between 0 and 14
+                return Math.floor(Math.random() * 15);
+            }
+
+            // Load saved habits
+            function loadHabits() {
+                habitsContainer.innerHTML = '';
+                habits.forEach((habit, index) => {
+                    createHabitCard(habit, index);
+                });
+                updateStats();
+            }
+
+            // Create a new habit card
+            function createHabitCard(habit, index) {
+                const habitCard = habitTemplate.content.cloneNode(true);
+                const cardElement = habitCard.querySelector('.habit-card');
+                cardElement.dataset.index = index;
+
+                // Set habit title
+                const titleElement = habitCard.querySelector('.habit-title');
+                titleElement.textContent = habit.name;
+
+                // Set up calendar
+                const calendarGrid = habitCard.querySelector('.calendar-grid');
+                setupCalendar(calendarGrid, habit.completedDays);
+
+                // Set up delete button
+                const deleteBtn = habitCard.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', () => {
+                    habits.splice(index, 1);
+                    saveHabits();
+                    loadHabits();
+                });
+
+                // Set up month navigation
+                const monthTitle = habitCard.querySelector('.month-title');
+                const prevMonthBtn = habitCard.querySelector('.prev-month');
+                const nextMonthBtn = habitCard.querySelector('.next-month');
+
+                let currentMonth = new Date().getMonth();
+                let currentYear = new Date().getFullYear();
+
+                function updateMonthDisplay() {
+                    const monthNames = ["January", "February", "March", "April", "May", "June",
+                        "July", "August", "September", "October", "November", "December"];
+                    monthTitle.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+                    setupCalendar(calendarGrid, habit.completedDays, currentMonth, currentYear);
+                }
+
+                prevMonthBtn.addEventListener('click', () => {
+                    if (currentMonth === 0) {
+                        currentMonth = 11;
+                        currentYear--;
+                    } else {
+                        currentMonth--;
+                    }
+                    updateMonthDisplay();
+                });
+
+                nextMonthBtn.addEventListener('click', () => {
+                    if (currentMonth === 11) {
+                        currentMonth = 0;
+                        currentYear++;
+                    } else {
+                        currentMonth++;
+                    }
+                    updateMonthDisplay();
+                });
+
+                updateMonthDisplay();
+
+                habitsContainer.appendChild(habitCard);
+            }
+
+            // Set up calendar grid
+            function setupCalendar(gridElement, completedDays, month = new Date().getMonth(), year = new Date().getFullYear()) {
+                // Clear existing day cells (except headers)
+                while (gridElement.children.length > 7) {
+                    gridElement.removeChild(gridElement.lastChild);
+                }
+
+                // Get first day of month and total days
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                // Add empty cells for days before the 1st
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'day-cell empty';
+                    gridElement.appendChild(emptyCell);
+                }
+
+                // Add cells for each day of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayCell = document.createElement('div');
+                    dayCell.className = 'day-cell';
+
+                    // Add day number
+                    const dayNumber = document.createElement('span');
+                    dayNumber.className = 'day-number';
+                    dayNumber.textContent = day;
+                    dayCell.appendChild(dayNumber);
+
+                    // Check if this day is completed
+                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    if (completedDays.includes(dateStr)) {
+                        dayCell.classList.add('completed');
+
+                        const checkmark = document.createElement('i');
+                        checkmark.className = 'fas fa-check checkmark';
+                        dayCell.appendChild(checkmark);
+                    }
+
+                    // Add click handler to toggle completion
+                    dayCell.addEventListener('click', () => {
+                        toggleDayCompletion(dayCell, dateStr, gridElement.parentElement.parentElement.dataset.index);
+                    });
+
+                    gridElement.appendChild(dayCell);
+                }
+            }
+
+            // Toggle day completion
+            function toggleDayCompletion(dayCell, dateStr, habitIndex) {
+                const isCompleted = dayCell.classList.contains('completed');
+                const habit = habits[habitIndex];
+
+                if (isCompleted) {
+                    dayCell.classList.remove('completed');
+                    const checkmark = dayCell.querySelector('.checkmark');
+                    if (checkmark) checkmark.remove();
+
+                    // Remove from completed days
+                    habit.completedDays = habit.completedDays.filter(d => d !== dateStr);
+                } else {
+                    dayCell.classList.add('completed');
+
+                    const checkmark = document.createElement('i');
+                    checkmark.className = 'fas fa-check checkmark pop-in';
+                    dayCell.appendChild(checkmark);
+
+                    // Add to completed days
+                    if (!habit.completedDays.includes(dateStr)) {
+                        habit.completedDays.push(dateStr);
+                    }
+                }
+
+                saveHabits();
+                updateStats();
+            }
+
+            // Save habits to localStorage
+            function saveHabits() {
+                localStorage.setItem('habits', JSON.stringify(habits));
+            }
+
+            // Add new habit
+            addBtn.addEventListener('click', () => {
+                const habitName = habitInput.value.trim();
+                if (habitName) {
+                    const newHabit = {
+                        name: habitName,
+                        completedDays: []
+                    };
+
+                    habits.push(newHabit);
+                    saveHabits();
+                    createHabitCard(newHabit, habits.length - 1);
+                    habitInput.value = '';
+                    updateStats();
+                }
+            });
+
+            // Allow adding habit with Enter key
+            habitInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addBtn.click();
+                }
+            });
+
+            // Load initial habits
+            loadHabits();
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

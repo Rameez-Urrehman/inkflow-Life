@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effective Stress Management Techniques</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #6a5acd;
+            /* SlateBlue for stress management */
+            --secondary: #9370db;
+            /* MediumPurple */
+            --accent: #b19cd9;
+            /* Light purple */
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f9fc;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent);
+        }
+
+        .navbar-links a i {
+            font-size: 0.9rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: #000000;
+        }
+
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="%23f5f9fc" opacity=".25"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="%23f5f9fc" opacity=".5"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23f5f9fc"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Stress Relief Techniques Section */
+        .techniques {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.2s forwards;
+        }
+
+        .techniques h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .technique-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .technique-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .technique-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .technique-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .technique-card p {
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .technique-detail {
+            display: none;
+            padding: 1.5rem;
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .technique-detail.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .technique-detail h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .technique-detail ul {
+            list-style-position: inside;
+            margin-bottom: 1rem;
+        }
+
+        /* Relaxation Techniques */
+        .relaxation-techniques {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.5s forwards;
+        }
+
+        .relaxation-techniques h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .technique-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .technique-tab {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .technique-tab:hover {
+            background-color: #e1f0fa;
+        }
+
+        .technique-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .technique-content {
+            display: none;
+            padding: 1.5rem;
+            background-color: #e8f4fc;
+            border-radius: 8px;
+        }
+
+        .technique-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .technique-content h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Guided Relaxation Player */
+        .relaxation-player {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 1.8s forwards;
+        }
+
+        .relaxation-player h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .player-cover {
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            background-color: #e8f4fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .player-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .player-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+        }
+
+        .player-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        .player-btn i {
+            font-size: 1.2rem;
+        }
+
+        .player-btn.play {
+            width: 60px;
+            height: 60px;
+        }
+
+        .player-progress {
+            width: 100%;
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .player-progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .player-time {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Breathing Exercise */
+        .breathing-exercise {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out 2.1s forwards;
+        }
+
+        .breathing-exercise h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .breathing-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.5s ease-in-out, background-color 0.5s ease;
+        }
+
+        .breathing-instructions {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tips-container {
+                grid-template-columns: 1fr;
+            }
+
+            .technique-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .technique-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .player-controls {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-heartbeat"></i>Peaceful Mind
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Effective Stress Management Techniques</h1>
+            <p class="subtitle">Discover proven methods to reduce stress and improve your mental wellbeing</p>
+        </div>
+        <div class="header-wave"></div>
+    </header>
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>Understanding and Managing Stress</h2>
+            <p>Stress is a natural response to challenges, but chronic stress can negatively impact your health and
+                quality of life. Learning effective stress management techniques can help you regain control, improve
+                your mood, and enhance your overall wellbeing.</p>
+            <p>In this guide, we'll explore various stress relief techniques, relaxation methods, and tools to help you
+                cope with daily stressors.</p>
+        </section>
+
+        <section class="tips-container" id="tipsContainer">
+            <!-- Tips will be added via JavaScript -->
+        </section>
+
+        <section class="techniques">
+            <h2>Stress Relief Techniques</h2>
+            <p>Click on any technique to learn how to practice it:</p>
+
+            <div class="technique-gallery">
+                <div class="technique-card" data-technique="progressive">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Progressive Relaxation">
+                    <p>Progressive Relaxation</p>
+                </div>
+                <div class="technique-card" data-technique="mindfulness">
+                    <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Mindfulness">
+                    <p>Mindfulness</p>
+                </div>
+                <div class="technique-card" data-technique="exercise">
+                    <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Exercise">
+                    <p>Physical Exercise</p>
+                </div>
+                <div class="technique-card" data-technique="journaling">
+                    <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Journaling">
+                    <p>Journaling</p>
+                </div>
+                <div class="technique-card" data-technique="social">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Social Support">
+                    <p>Social Support</p>
+                </div>
+                <div class="technique-card" data-technique="time">
+                    <img src="https://images.unsplash.com/photo-1593764592116-bfb2a97c642a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=320&h=200&q=80"
+                        alt="Time Management">
+                    <p>Time Management</p>
+                </div>
+            </div>
+
+            <div class="technique-detail" id="progressive-detail">
+                <h3>Progressive Muscle Relaxation</h3>
+                <p><strong>Benefits:</strong> Reduces physical tension, promotes relaxation, helps with sleep</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Find a quiet, comfortable place to sit or lie down</li>
+                    <li>Start with your toes, tense the muscles for 5-7 seconds</li>
+                    <li>Release the tension and notice the difference for 15-20 seconds</li>
+                    <li>Move progressively up your body (feet, calves, thighs, etc.)</li>
+                    <li>Finish with deep breathing and complete relaxation</li>
+                    <li>Practice for 10-15 minutes daily</li>
+                </ul>
+            </div>
+
+            <div class="technique-detail" id="mindfulness-detail">
+                <h3>Mindfulness Meditation</h3>
+                <p><strong>Benefits:</strong> Reduces anxiety, improves focus, enhances emotional regulation</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Sit comfortably with straight spine</li>
+                    <li>Focus on your natural breathing</li>
+                    <li>When your mind wanders, gently return focus to breath</li>
+                    <li>Expand awareness to include sounds, sensations, and thoughts</li>
+                    <li>Observe without judgment</li>
+                    <li>Start with 5 minutes daily and gradually increase</li>
+                </ul>
+            </div>
+
+            <div class="technique-detail" id="exercise-detail">
+                <h3>Physical Exercise for Stress Relief</h3>
+                <p><strong>Benefits:</strong> Releases endorphins, improves sleep, boosts confidence</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Aim for at least 30 minutes of moderate exercise most days</li>
+                    <li>Choose activities you enjoy (walking, swimming, dancing, etc.)</li>
+                    <li>Focus on rhythmic movements that allow you to enter a flow state</li>
+                    <li>Combine with deep breathing for added relaxation</li>
+                    <li>Even short bursts of activity can help reduce stress</li>
+                </ul>
+            </div>
+
+            <div class="technique-detail" id="journaling-detail">
+                <h3>Journaling for Stress Management</h3>
+                <p><strong>Benefits:</strong> Helps process emotions, provides perspective, reduces rumination</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Set aside 15-20 minutes daily for writing</li>
+                    <li>Write freely without worrying about grammar or structure</li>
+                    <li>Explore your feelings about stressful situations</li>
+                    <li>Try gratitude journaling to focus on positive aspects</li>
+                    <li>Use prompts like "What's bothering me?" or "What can I control?"</li>
+                </ul>
+            </div>
+
+            <div class="technique-detail" id="social-detail">
+                <h3>Social Support for Stress Relief</h3>
+                <p><strong>Benefits:</strong> Provides emotional support, reduces isolation, offers perspective</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Reach out to trusted friends or family members</li>
+                    <li>Join support groups with similar challenges</li>
+                    <li>Be specific about the kind of support you need</li>
+                    <li>Offer support to others to create reciprocal relationships</li>
+                    <li>Limit time with people who increase your stress</li>
+                </ul>
+            </div>
+
+            <div class="technique-detail" id="time-detail">
+                <h3>Time Management for Stress Reduction</h3>
+                <p><strong>Benefits:</strong> Creates sense of control, reduces overwhelm, increases productivity</p>
+                <p><strong>How to practice:</strong></p>
+                <ul>
+                    <li>Prioritize tasks using the Eisenhower Matrix (urgent/important)</li>
+                    <li>Break large projects into smaller, manageable steps</li>
+                    <li>Schedule regular breaks to prevent burnout</li>
+                    <li>Learn to say no to non-essential commitments</li>
+                    <li>Use tools like calendars and to-do lists effectively</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="relaxation-techniques">
+            <h2>Relaxation Techniques</h2>
+            <p>Explore different relaxation methods to find what works best for you:</p>
+
+            <div class="technique-tabs">
+                <div class="technique-tab active" data-technique="visualization">Visualization</div>
+                <div class="technique-tab" data-technique="aromatherapy">Aromatherapy</div>
+                <div class="technique-tab" data-technique="music">Music Therapy</div>
+                <div class="technique-tab" data-technique="yoga">Yoga</div>
+            </div>
+
+            <div class="technique-content active" id="visualization-content">
+                <h3>Guided Visualization</h3>
+                <p>Uses mental imagery to promote relaxation and reduce stress.</p>
+                <p><strong>How to practice:</strong></p>
+                <ol>
+                    <li>Find a quiet, comfortable place</li>
+                    <li>Close your eyes and take several deep breaths</li>
+                    <li>Imagine a peaceful scene (beach, forest, meadow)</li>
+                    <li>Engage all your senses in the visualization</li>
+                    <li>Stay in this peaceful place for 5-10 minutes</li>
+                </ol>
+                <p><strong>Benefits:</strong> Reduces muscle tension, lowers heart rate, promotes calm</p>
+            </div>
+
+            <div class="technique-content" id="aromatherapy-content">
+                <h3>Aromatherapy for Relaxation</h3>
+                <p>Uses essential oils to promote relaxation and reduce stress.</p>
+                <p><strong>How to practice:</strong></p>
+                <ol>
+                    <li>Choose calming scents like lavender, chamomile, or bergamot</li>
+                    <li>Use a diffuser, inhaler, or diluted topical application</li>
+                    <li>Combine with deep breathing for enhanced effects</li>
+                    <li>Create a relaxing bedtime routine with aromatherapy</li>
+                    <li>Use consistently for best results</li>
+                </ol>
+                <p><strong>Benefits:</strong> Triggers relaxation response, improves sleep, elevates mood</p>
+            </div>
+
+            <div class="technique-content" id="music-content">
+                <h3>Music Therapy</h3>
+                <p>Uses music to promote relaxation and emotional release.</p>
+                <p><strong>How to practice:</strong></p>
+                <ol>
+                    <li>Choose calming music (60 bpm or slower is ideal)</li>
+                    <li>Listen with headphones in a quiet space</li>
+                    <li>Focus on the music and let other thoughts pass</li>
+                    <li>Try binaural beats for deep relaxation</li>
+                    <li>Combine with other relaxation techniques</li>
+                </ol>
+                <p><strong>Benefits:</strong> Lowers cortisol levels, reduces anxiety, improves mood</p>
+            </div>
+
+            <div class="technique-content" id="yoga-content">
+                <h3>Yoga for Stress Relief</h3>
+                <p>Combines physical postures with breathwork for relaxation.</p>
+                <p><strong>How to practice:</strong></p>
+                <ol>
+                    <li>Start with gentle poses like Child's Pose or Cat-Cow</li>
+                    <li>Focus on linking movement with breath</li>
+                    <li>Try restorative yoga with props for deep relaxation</li>
+                    <li>End with Savasana (Corpse Pose) for 5-10 minutes</li>
+                    <li>Practice regularly for cumulative benefits</li>
+                </ol>
+                <p><strong>Benefits:</strong> Reduces cortisol, increases GABA, improves sleep</p>
+            </div>
+        </section>
+
+        <section class="relaxation-player">
+            <h2>Guided Relaxation Player</h2>
+            <p>Listen to this short guided relaxation exercise:</p>
+
+            <div class="player-container">
+                <div class="player-cover">
+                    <img src="https://images.unsplash.com/photo-1584483766114-2cea6facdf57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Relaxation">
+                </div>
+
+                <h3>10-Minute Stress Relief Meditation</h3>
+
+                <div class="player-controls">
+                    <button class="player-btn" id="prev-btn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="player-btn play" id="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="player-btn" id="next-btn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+
+                <div class="player-progress">
+                    <div class="player-progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="player-time">
+                    <span id="current-time">00:00</span>
+                    <span id="duration">10:00</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="breathing-exercise">
+            <h2>Calming Breathing Exercise</h2>
+            <p>Use this 4-7-8 breathing technique to quickly relax and center yourself:</p>
+
+            <div class="breathing-container">
+                <div class="breathing-circle" id="breathing-circle">Breathe In</div>
+                <div class="breathing-instructions" id="breathing-instructions">Click Start to begin</div>
+                <button class="player-btn play" id="breathing-btn">Start</button>
+            </div>
+        </section>
+    </div>
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+
+    <script>
+        // Stress Management Tips Data
+        const stressTips = [
+            {
+                title: "Identify Triggers",
+                icon: "🔍",
+                content: "Keep a stress journal to identify patterns and specific stressors."
+            },
+            {
+                title: "Set Boundaries",
+                icon: "🚧",
+                content: "Learn to say no and protect your time and energy."
+            },
+            {
+                title: "Practice Gratitude",
+                icon: "🙏",
+                content: "Daily gratitude practice can shift focus from stressors to positives."
+            },
+            {
+                title: "Digital Detox",
+                icon: "📵",
+                content: "Regular breaks from screens and social media reduce stress."
+            },
+            {
+                title: "Healthy Habits",
+                icon: "🥗",
+                content: "Prioritize sleep, nutrition, and hydration to build resilience."
+            },
+            {
+                title: "Laugh More",
+                icon: "😂",
+                content: "Laughter reduces stress hormones and boosts endorphins."
+            },
+            {
+                title: "Nature Therapy",
+                icon: "🌳",
+                content: "Spending time in nature lowers cortisol and blood pressure."
+            },
+            {
+                title: "Professional Help",
+                icon: "👩‍⚕️",
+                content: "Don't hesitate to seek professional support when needed."
+            }
+        ];
+
+        // Render Tips
+        const tipsContainer = document.getElementById('tipsContainer');
+
+        stressTips.forEach((tip, index) => {
+            const tipCard = document.createElement('div');
+            tipCard.className = 'tip-card';
+            tipCard.innerHTML = `
+                <h3><span class="tip-icon">${tip.icon}</span>${tip.title}</h3>
+                <p>${tip.content}</p>
+            `;
+            tipsContainer.appendChild(tipCard);
+
+            // Animate each card with a delay
+            setTimeout(() => {
+                tipCard.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                tipCard.style.opacity = '1';
+                tipCard.style.transform = 'translateY(0)';
+            }, 700 + (index * 100));
+        });
+
+        // Technique Interaction
+        const techniqueCards = document.querySelectorAll('.technique-card');
+        const techniqueDetails = document.querySelectorAll('.technique-detail');
+
+        techniqueCards.forEach(card => {
+            card.addEventListener('click', function () {
+                const techniqueName = this.getAttribute('data-technique');
+
+                // Hide all technique details
+                techniqueDetails.forEach(detail => detail.classList.remove('show'));
+
+                // Show selected technique detail
+                document.getElementById(`${techniqueName}-detail`).classList.add('show');
+
+                // Scroll to the detail
+                document.getElementById(`${techniqueName}-detail`).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Relaxation Techniques Tabs
+        const techniqueTabs = document.querySelectorAll('.technique-tab');
+        const techniqueContents = document.querySelectorAll('.technique-content');
+
+        techniqueTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const techniqueName = this.getAttribute('data-technique');
+
+                // Remove active class from all tabs and contents
+                techniqueTabs.forEach(t => t.classList.remove('active'));
+                techniqueContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                document.getElementById(`${techniqueName}-content`).classList.add('active');
+            });
+        });
+
+        // Relaxation Player
+        const playBtn = document.getElementById('play-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const currentTimeDisplay = document.getElementById('current-time');
+
+        let isPlaying = false;
+        let progress = 0;
+        let progressInterval;
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateProgress() {
+            progress += 1;
+            const percentage = (progress / 600) * 100; // 10 minutes = 600 seconds
+            progressFill.style.width = `${percentage}%`;
+            currentTimeDisplay.textContent = formatTime(progress);
+
+            if (progress >= 600) {
+                clearInterval(progressInterval);
+                isPlaying = false;
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                progress = 0;
+            }
+        }
+
+        playBtn.addEventListener('click', function () {
+            if (isPlaying) {
+                // Pause
+                clearInterval(progressInterval);
+                isPlaying = false;
+                this.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                // Play
+                progressInterval = setInterval(updateProgress, 1000);
+                isPlaying = true;
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+        });
+
+        prevBtn.addEventListener('click', function () {
+            // In a real app, this would go to previous track
+            alert('Previous relaxation track');
+        });
+
+        nextBtn.addEventListener('click', function () {
+            // In a real app, this would go to next track
+            alert('Next relaxation track');
+        });
+
+        // Breathing Exercise
+        const breathingCircle = document.getElementById('breathing-circle');
+        const breathingInstructions = document.getElementById('breathing-instructions');
+        const breathingBtn = document.getElementById('breathing-btn');
+
+        let isBreathingActive = false;
+        let breathInterval;
+        let breathCycle = 0;
+
+        const breathingPhases = [
+            { text: "Breathe In", duration: 4000, instruction: "Inhale deeply through your nose for 4 seconds" },
+            { text: "Hold", duration: 7000, instruction: "Hold your breath for 7 seconds" },
+            { text: "Breathe Out", duration: 8000, instruction: "Exhale completely through your mouth for 8 seconds" }
+        ];
+
+        breathingBtn.addEventListener('click', function () {
+            if (isBreathingActive) {
+                stopBreathingExercise();
+            } else {
+                startBreathingExercise();
+            }
+        });
+
+        function startBreathingExercise() {
+            isBreathingActive = true;
+            breathingBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            breathCycle = 0;
+            updateBreathing();
+
+            breathInterval = setInterval(updateBreathing, breathingPhases[0].duration);
+        }
+
+        function stopBreathingExercise() {
+            isBreathingActive = false;
+            clearInterval(breathInterval);
+            breathingBtn.innerHTML = '<i class="fas fa-play"></i>';
+            breathingCircle.textContent = "Breathe In";
+            breathingCircle.style.backgroundColor = "var(--accent)";
+            breathingCircle.style.transform = "scale(1)";
+            breathingInstructions.textContent = "Click Start to begin";
+        }
+
+        function updateBreathing() {
+            const phase = breathingPhases[breathCycle % breathingPhases.length];
+
+            breathingCircle.textContent = phase.text;
+            breathingInstructions.textContent = phase.instruction;
+
+            // Animate the circle
+            if (phase.text === "Breathe In") {
+                breathingCircle.style.transform = "scale(1.2)";
+                breathingCircle.style.backgroundColor = "#6a5acd"; // Purple
+            } else if (phase.text === "Breathe Out") {
+                breathingCircle.style.transform = "scale(1)";
+                breathingCircle.style.backgroundColor = "#9370db"; // Lighter purple
+            }
+
+            // Update interval for next phase
+            clearInterval(breathInterval);
+            breathInterval = setInterval(updateBreathing, phase.duration);
+
+            breathCycle++;
+        }
+    </script>
+
+
+
+</body>
+
+</html>

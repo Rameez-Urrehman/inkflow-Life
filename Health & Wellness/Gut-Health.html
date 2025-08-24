@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gut Health | Microbiome Optimization for Wellness</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #8b5a2b;
+            /* Earthy brown */
+            --secondary: #a67c52;
+            /* Light brown */
+            --accent: #d4a76a;
+            /* Golden wheat */
+            --light: #f8f9fa;
+            --dark: #3a2c1a;
+            /* Dark chocolate */
+            --highlight: #c9b037;
+            /* Honey gold */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f8f5f1;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #212529;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-logo i {
+            color: var(--primary);
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 3rem;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.6s ease-out 0.6s forwards;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Gut Health Basics */
+        .basics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .basic-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .basic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .basic-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .basic-card i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        /* Gut-Friendly Foods */
+        .foods-section {
+            background: linear-gradient(135deg, #f0e8df, #f8f1e8);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .food-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .food-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .food-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        /* Gut Health Habits */
+        .habits-section {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .habit-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .habit-item {
+            background-color: #f8f7f5;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .habit-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Probiotics & Prebiotics */
+        .biotics-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .biotics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .biotic-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .biotic-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Gut Health Quiz */
+        .quiz-section {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-option {
+            background-color: #f8f7f5;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background-color: #f0e8df;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+            padding-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            max-width: 700px;
+            margin: 1rem auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .navbar-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .intro,
+            .foods-section,
+            .habits-section {
+                padding: 1.5rem;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* Back to Top Button */
+        .fabs {
+            position: fixed;
+            bottom: 97px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2b6777, #52ab98);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            opacity: 1;
+            transform: translateY(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fabs.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fabs:hover {
+            background: linear-gradient(135deg, #52ab98, #2b6777);
+            transform: translateY(-1px) scale(1.09);
+            box-shadow: 0 6px 25px rgba(43, 103, 119, 0.4);
+        }
+
+        .fabs:active {
+            transform: scale(0.98);
+        }
+
+        /* Animation when scrolling appears */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .fabs {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                bottom: 100px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .fabs {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 100px;
+                right: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="../Health & Wellness.html" class="navbar-logo">
+            <i class="fas fa-seedling"></i>Gut Wisdom
+        </a>
+        <div class="navbar-links">
+            <a href="../category.html"><i class="fas fa-list"></i> Categories</a>
+            <a href="../services.html"><i class="fas fa-concierge-bell"></i> Services</a>
+            <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
+            <a href="../signin.html"><i class="fas fa-user"></i> Sign In</a>
+            <a href="../signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+            <a href="../support.html"><i class="fas fa-headset"></i> Help</a>
+        </div>
+    </nav>
+
+
+
+
+
+    <header>
+        <div class="header-content">
+            <h1>Gut Health: Your Second Brain</h1>
+            <p class="subtitle">Discover how optimizing your microbiome transforms overall health</p>
+        </div>
+    </header>
+
+
+
+
+
+    <div class="container">
+        <section class="intro">
+            <h2>The Gut-Health Connection</h2>
+            <p>Your gut microbiome - the trillions of bacteria living in your digestive tract - influences everything
+                from immunity and mood to metabolism and skin health. Emerging research reveals that nurturing this
+                complex ecosystem may be the key to preventing disease and optimizing wellbeing.</p>
+        </section>
+
+        <section class="basics-container">
+            <div class="basic-card">
+                <h3><i class="fas fa-balance-scale"></i> Gut-Brain Axis</h3>
+                <p>The bidirectional communication network linking your digestive system and brain through neural,
+                    hormonal, and immune pathways.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• 90% of serotonin made in gut</li>
+                    <li>• Vagus nerve is key pathway</li>
+                    <li>• Impacts mood and cognition</li>
+                </ul>
+            </div>
+
+            <div class="basic-card">
+                <h3><i class="fas fa-shield-alt"></i> Gut-Immune Connection</h3>
+                <p>70% of your immune system resides in gut-associated lymphoid tissue (GALT).</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Microbes train immune cells</li>
+                    <li>• Dysbiosis linked to autoimmunity</li>
+                    <li>• Fiber fuels protective bacteria</li>
+                </ul>
+            </div>
+
+            <div class="basic-card">
+                <h3><i class="fas fa-fire"></i> Gut-Metabolism Link</h3>
+                <p>Gut bacteria influence how you extract energy from food and store fat.</p>
+                <ul style="margin-top: 1rem; list-style-type: none;">
+                    <li>• Affects blood sugar control</li>
+                    <li>• Produces satiety hormones</li>
+                    <li>• Influences cravings</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="foods-section">
+            <h2>Gut-Healing Superfoods</h2>
+            <p>These foods nourish beneficial bacteria and repair gut lining:</p>
+
+            <div class="food-grid">
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Fermented Foods">
+                    <h4>Fermented Foods</h4>
+                    <p>Sauerkraut, kimchi, kefir, yogurt with live cultures</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Bone Broth">
+                    <h4>Bone Broth</h4>
+                    <p>Rich in collagen and amino acids that heal gut lining</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Prebiotic Foods">
+                    <h4>Prebiotic Foods</h4>
+                    <p>Garlic, onions, leeks, asparagus, bananas, apples</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Leafy Greens">
+                    <h4>Polyphenol-Rich Foods</h4>
+                    <p>Berries, green tea, dark chocolate, extra virgin olive oil</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Omega-3s">
+                    <h4>Omega-3 Rich Foods</h4>
+                    <p>Fatty fish, flaxseeds, chia seeds, walnuts</p>
+                </div>
+
+                <div class="food-item">
+                    <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80"
+                        alt="Herbs">
+                    <h4>Healing Herbs & Spices</h4>
+                    <p>Ginger, turmeric, peppermint, fennel, cinnamon</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="habits-section">
+            <h2>Daily Gut-Supporting Habits</h2>
+            <p>Simple practices that promote microbial diversity and digestive health:</p>
+
+            <div class="habit-list">
+                <div class="habit-item">
+                    <h4><i class="fas fa-utensils"></i> Chew Thoroughly</h4>
+                    <p>Aim for 20-30 chews per bite to ease digestion and nutrient absorption.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-clock"></i> Meal Timing</h4>
+                    <p>Allow 12-14 hours overnight without eating to support gut repair.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-tint"></i> Hydration</h4>
+                    <p>Drink water between meals (not with) to maintain mucosal lining.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-walking"></i> Movement</h4>
+                    <p>Regular exercise increases beneficial microbial diversity.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-moon"></i> Stress Management</h4>
+                    <p>Chronic stress disrupts gut barrier function and microbiome balance.</p>
+                </div>
+
+                <div class="habit-item">
+                    <h4><i class="fas fa-pills"></i> Antibiotic Caution</h4>
+                    <p>Use only when necessary and always follow with probiotics.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="biotics-section">
+            <h2>Probiotics & Prebiotics</h2>
+            <p>The dynamic duo for cultivating a healthy gut ecosystem:</p>
+
+            <div class="biotics-grid">
+                <div class="biotic-card">
+                    <h4>Probiotic Foods</h4>
+                    <ul style="list-style-type: none; margin-top: 0.5rem;">
+                        <li>• Yogurt (with live cultures)</li>
+                        <li>• Kefir</li>
+                        <li>• Sauerkraut</li>
+                        <li>• Kimchi</li>
+                        <li>• Miso</li>
+                        <li>• Tempeh</li>
+                    </ul>
+                </div>
+
+                <div class="biotic-card">
+                    <h4>Prebiotic Foods</h4>
+                    <ul style="list-style-type: none; margin-top: 0.5rem;">
+                        <li>• Chicory root</li>
+                        <li>• Dandelion greens</li>
+                        <li>• Jerusalem artichoke</li>
+                        <li>• Garlic</li>
+                        <li>• Onions</li>
+                        <li>• Asparagus</li>
+                    </ul>
+                </div>
+
+                <div class="biotic-card">
+                    <h4>Probiotic Supplements</h4>
+                    <ul style="list-style-type: none; margin-top: 0.5rem;">
+                        <li>• Look for 10-50B CFU</li>
+                        <li>• Multiple strains</li>
+                        <li>• Shelf-stable preferred</li>
+                        <li>• Lactobacillus & Bifidobacterium species</li>
+                    </ul>
+                </div>
+
+                <div class="biotic-card">
+                    <h4>Prebiotic Supplements</h4>
+                    <ul style="list-style-type: none; margin-top: 0.5rem;">
+                        <li>• FOS (fructooligosaccharides)</li>
+                        <li>• GOS (galactooligosaccharides)</li>
+                        <li>• Inulin</li>
+                        <li>• Resistant starch</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="quiz-section">
+            <h2>Gut Health Assessment</h2>
+            <p>Take this quick quiz to evaluate your gut health status:</p>
+
+            <div class="quiz-container">
+                <div id="quiz-question">
+                    <h3>How often do you experience digestive discomfort?</h3>
+                </div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="showQuizResult('rarely')">Rarely or never</div>
+                    <div class="quiz-option" onclick="showQuizResult('sometimes')">Occasionally (1-2x/week)</div>
+                    <div class="quiz-option" onclick="showQuizResult('often')">Frequently (3+ times/week)</div>
+                    <div class="quiz-option" onclick="showQuizResult('daily')">Daily or with most meals</div>
+                </div>
+                <div id="quiz-result"
+                    style="display: none; margin-top: 1.5rem; padding: 1rem; background-color: #f8f7f5; border-radius: 8px;">
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Remember: Your mental health matters. If you're struggling, don't hesitate to reach out for professional
+                help.</p>
+            <div class="footer-links">
+                <a href="../privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+                <a href="../terms-service.html"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                <a href="../contect.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            <p>&copy; 2025 Mental Health Awareness. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top Button -->
+    <a href="#" class="fabs">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+
+
+    <script>
+        // Gut Health Quiz Logic
+        function showQuizResult(answer) {
+            const resultDiv = document.getElementById('quiz-result');
+            let resultHTML = '';
+
+            switch (answer) {
+                case 'rarely':
+                    resultHTML = `
+                        <h4>Your Gut Health: Excellent</h4>
+                        <p>Your digestive system seems to be functioning well. Maintain your healthy habits with diverse fiber-rich foods and fermented foods.</p>
+                        <p>Consider occasional probiotic supplementation during times of stress or illness.</p>
+                    `;
+                    break;
+                case 'sometimes':
+                    resultHTML = `
+                        <h4>Your Gut Health: Good</h4>
+                        <p>You experience occasional digestive issues. Try identifying trigger foods and incorporating more prebiotic fibers and probiotic foods.</p>
+                        <p>A daily probiotic supplement might help improve regularity.</p>
+                    `;
+                    break;
+                case 'often':
+                    resultHTML = `
+                        <h4>Your Gut Health: Needs Attention</h4>
+                        <p>Frequent discomfort suggests your microbiome may be imbalanced. Consider an elimination diet to identify food sensitivities.</p>
+                        <p>A high-quality probiotic and digestive enzymes with meals may help. Consult a healthcare provider if symptoms persist.</p>
+                    `;
+                    break;
+                case 'daily':
+                    resultHTML = `
+                        <h4>Your Gut Health: Requires Support</h4>
+                        <p>Daily symptoms indicate significant gut imbalance or sensitivity. A gut-healing protocol under professional guidance may be beneficial.</p>
+                        <p>Consider consulting a gastroenterologist or functional medicine practitioner for personalized advice.</p>
+                    `;
+                    break;
+            }
+
+            resultDiv.innerHTML = resultHTML;
+            resultDiv.style.display = 'block';
+        }
+
+        // Animate cards on load
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.basic-card, .food-item, .habit-item, .biotic-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>
